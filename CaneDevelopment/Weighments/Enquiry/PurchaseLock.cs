@@ -219,7 +219,7 @@ namespace CaneDevelopment.Weighments.Enquiry
                         TableName = "token_hht";
                         CategCol = "TK_CATEG_HHT";
                         VarCol = "TK_VAR_HHT";
-                        LockCol = "TK_RP_FLAG";
+                        LockCol = "TK_STATUS";
 
                     }
                     else
@@ -242,7 +242,16 @@ namespace CaneDevelopment.Weighments.Enquiry
                         }
                     }
                     string UpdateQuery = "";
-                    string NewLock = txtlockstatus.Checked ? "1" : "0";
+                    string NewLock = "";
+                    if (foundInTokenHHT)
+                    {
+                        NewLock = txtlockstatus.Checked ? "6" : "0";
+                    }
+                    else
+                    {
+                        NewLock = txtlockstatus.Checked ? "1" : "0";
+                    }
+
                     string OldLockVal = (OldLock.Trim() == "1") ? "1" : "0";
 
                     if (LockCol != "" && OldLockVal != NewLock)
@@ -250,17 +259,7 @@ namespace CaneDevelopment.Weighments.Enquiry
                         UpdateQuery += " " + LockCol + "='" + NewLock + "',";
                         pobj.InsertVibLog(TN.ToString(), INd, TableName, LockCol, OldLockVal, NewLock);
                     }
-                    if (OldCateg.Trim() != txtCateg.Text.Trim())
-                    {
-                        UpdateQuery += " " + CategCol + "='" + txtCateg.Text.Trim() + "', ";
-                        pobj.InsertVibLog(TN.ToString(), INd, TableName, CategCol, OldCateg.Trim(), txtCateg.Text.Trim());
-                    }
-                    if (OldVar.Trim() != txtVariety.Text.Trim())
-                    {
-                        UpdateQuery += " " + VarCol + "='" + txtVariety.Text.Trim() + "',";
-                        pobj.InsertVibLog(TN.ToString(), INd, TableName, VarCol, OldVar.Trim(), txtVariety.Text.Trim());
-                    }
-
+                   
                     if (UpdateQuery.Length == 0)
                     {
                         MessageBox.Show("Nothing For Update", "Information");

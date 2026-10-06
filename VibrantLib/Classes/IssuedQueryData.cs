@@ -55,7 +55,7 @@ namespace VibrantLib.Classes
         }
         public DataTable PurchaseCheckIndentInTokenHHT(string IndNo)
         {
-            string query = "select * from TOKEN_HHT where TK_INDNO_HHT=" + IndNo;
+            string query = "select * from TOKEN_HHT where TK_INDNO_HHT=" + IndNo + " and TK_STATUS=0";
             return oracle.OracleDb.get_Table(query, Constr.constr);
         }
         public DataTable PurchaseCheckIndentInVibToken(string IndNo)

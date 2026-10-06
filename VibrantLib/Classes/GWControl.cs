@@ -81,7 +81,7 @@ namespace VibrantLib.Classes
         public static int KANTA_XP_SYSTEM { get; set; }
         public static int KANTA_PROCEED_BTN { get; set; }
         public static int DEVLOPMENT_MODE { get {
-                if(FACTORY_CODE == 701 || FACTORY_CODE == 702 || FACTORY_CODE == 703 || FACTORY_CODE == 704)
+                if(FACTORY_CODE == 701 || FACTORY_CODE == 702 || FACTORY_CODE == 703)
                 return 1;
                 else
                     return 0;

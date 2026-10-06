@@ -1,2 +1,349 @@
-===Class=>login ===Method=>GetPass==== 06/10/2026 10:41:56 AM =====
+===Class=>login ===Method=>GetPass==== 06/10/2026 03:01:51 PM =====
 SELECT PASSWD3,CAST(VALIDITY_DATE AS DATE)VALIDITY_DATE,GETDATE() CURDATE,ISLogin,Machine,USER_LOGIN,isactive,USER_NAME FROM VIBUSERS where upper(USER_LOGIN)='SU'
+===Class=>login ===Method=>GetPass==== 06/10/2026 03:01:51 PM =====
+SELECT PASSWD3,CAST(VALIDITY_DATE AS DATE)VALIDITY_DATE,GETDATE() CURDATE,ISLogin,Machine,USER_LOGIN,isactive,USER_NAME FROM VIBUSERS where upper(USER_LOGIN)='SU'
+===Class=>frmMain ===Method=>UpdateDB==== 06/10/2026 03:01:51 PM =====
+ALTER TABLE Vib_log ADD L_id INT NOT NULL IDENTITY(1,1) primary key;
+===Class=>GWControl ===Method=>getActionUser==== 06/10/2026 03:01:51 PM =====RD2 03.10.2026
+SELECT AM_CODE,AM_NAME,AU_UCODE,am_desc,(case when ISNULL(AU_UCODE,'')='' then 0 else 1 end)Active  FROM ActionMenu left outer join ActionUser on AM_CODE=AU_AMCODE 
+WHERE(AU_UCODE ='SU' OR AU_UCODE IS NULL) AND ISNULL(AM_STATUS,0)= 1  
+===Class=>GWControl ===Method=>SetData==== 06/10/2026 03:01:53 PM =====RD2 03.10.2026
+select K_ID,
+  K_KANTA_NAME,
+  K_IP,
+  K_COMPUTERID,
+  K_CAMERAI_IP,
+  K_CAMERAI_USER,
+  K_CAMERAI_PASS,
+  K_CAMERAII_IP,
+  K_CAMERAII_USER,
+  K_CAMERAII_PASS,
+  K_CAMERA_MODE,
+  K_WEIGHTPORTNAME,
+  K_BUTTONPORTNAME,
+  K_LPTPURCHASE,
+  K_LPTCENTRE,
+  K_PTOKEN,
+  K_PGROSS,
+  K_PTARE,
+  K_PEXITCOUNTER,
+  K_CTOKEN,
+  K_CGROSS,
+  K_CTARE,
+  K_CEXITCOUNTER,
+  K_BAUDRATE,
+  K_DIGITIZERTYPE, K_SPLVILL,k_SEQ_FREE,K_VOICE,K_DIGITIZER_OFFLINE,
+  K_TOKWB,K_XP,K_PROCEEDBTN,K_TRAFFICLIGHTPORT,K_TRAFFIC_lIGHT,K_GRAPHICS_PRINT,K_SENSOR,K_SENSOR_DIRECTION from kanta where k_id='2'
+===Class=>GWControl ===Method=>SetData==== 06/10/2026 03:01:53 PM =====RD2 03.10.2026
+Select S_ShiftHour,S_CheDateTime,S_IMGPATH,S_URLID,S_URLPass,
+ UP_SMP_EARLY_RATE,
+ UP_SMP_GENERAL_RATE,
+ UP_SMP_REJECTED_RATE ,
+ UP_TOT_EARLY_RATE ,
+ UP_TOT_GENERAL_RATE ,
+ UP_TOT_REJECTED_RATE,
+ BIHAR_SMP_EARLY_RATE ,
+ BIHAR_SMP_GENERAL_RATE ,
+ BIHAR_SMP_REJECTED_RATE ,
+ BIHAR_TOT_EARLY_RATE ,
+ BIHAR_TOT_GENERAL_RATE ,
+ BIHAR_TOT_REJECTED_RATE,
+S_SEASONSTARTDATE,
+S_SEASON,
+S_FONTFAMILY,
+S_FONTSIZE,
+JOONA_PERCENT,
+UNITNAME
+from Season
+===Class=>GWControl ===Method=>SetData==== 06/10/2026 03:01:53 PM =====RD2 03.10.2026
+SELECT CON_ID,CON_VALUE FROM WEIGHT_PARAM ORDER BY CON_ID
+===Class=>GWControl ===Method=>setLogin==== 06/10/2026 03:01:53 PM =====RD2 03.10.2026
+update VIBUSERS set MACHINE='DESKTOP-SLQHC1N',LAST_LOGIN_DATE=GETDATE(),ISLOGIN=1 where upper(USER_LOGIN)='SU'
+===Class=>GWControl ===Method=>setLogin==== 06/10/2026 03:01:54 PM =====RD2 03.10.2026
+INSERT INTO User_log(Usr_loginid,Usr_machine,Usr_logInDtTm)VALUES('SU','DESKTOP-SLQHC1N',GETDATE())
+===Class=>GWControl ===Method=>SetData==== 06/10/2026 03:02:30 PM =====RD2 03.10.2026
+select K_ID,
+  K_KANTA_NAME,
+  K_IP,
+  K_COMPUTERID,
+  K_CAMERAI_IP,
+  K_CAMERAI_USER,
+  K_CAMERAI_PASS,
+  K_CAMERAII_IP,
+  K_CAMERAII_USER,
+  K_CAMERAII_PASS,
+  K_CAMERA_MODE,
+  K_WEIGHTPORTNAME,
+  K_BUTTONPORTNAME,
+  K_LPTPURCHASE,
+  K_LPTCENTRE,
+  K_PTOKEN,
+  K_PGROSS,
+  K_PTARE,
+  K_PEXITCOUNTER,
+  K_CTOKEN,
+  K_CGROSS,
+  K_CTARE,
+  K_CEXITCOUNTER,
+  K_BAUDRATE,
+  K_DIGITIZERTYPE, K_SPLVILL,k_SEQ_FREE,K_VOICE,K_DIGITIZER_OFFLINE,
+  K_TOKWB,K_XP,K_PROCEEDBTN,K_TRAFFICLIGHTPORT,K_TRAFFIC_lIGHT,K_GRAPHICS_PRINT,K_SENSOR,K_SENSOR_DIRECTION from kanta where k_id='2'
+===Class=>GWControl ===Method=>SetData==== 06/10/2026 03:02:30 PM =====RD2 03.10.2026
+Select S_ShiftHour,S_CheDateTime,S_IMGPATH,S_URLID,S_URLPass,
+ UP_SMP_EARLY_RATE,
+ UP_SMP_GENERAL_RATE,
+ UP_SMP_REJECTED_RATE ,
+ UP_TOT_EARLY_RATE ,
+ UP_TOT_GENERAL_RATE ,
+ UP_TOT_REJECTED_RATE,
+ BIHAR_SMP_EARLY_RATE ,
+ BIHAR_SMP_GENERAL_RATE ,
+ BIHAR_SMP_REJECTED_RATE ,
+ BIHAR_TOT_EARLY_RATE ,
+ BIHAR_TOT_GENERAL_RATE ,
+ BIHAR_TOT_REJECTED_RATE,
+S_SEASONSTARTDATE,
+S_SEASON,
+S_FONTFAMILY,
+S_FONTSIZE,
+JOONA_PERCENT,
+UNITNAME
+from Season
+===Class=>GWControl ===Method=>SetData==== 06/10/2026 03:02:30 PM =====RD2 03.10.2026
+SELECT CON_ID,CON_VALUE FROM WEIGHT_PARAM ORDER BY CON_ID
+===Class=>GWControl ===Method=>SetData==== 06/10/2026 03:02:53 PM =====RD2 03.10.2026
+select K_ID,
+  K_KANTA_NAME,
+  K_IP,
+  K_COMPUTERID,
+  K_CAMERAI_IP,
+  K_CAMERAI_USER,
+  K_CAMERAI_PASS,
+  K_CAMERAII_IP,
+  K_CAMERAII_USER,
+  K_CAMERAII_PASS,
+  K_CAMERA_MODE,
+  K_WEIGHTPORTNAME,
+  K_BUTTONPORTNAME,
+  K_LPTPURCHASE,
+  K_LPTCENTRE,
+  K_PTOKEN,
+  K_PGROSS,
+  K_PTARE,
+  K_PEXITCOUNTER,
+  K_CTOKEN,
+  K_CGROSS,
+  K_CTARE,
+  K_CEXITCOUNTER,
+  K_BAUDRATE,
+  K_DIGITIZERTYPE, K_SPLVILL,k_SEQ_FREE,K_VOICE,K_DIGITIZER_OFFLINE,
+  K_TOKWB,K_XP,K_PROCEEDBTN,K_TRAFFICLIGHTPORT,K_TRAFFIC_lIGHT,K_GRAPHICS_PRINT,K_SENSOR,K_SENSOR_DIRECTION from kanta where k_id='2'
+===Class=>GWControl ===Method=>SetData==== 06/10/2026 03:02:53 PM =====RD2 03.10.2026
+Select S_ShiftHour,S_CheDateTime,S_IMGPATH,S_URLID,S_URLPass,
+ UP_SMP_EARLY_RATE,
+ UP_SMP_GENERAL_RATE,
+ UP_SMP_REJECTED_RATE ,
+ UP_TOT_EARLY_RATE ,
+ UP_TOT_GENERAL_RATE ,
+ UP_TOT_REJECTED_RATE,
+ BIHAR_SMP_EARLY_RATE ,
+ BIHAR_SMP_GENERAL_RATE ,
+ BIHAR_SMP_REJECTED_RATE ,
+ BIHAR_TOT_EARLY_RATE ,
+ BIHAR_TOT_GENERAL_RATE ,
+ BIHAR_TOT_REJECTED_RATE,
+S_SEASONSTARTDATE,
+S_SEASON,
+S_FONTFAMILY,
+S_FONTSIZE,
+JOONA_PERCENT,
+UNITNAME
+from Season
+===Class=>GWControl ===Method=>SetData==== 06/10/2026 03:02:53 PM =====RD2 03.10.2026
+SELECT CON_ID,CON_VALUE FROM WEIGHT_PARAM ORDER BY CON_ID
+===Class=>Center ===Method=>get_CentreNameForCentreToken==== 06/10/2026 03:03:33 PM =====RD2 03.10.2026
+Select c_name from VIB_CENTRE where c_code='1' and C_inactive=0
+===Class=>Center ===Method=>get_CentreNameForCentreToken==== 06/10/2026 03:03:34 PM =====RD2 03.10.2026
+Select c_name from VIB_CENTRE where c_code='15' and C_inactive=0
+===Class=>Center ===Method=>get_CentreNameForCentreToken==== 06/10/2026 03:03:34 PM =====RD2 03.10.2026
+Select c_name from VIB_CENTRE where c_code='151' and C_inactive=0
+===Class=>Token ===Method=>CheckChallanValid==== 06/10/2026 03:03:41 PM =====RD2 03.10.2026
+Select 'Token' from VIB_T_Token where tt_tag=0 AND  tt_chln=1510001
+===Class=>Token ===Method=>CheckChallanValid==== 06/10/2026 03:03:41 PM =====RD2 03.10.2026
+select (case when isnull(t_tare,0)>0 then 'Tare' else 'Gross' end) from VIB_TRUCKDAT where t_tag=0 AND t_challan='1510001'
+===Class=>GWControl ===Method=>SetData==== 06/10/2026 03:03:41 PM =====RD2 03.10.2026
+SELECT CON_ID,CON_VALUE FROM WEIGHT_PARAM WHERE CON_ID=163
+===Class=>Constr ===Method=>getDateTime==== 06/10/2026 03:03:41 PM =====RD2 03.10.2026
+Select getdate()
+===Class=>ReceiptStationary ===Method=>GetChallanDetail==== 06/10/2026 03:03:41 PM =====RD2 03.10.2026
+SELECT CCH_CENTRE, c_name ,CCH_CHALLAN_NO,  CCH_TRUCK_NO, MD_CODE,MD_NAME,CCH_NILL_TRIP,  CCH_PLOT_NILL,  CCH_CANE_TYPE,  CCH_BALANCE_QTY,  
+                                CCH_CNT_ARR_DT,  CCH_CNT_DEP_DT,  CCH_CNT_DEP_TM,  CCH_CNT_ARR_TM,  CCH_CLERK,cl_name,
+                                CCH_TRANSPORTER_CODE,T.TP_NAME AS TNAME ,CCH_LOADER_CODE,L.LD_NAME AS LNAME,getdate() AS CruDate,CAST (CCH_DATE AS DATE) as CCH_DATE,FORMAT(CCH_SYS_DATE,'HHmm')CTIME,ISNULL(CCH_WEIGHT_FLAG,0)CCH_WEIGHT_FLAG,isnull(TR_CATEG,0)TR_CATEG
+                                FROM VIB_CNT_CHALLAN_HHT
+                                left outer join VIB_TRANS t on t.tp_code = CCH_TRANSPORTER_CODE
+                                left outer join VIB_LOADER l on l.LD_code = CCH_LOADER_CODE
+                                left outer join VIB_TRUCKS on CCH_TRUCK_NO = TR_NO
+                                left outer join CENTRE_MODES_MAP on CMD_CODE=TR_MODE
+                                left outer join VIB_MODES on CMD_MODECODE = MD_CODE
+                                left outer join VIB_CENTRE_CLERK on cl_code = CCH_CLERK
+                                left outer join VIB_Centre on c_code = CCH_CENTRE
+                                WHERE CCH_CHALLAN_NO =1510001  and CCH_CENTRE='151'
+===Class=>Token ===Method=>CheckChallanValid==== 06/10/2026 03:03:57 PM =====RD2 03.10.2026
+Select 'Token' from VIB_T_Token where tt_tag=0 AND  tt_chln=1510006
+===Class=>Token ===Method=>CheckChallanValid==== 06/10/2026 03:03:57 PM =====RD2 03.10.2026
+select (case when isnull(t_tare,0)>0 then 'Tare' else 'Gross' end) from VIB_TRUCKDAT where t_tag=0 AND t_challan='1510006'
+===Class=>Token ===Method=>CheckChallanValid==== 06/10/2026 03:06:47 PM =====RD2 03.10.2026
+Select 'Token' from VIB_T_Token where tt_tag=0 AND  tt_chln=1510001
+===Class=>Token ===Method=>CheckChallanValid==== 06/10/2026 03:06:47 PM =====RD2 03.10.2026
+select (case when isnull(t_tare,0)>0 then 'Tare' else 'Gross' end) from VIB_TRUCKDAT where t_tag=0 AND t_challan='1510001'
+===Class=>GWControl ===Method=>SetData==== 06/10/2026 03:06:47 PM =====RD2 03.10.2026
+SELECT CON_ID,CON_VALUE FROM WEIGHT_PARAM WHERE CON_ID=163
+===Class=>Constr ===Method=>getDateTime==== 06/10/2026 03:06:47 PM =====RD2 03.10.2026
+Select getdate()
+===Class=>ReceiptStationary ===Method=>GetChallanDetail==== 06/10/2026 03:06:47 PM =====RD2 03.10.2026
+SELECT CCH_CENTRE, c_name ,CCH_CHALLAN_NO,  CCH_TRUCK_NO, MD_CODE,MD_NAME,CCH_NILL_TRIP,  CCH_PLOT_NILL,  CCH_CANE_TYPE,  CCH_BALANCE_QTY,  
+                                CCH_CNT_ARR_DT,  CCH_CNT_DEP_DT,  CCH_CNT_DEP_TM,  CCH_CNT_ARR_TM,  CCH_CLERK,cl_name,
+                                CCH_TRANSPORTER_CODE,T.TP_NAME AS TNAME ,CCH_LOADER_CODE,L.LD_NAME AS LNAME,getdate() AS CruDate,CAST (CCH_DATE AS DATE) as CCH_DATE,FORMAT(CCH_SYS_DATE,'HHmm')CTIME,ISNULL(CCH_WEIGHT_FLAG,0)CCH_WEIGHT_FLAG,isnull(TR_CATEG,0)TR_CATEG
+                                FROM VIB_CNT_CHALLAN_HHT
+                                left outer join VIB_TRANS t on t.tp_code = CCH_TRANSPORTER_CODE
+                                left outer join VIB_LOADER l on l.LD_code = CCH_LOADER_CODE
+                                left outer join VIB_TRUCKS on CCH_TRUCK_NO = TR_NO
+                                left outer join CENTRE_MODES_MAP on CMD_CODE=TR_MODE
+                                left outer join VIB_MODES on CMD_MODECODE = MD_CODE
+                                left outer join VIB_CENTRE_CLERK on cl_code = CCH_CLERK
+                                left outer join VIB_Centre on c_code = CCH_CENTRE
+                                WHERE CCH_CHALLAN_NO =1510001  and CCH_CENTRE='151'
+===Class=>Token ===Method=>CheckChallanValid==== 06/10/2026 03:07:04 PM =====RD2 03.10.2026
+Select 'Token' from VIB_T_Token where tt_tag=0 AND  tt_chln=1510006
+===Class=>Token ===Method=>CheckChallanValid==== 06/10/2026 03:07:04 PM =====RD2 03.10.2026
+select (case when isnull(t_tare,0)>0 then 'Tare' else 'Gross' end) from VIB_TRUCKDAT where t_tag=0 AND t_challan='1510006'
+===Class=>GWControl ===Method=>SetData==== 06/10/2026 03:07:04 PM =====RD2 03.10.2026
+SELECT CON_ID,CON_VALUE FROM WEIGHT_PARAM WHERE CON_ID=163
+===Class=>Constr ===Method=>getDateTime==== 06/10/2026 03:07:04 PM =====RD2 03.10.2026
+Select getdate()
+===Class=>ReceiptStationary ===Method=>GetChallanDetail==== 06/10/2026 03:07:04 PM =====RD2 03.10.2026
+SELECT CCH_CENTRE, c_name ,CCH_CHALLAN_NO,  CCH_TRUCK_NO, MD_CODE,MD_NAME,CCH_NILL_TRIP,  CCH_PLOT_NILL,  CCH_CANE_TYPE,  CCH_BALANCE_QTY,  
+                                CCH_CNT_ARR_DT,  CCH_CNT_DEP_DT,  CCH_CNT_DEP_TM,  CCH_CNT_ARR_TM,  CCH_CLERK,cl_name,
+                                CCH_TRANSPORTER_CODE,T.TP_NAME AS TNAME ,CCH_LOADER_CODE,L.LD_NAME AS LNAME,getdate() AS CruDate,CAST (CCH_DATE AS DATE) as CCH_DATE,FORMAT(CCH_SYS_DATE,'HHmm')CTIME,ISNULL(CCH_WEIGHT_FLAG,0)CCH_WEIGHT_FLAG,isnull(TR_CATEG,0)TR_CATEG
+                                FROM VIB_CNT_CHALLAN_HHT
+                                left outer join VIB_TRANS t on t.tp_code = CCH_TRANSPORTER_CODE
+                                left outer join VIB_LOADER l on l.LD_code = CCH_LOADER_CODE
+                                left outer join VIB_TRUCKS on CCH_TRUCK_NO = TR_NO
+                                left outer join CENTRE_MODES_MAP on CMD_CODE=TR_MODE
+                                left outer join VIB_MODES on CMD_MODECODE = MD_CODE
+                                left outer join VIB_CENTRE_CLERK on cl_code = CCH_CLERK
+                                left outer join VIB_Centre on c_code = CCH_CENTRE
+                                WHERE CCH_CHALLAN_NO =1510006  and CCH_CENTRE='151'
+===Class=>GWControl ===Method=>SetData==== 06/10/2026 03:07:05 PM =====RD2 03.10.2026
+SELECT CON_ID,CON_VALUE FROM WEIGHT_PARAM WHERE CON_ID=152
+===Class=>GWControl ===Method=>getTRANS_BYPASS==== 06/10/2026 03:07:05 PM =====RD2 03.10.2026
+SELECT COUNT(*) FROM TRANS_BYPASS WHERE TB_DOCNO='1510006' AND tb_bypass_type='4'
+===Class=>Varity ===Method=>GetCentreCLerkName==== 06/10/2026 03:07:05 PM =====RD2 03.10.2026
+select cl_name from VIB_CENTRE_CLERK where cl_code='158'
+===Class=>Transporter ===Method=>GetTransportName==== 06/10/2026 03:07:05 PM =====RD2 03.10.2026
+Select tp_Name from VIB_TRANS where tp_code='11'
+===Class=>Transporter ===Method=>GetLoaderName==== 06/10/2026 03:07:05 PM =====RD2 03.10.2026
+Select ld_Name from VIB_LOADER where ld_code='6'
+===Class=>Truck ===Method=>CheckValidTruckNo==== 06/10/2026 03:07:05 PM =====RD2 03.10.2026
+select tr_no,TR_TP_CD,TP_NAME,MD_CODE,MD_NAME,getdate() AS CruDate,isnull(TR_CATEG,0)TR_CATEG from VIB_TRUCKS  
+left outer join VIB_TRANS on tp_code = VIB_TRUCKS.TR_TP_CD 
+left outer join CENTRE_MODES_MAP on CMD_CODE=TR_MODE
+left outer join VIB_MODES on CMD_MODECODE = MD_CODE
+where tr_no='UP21CN0685'
+===Class=>Token ===Method=>CheckTruckInTGT==== 06/10/2026 03:07:05 PM =====RD2 03.10.2026
+Select 'Token' from VIB_T_Token where tt_truck='UP21CN0685'
+===Class=>Token ===Method=>CheckTruckInTGT==== 06/10/2026 03:07:05 PM =====RD2 03.10.2026
+select 'Gross' from VIB_truckdat where t_truck='UP21CN0685' and isnull(t_tare,0)=0
+===Class=>AssignCardNumber ===Method=>GetCardMode==== 06/10/2026 03:07:20 PM =====RD2 03.10.2026
+Select sc_mode from CardNumber where sc_cardnumber='8D4DB83C'
+===Class=>AssignCardNumber ===Method=>GetCardNo==== 06/10/2026 03:07:20 PM =====RD2 03.10.2026
+Select sc_number from CardNumber where sc_cardnumber='8D4DB83C'
+===Class=>GWControl ===Method=>getModeGroup==== 06/10/2026 03:07:24 PM =====RD2 03.10.2026
+SELECT * FROM MODEGROUP ORDER BY MODECODE
+===Class=>AssignCardNumber ===Method=>getGridData==== 06/10/2026 03:07:24 PM =====RD2 03.10.2026
+Select sc_number,sc_cardnumber,sc_status,MODENAME md_name,SC_CRD_RUN_STATUS from cardnumber join modegroup on sc_mode=MODECODE order by SC_NUMBER
+===Class=>AssignCardNumber ===Method=>numberstatus==== 06/10/2026 03:07:27 PM =====RD2 03.10.2026
+select count(SC_NUMBER) from cardnumber where sc_number ='45345'
+===Class=>AssignCardNumber ===Method=>CheckCard==== 06/10/2026 03:07:27 PM =====RD2 03.10.2026
+select count(SC_CARDNUMBER) from cardnumber where SC_CARDNUMBER ='8D4DB83C'
+===Class=>AssignCardNumber ===Method=>cardnumberinsert==== 06/10/2026 03:07:29 PM =====RD2 03.10.2026
+insert into cardnumber(SC_NUMBER,  SC_CARDNUMBER,  SC_STATUS,  SC_CRD_RUN_STATUS,  SC_CR_DATE,  SC_MODE)values('45345','8D4DB83C',1,0,getdate(),'9')
+===Class=>AssignCardNumber ===Method=>getGridData==== 06/10/2026 03:07:31 PM =====RD2 03.10.2026
+Select sc_number,sc_cardnumber,sc_status,MODENAME md_name,SC_CRD_RUN_STATUS from cardnumber join modegroup on sc_mode=MODECODE order by SC_NUMBER
+===Class=>AssignCardNumber ===Method=>numberstatus==== 06/10/2026 03:07:31 PM =====RD2 03.10.2026
+select count(SC_NUMBER) from cardnumber where sc_number =''
+===Class=>AssignCardNumber ===Method=>GetCardMode==== 06/10/2026 03:07:33 PM =====RD2 03.10.2026
+Select sc_mode from CardNumber where sc_cardnumber='8D4DB83C'
+===Class=>AssignCardNumber ===Method=>GetCardNo==== 06/10/2026 03:07:33 PM =====RD2 03.10.2026
+Select sc_number from CardNumber where sc_cardnumber='8D4DB83C'
+===Class=>PurTokenCaneWt ===Method=>CheckCardStatus==== 06/10/2026 03:07:33 PM =====RD2 03.10.2026
+Select sc_crd_run_status from cardnumber where sc_cardnumber='8D4DB83C'
+===Class=>ModeOfSupply ===Method=>GetModGroupForCentre==== 06/10/2026 03:07:33 PM =====RD2 03.10.2026
+Select CMD_MODECATEG from CENTRE_MODES_MAP where CMD_MODECODE='5'
+===Class=>Token ===Method=>getLastTruckTare==== 06/10/2026 03:07:33 PM =====RD2 03.10.2026
+select top(1) T_TR_DATE_TIME,t_challan,t_centre from VIB_TruckDat where t_truck='UP21CN0685' order by T_TR_DATE_TIME DESC
+===Class=>Center ===Method=>get_splCentre==== 06/10/2026 03:07:33 PM =====RD2 03.10.2026
+Select isnull(c_spl,0) from VIB_CENTRE where c_code='151'
+===Class=>Constr ===Method=>getDateTime==== 06/10/2026 03:07:34 PM =====RD2 03.10.2026
+Select getdate()
+===Class=>GWControl ===Method=>SetData==== 06/10/2026 03:07:34 PM =====RD2 03.10.2026
+SELECT CON_ID,CON_VALUE FROM WEIGHT_PARAM WHERE CON_ID=154
+===Class=>Constr ===Method=>getDateTime==== 06/10/2026 03:07:34 PM =====RD2 03.10.2026
+Select getdate()
+===Class=>Truck ===Method=>CheckValidTruckNo==== 06/10/2026 03:07:34 PM =====RD2 03.10.2026
+select tr_no,TR_TP_CD,TP_NAME,MD_CODE,MD_NAME,getdate() AS CruDate,isnull(TR_CATEG,0)TR_CATEG from VIB_TRUCKS  
+left outer join VIB_TRANS on tp_code = VIB_TRUCKS.TR_TP_CD 
+left outer join CENTRE_MODES_MAP on CMD_CODE=TR_MODE
+left outer join VIB_MODES on CMD_MODECODE = MD_CODE
+where tr_no='UP21CN0685'
+===Class=>Token ===Method=>CheckTruckInTGT==== 06/10/2026 03:07:34 PM =====RD2 03.10.2026
+Select 'Token' from VIB_T_Token where tt_truck='UP21CN0685'
+===Class=>Token ===Method=>CheckTruckInTGT==== 06/10/2026 03:07:34 PM =====RD2 03.10.2026
+select 'Gross' from VIB_truckdat where t_truck='UP21CN0685' and isnull(t_tare,0)=0
+===Class=>Token ===Method=>CheckChallanValid==== 06/10/2026 03:07:34 PM =====RD2 03.10.2026
+Select 'Token' from VIB_T_Token where tt_tag=0 AND  tt_chln=1510006
+===Class=>Token ===Method=>CheckChallanValid==== 06/10/2026 03:07:34 PM =====RD2 03.10.2026
+select (case when isnull(t_tare,0)>0 then 'Tare' else 'Gross' end) from VIB_TRUCKDAT where t_tag=0 AND t_challan='1510006'
+===Class=>PurTokenCaneWt ===Method=>InsertToken==== 06/10/2026 03:07:34 PM =====RD2 03.10.2026
+declare  @res varchar(100);
+exec GW_CTOKEN
+@CardNo='45345',
+@Fimg=' ',
+@Bimg=' ',
+@Shift='A',
+@TDate='2026-10-06 15:07:33',
+@TKTIME='1507',
+@CaneCategory='10',
+@CDate='2025-11-08 00:00:00',
+@CTime='1322',
+@ADate='2025-11-08 00:00:00',
+@ATime='1321',
+@DDate='2025-11-08 00:00:00',
+@DTime='1321',
+@tmode='5',
+@Loader='6',
+@Transpoter='11',
+@Truck='UP21CN0685',
+@CenterCode='151',
+@Challanno='1510006',
+@CounterNo='2',
+@DRIVER='SD',
+@TOKEN_JOONA='0',
+@KACHA_NO='0',
+@TNILL='0',
+@CBAL='1454.540',
+@CCLERK='158',
+@tUser='SU',
+@PLOTNILL='0',
+@FACTORYVEHCLENO='0',
+@KACHA_NO_UPDATE='0',
+@MODEGRP='1',
+@res=@res OUTPUT
+print @res
+
+===Class=>Token ===Method=>btnSave_Click==== 06/10/2026 03:07:36 PM =====RD2 03.10.2026
+SELECT * FROM VIEW_TTOKEN_PRINT where tt_no=112448
+===Class=>AssignCardNumber ===Method=>numberstatus==== 06/10/2026 03:08:37 PM =====RD2 03.10.2026
+select count(SC_NUMBER) from cardnumber where sc_number =''
+===Class=>AssignCardNumber ===Method=>numberstatus==== 06/10/2026 03:08:38 PM =====RD2 03.10.2026
+select count(SC_NUMBER) from cardnumber where sc_number =''
