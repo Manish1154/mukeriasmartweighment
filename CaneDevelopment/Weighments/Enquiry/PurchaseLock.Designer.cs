@@ -30,15 +30,6 @@
         {
             this.components = new System.ComponentModel.Container();
             sql_san.numberfields numberfields1 = new sql_san.numberfields();
-            sql_san.numberfields numberfields2 = new sql_san.numberfields();
-            sql_san.numberfields numberfields3 = new sql_san.numberfields();
-            sql_san.numberfields numberfields4 = new sql_san.numberfields();
-            sql_san.numberfields numberfields5 = new sql_san.numberfields();
-            sql_san.numberfields numberfields6 = new sql_san.numberfields();
-            sql_san.numberfields numberfields7 = new sql_san.numberfields();
-            sql_san.numberfields numberfields8 = new sql_san.numberfields();
-            sql_san.numberfields numberfields9 = new sql_san.numberfields();
-            sql_san.numberfields numberfields10 = new sql_san.numberfields();
             this.txtVillageCode = new System.Windows.Forms.TextBox();
             this.txtGrowerCode = new System.Windows.Forms.TextBox();
             this.txtIndentNo = new System.Windows.Forms.TextBox();
@@ -78,24 +69,29 @@
             // 
             // txtVillageCode
             // 
+            this.txtVillageCode.BackColor = System.Drawing.SystemColors.Window;
             this.txtVillageCode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtVillageCode.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
+            this.txtVillageCode.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txtVillageCode.Location = new System.Drawing.Point(103, 77);
             this.txtVillageCode.MaxLength = 6;
             this.txtVillageCode.Name = "txtVillageCode";
+            this.txtVillageCode.ReadOnly = true;
             this.san_form1.Setrequiered(this.txtVillageCode, false);
             this.san_form1.Setserial(this.txtVillageCode, 0);
             this.txtVillageCode.Size = new System.Drawing.Size(47, 23);
             this.txtVillageCode.TabIndex = 3;
-            this.txtVillageCode.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtVillageCode_KeyDown);
             // 
             // txtGrowerCode
             // 
+            this.txtGrowerCode.BackColor = System.Drawing.SystemColors.Window;
             this.txtGrowerCode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtGrowerCode.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
+            this.txtGrowerCode.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txtGrowerCode.Location = new System.Drawing.Point(103, 103);
             this.txtGrowerCode.MaxLength = 5;
             this.txtGrowerCode.Name = "txtGrowerCode";
+            this.txtGrowerCode.ReadOnly = true;
             this.san_form1.Setrequiered(this.txtGrowerCode, false);
             this.san_form1.Setserial(this.txtGrowerCode, 0);
             this.txtGrowerCode.Size = new System.Drawing.Size(47, 23);
@@ -116,28 +112,30 @@
             // 
             // txtVariety
             // 
-            this.txtVariety.BackColor = System.Drawing.Color.PapayaWhip;
+            this.txtVariety.BackColor = System.Drawing.SystemColors.Window;
             this.txtVariety.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtVariety.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
+            this.txtVariety.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txtVariety.Location = new System.Drawing.Point(103, 131);
             this.txtVariety.MaxLength = 5;
             this.txtVariety.Name = "txtVariety";
+            this.txtVariety.ReadOnly = true;
             this.san_form1.Setrequiered(this.txtVariety, false);
             this.san_form1.Setserial(this.txtVariety, 0);
             this.txtVariety.Size = new System.Drawing.Size(47, 23);
             this.txtVariety.TabIndex = 10;
-            this.txtVariety.TextChanged += new System.EventHandler(this.txtVariety_TextChanged);
-            this.txtVariety.DoubleClick += new System.EventHandler(this.txtVariety_DoubleClick);
-            this.txtVariety.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtVariety_KeyDown);
+ 
             // 
             // txtCateg
             // 
-            this.txtCateg.BackColor = System.Drawing.Color.PapayaWhip;
+            this.txtCateg.BackColor = System.Drawing.SystemColors.Window;
             this.txtCateg.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtCateg.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
+            this.txtCateg.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txtCateg.Location = new System.Drawing.Point(103, 158);
             this.txtCateg.MaxLength = 2;
             this.txtCateg.Name = "txtCateg";
+            this.txtCateg.ReadOnly = true;
             this.san_form1.Setrequiered(this.txtCateg, false);
             this.san_form1.Setserial(this.txtCateg, 0);
             this.txtCateg.Size = new System.Drawing.Size(47, 23);
@@ -158,12 +156,14 @@
             // 
             // txttokenNo
             // 
-            this.txttokenNo.BackColor = System.Drawing.Color.PapayaWhip;
+            this.txttokenNo.BackColor = System.Drawing.SystemColors.Window;
             this.txttokenNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txttokenNo.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
+            this.txttokenNo.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txttokenNo.Location = new System.Drawing.Point(549, 158);
             this.txttokenNo.MaxLength = 5;
             this.txttokenNo.Name = "txttokenNo";
+            this.txttokenNo.ReadOnly = true;
             this.san_form1.Setrequiered(this.txttokenNo, false);
             this.san_form1.Setserial(this.txttokenNo, 0);
             this.txttokenNo.Size = new System.Drawing.Size(47, 23);
@@ -171,12 +171,15 @@
             // 
             // txtgrossweight
             // 
+            this.txtgrossweight.BackColor = System.Drawing.SystemColors.Window;
             this.txtgrossweight.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtgrossweight.Enabled = false;
             this.txtgrossweight.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
+            this.txtgrossweight.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txtgrossweight.Location = new System.Drawing.Point(549, 131);
             this.txtgrossweight.MaxLength = 25;
             this.txtgrossweight.Name = "txtgrossweight";
+            this.txtgrossweight.ReadOnly = true;
             this.san_form1.Setrequiered(this.txtgrossweight, false);
             this.san_form1.Setserial(this.txtgrossweight, 0);
             this.txtgrossweight.Size = new System.Drawing.Size(100, 23);
@@ -184,12 +187,14 @@
             // 
             // txtGrossNo
             // 
-            this.txtGrossNo.BackColor = System.Drawing.Color.PapayaWhip;
+            this.txtGrossNo.BackColor = System.Drawing.SystemColors.Window;
             this.txtGrossNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtGrossNo.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
+            this.txtGrossNo.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txtGrossNo.Location = new System.Drawing.Point(369, 131);
             this.txtGrossNo.MaxLength = 5;
             this.txtGrossNo.Name = "txtGrossNo";
+            this.txtGrossNo.ReadOnly = true;
             this.san_form1.Setrequiered(this.txtGrossNo, false);
             this.san_form1.Setserial(this.txtGrossNo, 0);
             this.txtGrossNo.Size = new System.Drawing.Size(47, 23);
@@ -197,11 +202,14 @@
             // 
             // txtMobile
             // 
+            this.txtMobile.BackColor = System.Drawing.SystemColors.Window;
             this.txtMobile.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtMobile.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
+            this.txtMobile.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txtMobile.Location = new System.Drawing.Point(549, 103);
             this.txtMobile.MaxLength = 10;
             this.txtMobile.Name = "txtMobile";
+            this.txtMobile.ReadOnly = true;
             this.san_form1.Setrequiered(this.txtMobile, false);
             this.san_form1.Setserial(this.txtMobile, 0);
             this.txtMobile.Size = new System.Drawing.Size(100, 23);
@@ -289,12 +297,14 @@
             // 
             // txtpretokenNo
             // 
-            this.txtpretokenNo.BackColor = System.Drawing.Color.PapayaWhip;
+            this.txtpretokenNo.BackColor = System.Drawing.SystemColors.Window;
             this.txtpretokenNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtpretokenNo.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
+            this.txtpretokenNo.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txtpretokenNo.Location = new System.Drawing.Point(369, 158);
             this.txtpretokenNo.MaxLength = 5;
             this.txtpretokenNo.Name = "txtpretokenNo";
+            this.txtpretokenNo.ReadOnly = true;
             this.san_form1.Setrequiered(this.txtpretokenNo, false);
             this.san_form1.Setserial(this.txtpretokenNo, 0);
             this.txtpretokenNo.Size = new System.Drawing.Size(47, 23);
@@ -328,11 +338,14 @@
             // 
             // txtindatetime
             // 
+            this.txtindatetime.BackColor = System.Drawing.SystemColors.Window;
             this.txtindatetime.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtindatetime.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
+            this.txtindatetime.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txtindatetime.Location = new System.Drawing.Point(539, 51);
             this.txtindatetime.MaxLength = 10;
             this.txtindatetime.Name = "txtindatetime";
+            this.txtindatetime.ReadOnly = true;
             this.san_form1.Setrequiered(this.txtindatetime, false);
             this.san_form1.Setserial(this.txtindatetime, 0);
             this.txtindatetime.Size = new System.Drawing.Size(100, 23);
@@ -384,12 +397,15 @@
             // 
             // txtVarName
             // 
+            this.txtVarName.BackColor = System.Drawing.SystemColors.Window;
             this.txtVarName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtVarName.Enabled = false;
             this.txtVarName.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
+            this.txtVarName.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txtVarName.Location = new System.Drawing.Point(151, 131);
             this.txtVarName.MaxLength = 25;
             this.txtVarName.Name = "txtVarName";
+            this.txtVarName.ReadOnly = true;
             this.san_form1.Setrequiered(this.txtVarName, false);
             this.san_form1.Setserial(this.txtVarName, 0);
             this.txtVarName.Size = new System.Drawing.Size(125, 23);
@@ -397,12 +413,15 @@
             // 
             // txtFatherName
             // 
+            this.txtFatherName.BackColor = System.Drawing.SystemColors.Window;
             this.txtFatherName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtFatherName.Enabled = false;
             this.txtFatherName.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
+            this.txtFatherName.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txtFatherName.Location = new System.Drawing.Point(344, 103);
             this.txtFatherName.MaxLength = 50;
             this.txtFatherName.Name = "txtFatherName";
+            this.txtFatherName.ReadOnly = true;
             this.san_form1.Setrequiered(this.txtFatherName, false);
             this.san_form1.Setserial(this.txtFatherName, 0);
             this.txtFatherName.Size = new System.Drawing.Size(203, 23);
@@ -410,11 +429,14 @@
             // 
             // txtIndentDate
             // 
+            this.txtIndentDate.BackColor = System.Drawing.SystemColors.Window;
             this.txtIndentDate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtIndentDate.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
+            this.txtIndentDate.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txtIndentDate.Location = new System.Drawing.Point(344, 51);
             this.txtIndentDate.MaxLength = 10;
             this.txtIndentDate.Name = "txtIndentDate";
+            this.txtIndentDate.ReadOnly = true;
             this.san_form1.Setrequiered(this.txtIndentDate, false);
             this.san_form1.Setserial(this.txtIndentDate, 0);
             this.txtIndentDate.Size = new System.Drawing.Size(100, 23);
@@ -422,12 +444,15 @@
             // 
             // txtGrowerName
             // 
+            this.txtGrowerName.BackColor = System.Drawing.SystemColors.Window;
             this.txtGrowerName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtGrowerName.Enabled = false;
             this.txtGrowerName.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
+            this.txtGrowerName.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txtGrowerName.Location = new System.Drawing.Point(151, 103);
             this.txtGrowerName.MaxLength = 50;
             this.txtGrowerName.Name = "txtGrowerName";
+            this.txtGrowerName.ReadOnly = true;
             this.san_form1.Setrequiered(this.txtGrowerName, false);
             this.san_form1.Setserial(this.txtGrowerName, 0);
             this.txtGrowerName.Size = new System.Drawing.Size(192, 23);
@@ -451,12 +476,15 @@
             // 
             // txtVillageName
             // 
+            this.txtVillageName.BackColor = System.Drawing.SystemColors.Window;
             this.txtVillageName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtVillageName.Enabled = false;
             this.txtVillageName.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
+            this.txtVillageName.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txtVillageName.Location = new System.Drawing.Point(151, 77);
             this.txtVillageName.MaxLength = 25;
             this.txtVillageName.Name = "txtVillageName";
+            this.txtVillageName.ReadOnly = true;
             this.san_form1.Setrequiered(this.txtVillageName, false);
             this.san_form1.Setserial(this.txtVillageName, 0);
             this.txtVillageName.Size = new System.Drawing.Size(192, 23);
@@ -537,37 +565,10 @@
             this.san_form1.is_closeonescape = true;
             this.san_form1.mdichildcalls = null;
             this.san_form1.mdiparent = null;
-            numberfields1.num_control = this.txtVillageCode;
+            numberfields1.num_control = this.txtIndentNo;
             numberfields1.num_type = sql_san.san_form.numbertype.number;
-            numberfields2.num_control = this.txtGrowerCode;
-            numberfields2.num_type = sql_san.san_form.numbertype.number;
-            numberfields3.num_control = this.txtIndentNo;
-            numberfields3.num_type = sql_san.san_form.numbertype.number;
-            numberfields4.num_control = this.txtVariety;
-            numberfields4.num_type = sql_san.san_form.numbertype.number;
-            numberfields5.num_control = this.txtCateg;
-            numberfields5.num_type = sql_san.san_form.numbertype.number;
-            numberfields6.num_control = this.lblpretoken;
-            numberfields6.num_type = sql_san.san_form.numbertype.number;
-            numberfields7.num_control = this.txttokenNo;
-            numberfields7.num_type = sql_san.san_form.numbertype.number;
-            numberfields8.num_control = this.txtgrossweight;
-            numberfields8.num_type = sql_san.san_form.numbertype.number;
-            numberfields9.num_control = this.txtGrossNo;
-            numberfields9.num_type = sql_san.san_form.numbertype.number;
-            numberfields10.num_control = this.txtIndentNo;
-            numberfields10.num_type = sql_san.san_form.numbertype.number;
             this.san_form1.num_fields = new sql_san.numberfields[] {
-        numberfields1,
-        numberfields2,
-        numberfields3,
-        numberfields4,
-        numberfields5,
-        numberfields6,
-        numberfields7,
-        numberfields8,
-        numberfields9,
-        numberfields10};
+        numberfields1};
             this.san_form1.start_control = null;
             this.san_form1.StringFields = new sql_san.StringField[0];
             this.san_form1.submit_button = null;

@@ -108,32 +108,32 @@ namespace VibrantLib.Classes
 
         const string TTokenTable = "t_token";
 
-        static bool CentreCategTokenOk(string tokenNo, out int t)
+        static bool CentrechallanNoOk(string challanNo, out int t)
         {
-            return int.TryParse((tokenNo ?? "").Trim(), out t);
+            return int.TryParse((challanNo ?? "").Trim(), out t);
         }
 
-        public DataTable CentreCategCheckTToken(string tokenNo)
+        public DataTable CentreCategCheckTToken(string challanNo)
         {
             int t;
-            if (!CentreCategTokenOk(tokenNo, out t)) return null;
-            string query = "select * from " + TTokenTable + " where tt_no='" + t + "'";
+            if (!CentrechallanNoOk(challanNo, out t)) return null;
+            string query = "select * from " + TTokenTable + " where tt_Chln='" + t + "'";
             return oracle.OracleDb.get_Table(query, Constr.constr);
         }
 
-        public DataTable CentreCategCheckTruckdat(string tokenNo)
+        public DataTable CentreCategCheckTruckdat(string challanNo)
         {
             int t;
-            if (!CentreCategTokenOk(tokenNo, out t)) return null;
-            string query = "select * from vib_truckdat where T_TOKEN='" + t + "' and T_TARE=0";
+            if (!CentrechallanNoOk(challanNo, out t)) return null;
+            string query = "select * from vib_truckdat where T_CHALLAN='" + t + "' and T_TARE=0";
             return oracle.OracleDb.get_Table(query, Constr.constr);
         }
 
-        public DataTable CentreCategTTokenData(string tokenNo)
+        public DataTable CentreCategTTokenData(string challanNo)
         {
             int t;
-            if (!CentreCategTokenOk(tokenNo, out t)) return null;
-            string query = @"select tt_no, TT_C_Wt, Format(TT_Date,'dd-MM-yyyy') TT_Date, TT_Time, tt_cnt, c_name,
+            if (!CentrechallanNoOk(challanNo, out t)) return null;
+            string query = @"select tt_chln,tt_no, TT_C_Wt, Format(TT_Date,'dd-MM-yyyy') TT_Date, TT_Time, tt_cnt, c_name,
                                     TT_NILL, tt_truck, Format(tt_A_CDT,'dd-MM-yyyy') tt_A_CDT, tt_A_CNT,
                                     Format(TT_D_CDT,'dd-MM-yyyy') TT_D_CDT, TT_D_CNT, TT_CHLN, TT_Oper, TT_99BAL,
                                     tt_tp_cd, TP_Name, tt_cclerk, CL_NAME, tt_card_NO, tt_CaTEG,tt_tag
@@ -141,53 +141,43 @@ namespace VibrantLib.Classes
                              left outer join vib_centre on c_code = TT_cnt
                              left outer join vib_centre_clerk on CL_Code = tt_cclerk
                              left outer join vib_Trans on tp_code = tt_tp_cd
-                             where tt_no='" + t + "'";
+                             where tt_chln='" + t + "'";
             return oracle.OracleDb.get_Table(query, Constr.constr);
         }
 
-        public DataTable CentreCategTruckdatData(string tokenNo)
+        public DataTable CentreCategTruckdatData(string challanNo)
         {
             int t;
-            if (!CentreCategTokenOk(tokenNo, out t)) return null;
-            string query = @"select T_TOKEN, T_TRUCK, T_CHALLAN, T_CATEG, T_TP_CD, TP_Name, T_NILL, T_99BAL, T_CARD_NO, T_C_WT, T_CCLERK,T_TAG
-                             from vib_truckdat
-                             left outer join vib_Trans on tp_code = T_TP_CD
-                             where T_TOKEN='" + t + "' and T_TARE=0";
+            if (!CentrechallanNoOk(challanNo, out t)) return null;
+            string query = @"select T_TOKEN, T_TRUCK, T_CHALLAN, T_CATEG, T_TP_CD, TP_Name, T_NILL, T_99BAL, T_CARD_NO, T_C_WT, T_CCLERK,T_TAG,
+C_CODE,C_NAME, Format(T_TT_DATE_TIME,'dd-MM-yyyy') TokenDate,Format(T_TT_DATE_TIME,'HHmm') TokenTime,
+Format(T_A_CNDT,'dd-MM-yyyy') T_A_CNDT,T_A_CNT,Format(T_D_CNDT,'dd-MM-yyyy') T_D_CNDT,T_D_CNT,T_GETPASS,T_GROSS
+from vib_truckdat
+left outer join vib_Trans on tp_code = T_TP_CD
+left outer join vib_centre on c_code = T_CENTRE
+                             where T_CHALLAN='" + t + "' and T_TARE=0";
             return oracle.OracleDb.get_Table(query, Constr.constr);
         }
 
-        public bool CentreCategUpdateTToken(string tokenNo, string categ)
-        {
-            int t;
-            if (!CentreCategTokenOk(tokenNo, out t)) return false;
-            string query = "Update " + TTokenTable + " set tt_CaTEG='" + categ.Replace("'", "''") + "' where tt_no='" + t + "'";
-            return oracle.OracleDb.ExecuteNonQuery(query, Constr.constr) > 0;
-        }
-
-        public bool CentreCategUpdateTruckdat(string tokenNo, string categ)
-        {
-            int t;
-            if (!CentreCategTokenOk(tokenNo, out t)) return false;
-            string query = "Update vib_truckdat set T_CATEG='" + categ.Replace("'", "''") + "' where T_TOKEN='" + t + "' and T_TARE=0";
-            return oracle.OracleDb.ExecuteNonQuery(query, Constr.constr) > 0;
-        }
 
 
-        public bool CentreCategUpdateTTokenLock(string tokenNo, string lockVal)
+
+
+        public bool CentreCategUpdateTTokenLock(string challanNo, string lockVal)
         {
             int t;
-            if (!CentreCategTokenOk(tokenNo, out t)) return false;
+            if (!CentrechallanNoOk(challanNo, out t)) return false;
             string v = (lockVal == "1") ? "1" : "0";
-            string query = "Update " + TTokenTable + " set tt_tag='" + v + "' where tt_no='" + t + "'";
+            string query = "Update " + TTokenTable + " set tt_tag='" + v + "' where tt_chln='" + t + "'";
             return oracle.OracleDb.ExecuteNonQuery(query, Constr.constr) > 0;
         }
 
-        public bool CentreCategUpdateTruckdatLock(string tokenNo, string lockVal)
+        public bool CentreCategUpdateTruckdatLock(string challanNo, string lockVal)
         {
             int t;
-            if (!CentreCategTokenOk(tokenNo, out t)) return false;
+            if (!CentrechallanNoOk(challanNo, out t)) return false;
             string v = (lockVal == "1") ? "1" : "0";
-            string query = "Update vib_truckdat set T_TAG='" + v + "' where T_TOKEN='" + t + "' and T_TARE=0";
+            string query = "Update vib_truckdat set T_TAG='" + v + "' where T_CHALLAN='" + t + "' and T_TARE=0";
             return oracle.OracleDb.ExecuteNonQuery(query, Constr.constr) > 0;
         }
 

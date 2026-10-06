@@ -19,12 +19,9 @@ namespace CaneDevelopment.Weighments.Enquiry
         ClActionMenu AMenu = new ClActionMenu();
         ParamControl pobj = new ParamControl();
         public static int CurVal = 0;
-        public static int TotalRecord = 0;
+       
 
-        ToolStripMenuItem menuitem;
-        public static int ISModify = 0;
-        public static int ISDelete = 0;
-        string OldCateg = "", OldVar = "";
+
 
         string OldLock = "";
 
@@ -41,41 +38,12 @@ namespace CaneDevelopment.Weighments.Enquiry
         private void PurchaseVarietychange_Load(object sender, EventArgs e)
         {
             san_form1.start();
-            DisableControl();
+            
         }
 
-        private void DisableControl()
-        {
-            txtindatetime.Enabled = false;
-            txtVillageCode.Enabled = false;
-            txtVillageName.Enabled = false;
-            txtIndentDate.Enabled = false;
-            txtGrowerCode.Enabled = false;
-            txtGrowerName.Enabled = false;
-            txtFatherName.Enabled = false;
-            txtMobile.Enabled = false;
-            txtVariety.Enabled = false;
-            txtVarName.Enabled = false;
-            txtCateg.Enabled = false;
-            txtGrossNo.Enabled = false;
-            txtgrossweight.Enabled = false;
-            txtpretokenNo.Enabled = false;
-            txttokenNo.Enabled = false;
-        }
+       
 
-        private void EnableControl()
-        {
-            txtindatetime.Enabled = false;
-            txtVillageCode.Enabled = false;
-            txtIndentDate.Enabled = false;
-            txtGrowerCode.Enabled = false;
-            txtMobile.Enabled = false;
-            txtGrossNo.Enabled = false;
-            txtgrossweight.Enabled = false;
-            txtpretokenNo.Enabled = false;
-            txttokenNo.Enabled = false;
-            txtVariety.Enabled = true;
-        }
+       
 
         void DisplayRecord(DataSet Ds)
         {
@@ -92,12 +60,9 @@ namespace CaneDevelopment.Weighments.Enquiry
             txtIndentDate.Text = Ds.Tables[0].Rows[CurVal - 1]["Tk_InDDT"].ToString();
             txtVariety.Text = Ds.Tables[0].Rows[CurVal - 1]["TK_VAR_HHT"].ToString();
             txtVarName.Text = Ds.Tables[0].Rows[CurVal - 1]["vr_name"].ToString();
-            txtCateg.Text = Ds.Tables[0].Rows[CurVal - 1]["TK_CATEG_HHT"].ToString();
-            // Lock status (checkbox)
+            txtCateg.Text = Ds.Tables[0].Rows[CurVal - 1]["TK_CATEG_HHT"].ToString();          
             OldLock = Ds.Tables[0].Rows[CurVal - 1]["TK_RP_FLAG"].ToString();
-            txtlockstatus.Checked = (OldLock == "1");
-            OldCateg = txtCateg.Text;
-            OldVar = txtVariety.Text;
+            txtlockstatus.Checked = (OldLock == "1");          
             TN = txtpretokenNo.Text;
 
         }
@@ -120,10 +85,7 @@ namespace CaneDevelopment.Weighments.Enquiry
             txtCateg.Text = Ds.Tables[0].Rows[0]["TK_CATEG"].ToString();
             txttokenNo.Text = Ds.Tables[0].Rows[0]["TK_NO"].ToString();
             OldLock = Ds.Tables[0].Rows[CurVal - 1]["TK_LFLAG"].ToString();
-            txtlockstatus.Checked = (OldLock == "1");
-
-            OldCateg = txtCateg.Text;
-            OldVar = txtVariety.Text;
+            txtlockstatus.Checked = (OldLock == "1");          
             TN = txttokenNo.Text;
         }
 
@@ -146,11 +108,7 @@ namespace CaneDevelopment.Weighments.Enquiry
             txtGrossNo.Text = Ds.Tables[0].Rows[0]["GR_NO"].ToString();
             txtgrossweight.Text = Ds.Tables[0].Rows[0]["GR_QTY"].ToString();
             OldLock = Ds.Tables[0].Rows[CurVal - 1]["GR_LFLAG"].ToString();
-            txtlockstatus.Checked = (OldLock == "1");
-            //txttokenNo.Text = Ds.Tables[0].Rows[0]["GR_TOKEN"].ToString();
-
-            OldCateg = txtCateg.Text;
-            OldVar = txtVariety.Text;
+            txtlockstatus.Checked = (OldLock == "1");            
             TN = Ds.Tables[0].Rows[0]["GR_TOKEN"].ToString();
         }
 
@@ -184,7 +142,6 @@ namespace CaneDevelopment.Weighments.Enquiry
             foundInVibToken = false;
             foundInVibGross = false;
 
-            EnableControl();
         }
 
         private void btnUpdate_Click(object sender, EventArgs e)
@@ -194,31 +151,26 @@ namespace CaneDevelopment.Weighments.Enquiry
                 var confirmResult = MessageBox.Show("Do you want to Upadte data??", "Confirm Update!!", MessageBoxButtons.YesNo);
                 if (confirmResult == DialogResult.Yes)
                 {
-                    string TableName = "";
-                    string CategCol = "";
-                    string VarCol = "";
+                    string TableName = "";                   
                     string LockCol = "";
                     if (foundInVibGross)
                     {
                         TableName = "vib_gross";
-                        CategCol = "GR_CATEG";
-                        VarCol = "GR_VAR";
+                    
                         LockCol = "GR_LFLAG";
 
                     }
                     else if (foundInVibToken)
                     {
                         TableName = "vib_token";
-                        CategCol = "TK_CATEG";
-                        VarCol = "TK_VAR";
+                    
                         LockCol = "TK_LFLAG";
 
                     }
                     else if (foundInTokenHHT)
                     {
                         TableName = "token_hht";
-                        CategCol = "TK_CATEG_HHT";
-                        VarCol = "TK_VAR_HHT";
+                      
                         LockCol = "TK_STATUS";
 
                     }
@@ -229,18 +181,7 @@ namespace CaneDevelopment.Weighments.Enquiry
                     }
 
 
-                    if (OldCateg.Trim() != txtCateg.Text.Trim())
-                    {
-                        int oldCategVal, newCategVal;
-                        bool oldOk = int.TryParse(OldCateg.Trim(), out oldCategVal);
-                        bool newOk = int.TryParse(txtCateg.Text.Trim(), out newCategVal);
-
-                        if (oldOk && newOk && newCategVal < oldCategVal)
-                        {
-                            MessageBox.Show("Category cannot be downgraded.", "Not Allowed");
-                            return;
-                        }
-                    }
+                   
                     string UpdateQuery = "";
                     string NewLock = "";
                     if (foundInTokenHHT)
@@ -295,69 +236,13 @@ namespace CaneDevelopment.Weighments.Enquiry
             }
         }
 
-        private void txtVariety_TextChanged(object sender, EventArgs e)
-        {
-            txtVarName.Text = "";
-            txtCateg.Text = "";
-            Category();
-            if (txtVariety.Text.Trim().Length > 1)
-            {
-                DataTable Dt = obj.getVarName(txtVariety.Text.Trim());
-                if (Dt.Rows.Count > 0)
-                {
-                    string Varname = Dt.Rows[0]["vr_name"].ToString();
-                    string Catg = Dt.Rows[0]["vr_catg"].ToString();
-                    Catg = Catg + "0";
-                    txtCateg.Text = Catg.ToString();
-                    txtVarName.Text = Varname.ToString();
-                }
-            }
-        }
+       
 
-        private void txtVariety_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.F1)
-            {
-                txtUserCodeHelp();
-            }
-        }
+      
 
-        void txtUserCodeHelp()
-        {
-            if (txtCateg.Text.Length > 0)
-            {
-                string Cate = txtCateg.Text.Substring(0, 1);
-                string Query = "select cast(vr_code as VARCHAR(10))vr_code,cast(vr_name as VARCHAR(100))vr_name from vib_Variety where vr_catg = '" + Cate + "' order by cast(vr_code as int)";
-                if (Cate == "0")
-                {
-                    Query = "select cast(vr_code as VARCHAR(10))vr_code,cast(vr_name as VARCHAR(100))vr_name from vib_Variety order by cast(vr_code as int)";
-                }
-                DataTable dt = VibrantLib.Classes.oracle.OracleDb.get_Table(Query, Constr.constr);
-                helpdialog hvr = new helpdialog(dt, txtVariety, 1);
-                hvr.ShowDialog();
-            }
-        }
+     
 
-        private void txtVillageCode_KeyDown(object sender, KeyEventArgs e)
-        {
-        }
-
-        private void txtVariety_DoubleClick(object sender, EventArgs e)
-        {
-            txtUserCodeHelp();
-        }
-
-        void Category()
-        {
-            if (txtVariety.Text.Trim().Length > 0)
-            {
-                txtCateg.Enabled = false;
-            }
-            else
-            {
-                txtCateg.Enabled = true;
-            }
-        }
+        
 
         private void txtIndentNo_Leave(object sender, EventArgs e)
         {
@@ -417,18 +302,16 @@ namespace CaneDevelopment.Weighments.Enquiry
                     return;
                 }
 
-                DisableControl();
 
                 if (foundInTokenHHT)
                 {
                     DataSet DS = obj.PurchaseIndent_Data(indNo);
                     if (DS != null && DS.Tables[0] != null && DS.Tables[0].Rows.Count > 0)
-                    {
-                        TotalRecord = DS.Tables[0].Rows.Count;
+                    {                     
                         CurVal = 1;
                         DisplayRecord(DS);
                     }
-                    txtVariety.Enabled = true;
+        
                 }
                 if (foundInVibToken)
                 {
@@ -437,7 +320,7 @@ namespace CaneDevelopment.Weighments.Enquiry
                     {
                         DisplayRecordFromToken(DSTok);
                     }
-                    txtVariety.Enabled = true;
+              
                 }
 
                 if (foundInVibGross)
@@ -447,7 +330,7 @@ namespace CaneDevelopment.Weighments.Enquiry
                     {
                         DisplayRecordFromGross(DSGross);
                     }
-                    txtVariety.Enabled = true;
+                   
                 }
 
                 INd = indNo;
