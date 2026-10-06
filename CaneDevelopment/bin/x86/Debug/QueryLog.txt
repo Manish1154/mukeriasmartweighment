@@ -1,2 +1,2 @@
-===Class=>login ===Method=>GetPass==== 06/10/2026 08:48:26 AM =====
+===Class=>login ===Method=>GetPass==== 06/10/2026 10:41:56 AM =====
 SELECT PASSWD3,CAST(VALIDITY_DATE AS DATE)VALIDITY_DATE,GETDATE() CURDATE,ISLogin,Machine,USER_LOGIN,isactive,USER_NAME FROM VIBUSERS where upper(USER_LOGIN)='SU'
