@@ -368,9 +368,9 @@ namespace CaneDevelopment.Weighments.Enquiry
                 }
 
                 List<string> foundTables = new List<string>();
-                if (foundInTokenHHT) foundTables.Add("TOKEN_HHT");
-                if (foundInVibToken) foundTables.Add("vib_token");
                 if (foundInVibGross) foundTables.Add("VIB_GROSS");
+                else if (foundInTokenHHT) foundTables.Add("TOKEN_HHT");
+                else if (foundInVibToken) foundTables.Add("vib_token");
 
                 MessageBox.Show("Data found in: " + string.Join(", ", foundTables),
                     "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);

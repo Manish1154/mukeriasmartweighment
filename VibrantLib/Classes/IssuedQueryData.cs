@@ -237,7 +237,7 @@ namespace VibrantLib.Classes
         }
         public DataTable CheckIndentInTokenHHT(string IndNo)
         {
-            string query = "select * from TOKEN_HHT where TK_INDNO_HHT=" + IndNo;
+            string query = "select * from TOKEN_HHT where TK_INDNO_HHT=" + IndNo + " and TK_STATUS=0";
             return oracle.OracleDb.get_Table(query, Constr.constr);
         }
         public DataTable CheckIndentInVibToken(string IndNo)
@@ -253,7 +253,7 @@ namespace VibrantLib.Classes
         public bool UpdateTokenHHT(string TokenNo, string IndNo, string UpdateQuery)
         {
             bool s = false;
-            string query = "Update token_hht set " + UpdateQuery + " where TK_NO_HHT = '" + TokenNo + "' and TK_INDNO_HHT='" + IndNo + "'";
+            string query = "Update token_hht set " + UpdateQuery + " where TK_NO_HHT = '" + TokenNo + "' and TK_INDNO_HHT='" + IndNo + "' and TK_STATUS=0";
             int i = oracle.OracleDb.ExecuteNonQuery(query, Constr.constr);
             if (i > 0)
             {
@@ -275,7 +275,7 @@ namespace VibrantLib.Classes
         public bool UpdateVibGross(string GrossNo, string IndNo, string UpdateQuery)
         {
             bool s = false;
-            string query = "Update vib_gross set " + UpdateQuery + " where GR_NO = '" + GrossNo + "' and GR_INDNO='" + IndNo + "'";
+            string query = "Update vib_gross set " + UpdateQuery + " where GR_TOKEN = '" + GrossNo + "' and GR_INDNO='" + IndNo + "'";
             int i = oracle.OracleDb.ExecuteNonQuery(query, Constr.constr);
             if (i > 0)
             {
