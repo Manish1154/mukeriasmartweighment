@@ -1,0 +1,802 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <report>
+    <page Lines="33" Purchyies="3">
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="375" PointY="55">
+        <Value />
+        <Row>2</Row>
+        <Column>20</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="375" PointY="75">
+        <Value />
+        <Row>0</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="375" PointY="95">
+        <Value />
+        <Row>0</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="189" PointY="48">
+        <Value />
+        <Row>3</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="137" PointY="71">
+        <Value />
+        <Row>5</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtValue" PointX="190" PointY="80">
+        <Value />
+        <Row>4</Row>
+        <Column>28</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="20" PointY="40">
+        <Value>TRUCK TARE FACTORY SLIP</Value>
+        <Row>2</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="20" PointY="60">
+        <Value> ==============================================================================</Value>
+        <Row>3</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="0" PointY="0">
+        <Value>===========================</Value>
+        <Row>0</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="0" PointY="0">
+        <Value>0</Value>
+        <Row>6</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="40" PointY="120">
+        <Value>GatePass No.</Value>
+        <Row>6</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="0" PointY="0">
+        <Value>:</Value>
+        <Row>0</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="240" PointY="140">
+        <Value>CHLN:</Value>
+        <Row>7</Row>
+        <Column>23</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="0" PointY="0">
+        <Value>0</Value>
+        <Row>0</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="134" PointY="120">
+        <Value>T_GATEPASS</Value>
+        <Row>6</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="300" PointY="140">
+        <Value>T_CHALLAN</Value>
+        <Row>7</Row>
+        <Column>29</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="40" PointY="140">
+        <Value>Token No.</Value>
+        <Row>7</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="0" PointY="0">
+        <Value>:</Value>
+        <Row>0</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="135" PointY="140">
+        <Value>T_TOKEN</Value>
+        <Row>7</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="0" PointY="0">
+        <Value />
+        <Row>0</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="0" PointY="0">
+        <Value>:</Value>
+        <Row>0</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="360" PointY="100">
+        <Value />
+        <Row>5</Row>
+        <Column>36</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="40" PointY="160">
+        <Value>Tare Date</Value>
+        <Row>8</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="0" PointY="0">
+        <Value />
+        <Row>0</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="135" PointY="160">
+        <Value />
+        <Row>8</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="240" PointY="100">
+        <Value />
+        <Row>5</Row>
+        <Column>27</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="0" PointY="0">
+        <Value>:</Value>
+        <Row>0</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="210" PointY="160">
+        <Value />
+        <Row>8</Row>
+        <Column>29</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="40" PointY="180">
+        <Value>Gross Date</Value>
+        <Row>9</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="132" PointY="200">
+        <Value />
+        <Row>0</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="135" PointY="180">
+        <Value />
+        <Row>9</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="210" PointY="180">
+        <Value />
+        <Row>9</Row>
+        <Column>29</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="40" PointY="200">
+        <Value>Token Date</Value>
+        <Row>10</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="0" PointY="0">
+        <Value>0</Value>
+        <Row>0</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="135" PointY="200">
+        <Value />
+        <Row>10</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="210" PointY="200">
+        <Value />
+        <Row>10</Row>
+        <Column>29</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="40" PointY="240">
+        <Value>Centre Name</Value>
+        <Row>12</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="0" PointY="0">
+        <Value>:</Value>
+        <Row>0</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="135" PointY="220">
+        <Value>T_CENTRE</Value>
+        <Row>11</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="40" PointY="360">
+        <Value>Gross Weight</Value>
+        <Row>18</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="0" PointY="0">
+        <Value>:</Value>
+        <Row>0</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="40" PointY="380">
+        <Value>Tare  Weight</Value>
+        <Row>19</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="0" PointY="260">
+        <Value />
+        <Row>0</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="40" PointY="400">
+        <Value>Joona Weight</Value>
+        <Row>20</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="0" PointY="0">
+        <Value>:</Value>
+        <Row>0</Row>
+        <Column>65</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="40" PointY="440">
+        <Value>Net   Weight</Value>
+        <Row>22</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtalue" PointX="0" PointY="0">
+        <Value>:</Value>
+        <Row>0</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="40" PointY="260">
+        <Value>Truck No.</Value>
+        <Row>13</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="0" PointY="0">
+        <Value>:</Value>
+        <Row>0</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="135" PointY="260">
+        <Value>T_TRUCK</Value>
+        <Row>13</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="40" PointY="280">
+        <Value>Transporter </Value>
+        <Row>14</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="0" PointY="0">
+        <Value>:</Value>
+        <Row>0</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="135" PointY="280">
+        <Value>T_TP_CD</Value>
+        <Row>14</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="200" PointY="280">
+        <Value>TNAME</Value>
+        <Row>14</Row>
+        <Column>18</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="40" PointY="300">
+        <Value>Loader</Value>
+        <Row>15</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="0" PointY="0">
+        <Value>0</Value>
+        <Row>0</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="135" PointY="300">
+        <Value>T_LD_CD</Value>
+        <Row>15</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="200" PointY="300">
+        <Value>LNAME</Value>
+        <Row>15</Row>
+        <Column>22</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="40" PointY="320">
+        <Value>Centre Clerk </Value>
+        <Row>16</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="0" PointY="0">
+        <Value>:</Value>
+        <Row>0</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="200" PointY="320">
+        <Value>CL_NAME</Value>
+        <Row>16</Row>
+        <Column>22</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="164" PointY="380">
+        <Value />
+        <Row>19</Row>
+        <Column>25</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="20" PointY="530">
+        <Value> ==============================================================================</Value>
+        <Row>27</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="135" PointY="360">
+        <Value>T_GROSS</Value>
+        <Row>18</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="135" PointY="380">
+        <Value>T_TARE</Value>
+        <Row>19</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="135" PointY="400">
+        <Value>T_JOONA</Value>
+        <Row>20</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="135" PointY="440">
+        <Value>NET</Value>
+        <Row>22</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="40" PointY="220">
+        <Value>Cnt Code</Value>
+        <Row>11</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="128" PointY="300">
+        <Value />
+        <Row>14</Row>
+        <Column>20</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="135" PointY="240">
+        <Value>C_NAME</Value>
+        <Row>12</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="135" PointY="420">
+        <Value>==========</Value>
+        <Row>21</Row>
+        <Column>15</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="40" PointY="420">
+        <Value />
+        <Row>22</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="170" PointY="420">
+        <Value />
+        <Row>22</Row>
+        <Column>26</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="300" PointY="100">
+        <Value />
+        <Row>5</Row>
+        <Column>33</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="135" PointY="280">
+        <Value />
+        <Row>14</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="200" PointY="380">
+        <Value>Qtls</Value>
+        <Row>19</Row>
+        <Column>30</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="200" PointY="360">
+        <Value>Qtls</Value>
+        <Row>18</Row>
+        <Column>30</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="200" PointY="400">
+        <Value>Qtls</Value>
+        <Row>20</Row>
+        <Column>30</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="200" PointY="440">
+        <Value>Qtls</Value>
+        <Row>22</Row>
+        <Column>30</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="670" PointY="120">
+        <Value>T_GATEPASS</Value>
+        <Row>6</Row>
+        <Column>55</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="670" PointY="140">
+        <Value>T_TOKEN</Value>
+        <Row>7</Row>
+        <Column>55</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="670" PointY="160">
+        <Value>T_DATE</Value>
+        <Row>8</Row>
+        <Column>55</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="670" PointY="180">
+        <Value>T_G_DATE</Value>
+        <Row>9</Row>
+        <Column>55</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="780" PointY="180">
+        <Value>T_G_WMNT</Value>
+        <Row>9</Row>
+        <Column>68</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="670" PointY="200">
+        <Value>T_A_MILLDT</Value>
+        <Row>10</Row>
+        <Column>55</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="780" PointY="200">
+        <Value>T_A_MILL</Value>
+        <Row>10</Row>
+        <Column>68</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="670" PointY="220">
+        <Value>T_CENTRE</Value>
+        <Row>11</Row>
+        <Column>55</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="670" PointY="240">
+        <Value>C_NAME</Value>
+        <Row>12</Row>
+        <Column>55</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="670" PointY="260">
+        <Value>T_TRUCK</Value>
+        <Row>13</Row>
+        <Column>55</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="670" PointY="280">
+        <Value>T_TP_CD</Value>
+        <Row>14</Row>
+        <Column>55</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="780" PointY="280">
+        <Value>TNAME</Value>
+        <Row>14</Row>
+        <Column>58</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="670" PointY="300">
+        <Value>T_LD_CD</Value>
+        <Row>15</Row>
+        <Column>55</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="780" PointY="300">
+        <Value>LNAME</Value>
+        <Row>15</Row>
+        <Column>62</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="670" PointY="280">
+        <Value />
+        <Row>14</Row>
+        <Column>56</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="780" PointY="320">
+        <Value>CL_NAME</Value>
+        <Row>16</Row>
+        <Column>62</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="670" PointY="360">
+        <Value>T_GROSS</Value>
+        <Row>18</Row>
+        <Column>56</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="670" PointY="400">
+        <Value>T_JOONA</Value>
+        <Row>20</Row>
+        <Column>56</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="670" PointY="380">
+        <Value>T_TARE</Value>
+        <Row>19</Row>
+        <Column>56</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="670" PointY="440">
+        <Value>NET</Value>
+        <Row>22</Row>
+        <Column>56</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="700" PointY="420">
+        <Value />
+        <Row>22</Row>
+        <Column>66</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="780" PointY="160">
+        <Value>T_TIME</Value>
+        <Row>8</Row>
+        <Column>68</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="870" PointY="140">
+        <Value>T_CHALLAN</Value>
+        <Row>7</Row>
+        <Column>70</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="870" PointY="100">
+        <Value />
+        <Row>5</Row>
+        <Column>75</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="550" PointY="120">
+        <Value>GATEPASS   :</Value>
+        <Row>6</Row>
+        <Column>42</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="550" PointY="140">
+        <Value>TOKEN NO   :</Value>
+        <Row>7</Row>
+        <Column>42</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="780" PointY="140">
+        <Value>CHLN :</Value>
+        <Row>7</Row>
+        <Column>64</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="550" PointY="160">
+        <Value>TARE DATE  :</Value>
+        <Row>8</Row>
+        <Column>42</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="550" PointY="180">
+        <Value>GROSS DATE :</Value>
+        <Row>9</Row>
+        <Column>42</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="550" PointY="200">
+        <Value>TOKEN DATE :</Value>
+        <Row>10</Row>
+        <Column>42</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="550" PointY="220">
+        <Value>CNT CODE   :</Value>
+        <Row>11</Row>
+        <Column>42</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="550" PointY="240">
+        <Value>CNT NAME   :</Value>
+        <Row>12</Row>
+        <Column>42</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="550" PointY="260">
+        <Value>TRUCK NO.  :</Value>
+        <Row>13</Row>
+        <Column>42</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="550" PointY="280">
+        <Value>TRNSPORTER :</Value>
+        <Row>14</Row>
+        <Column>42</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="550" PointY="300">
+        <Value>LOADER     :</Value>
+        <Row>15</Row>
+        <Column>42</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="550" PointY="320">
+        <Value>CNT CLERK  :</Value>
+        <Row>16</Row>
+        <Column>42</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="550" PointY="360">
+        <Value>GROSS WT   :</Value>
+        <Row>18</Row>
+        <Column>42</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="550" PointY="380">
+        <Value> TARE WT   :</Value>
+        <Row>19</Row>
+        <Column>42</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="550" PointY="400">
+        <Value>JOONA WT   :</Value>
+        <Row>20</Row>
+        <Column>42</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="550" PointY="440">
+        <Value>  NET WT   :</Value>
+        <Row>22</Row>
+        <Column>42</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="670" PointY="420">
+        <Value>===========</Value>
+        <Row>21</Row>
+        <Column>56</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="780" PointY="100">
+        <Value />
+        <Row>5</Row>
+        <Column>64</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="780" PointY="360">
+        <Value>-QTLS</Value>
+        <Row>18</Row>
+        <Column>65</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="780" PointY="380">
+        <Value>-QTLS</Value>
+        <Row>19</Row>
+        <Column>65</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="780" PointY="400">
+        <Value>-QTLS</Value>
+        <Row>20</Row>
+        <Column>65</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="780" PointY="440">
+        <Value>-QTLS</Value>
+        <Row>22</Row>
+        <Column>65</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="0" PointY="0">
+        <Value>T CLERK</Value>
+        <Row>0</Row>
+        <Column>0</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="133" PointY="320">
+        <Value>T_CCLERK</Value>
+        <Row>16</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="670" PointY="320">
+        <Value>T_CCLERK</Value>
+        <Row>16</Row>
+        <Column>55</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="40" PointY="470">
+        <Value>Operator</Value>
+        <Row>24</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="550" PointY="470">
+        <Value>Operator   :</Value>
+        <Row>24</Row>
+        <Column>42</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="135" PointY="470">
+        <Value>TARE_CLERK</Value>
+        <Row>24</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="670" PointY="470">
+        <Value>TARE_CLERK</Value>
+        <Row>24</Row>
+        <Column>55</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="20" PointY="100">
+        <Value> ==============================================================================</Value>
+        <Row>5</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="25" PointY="80">
+        <Value>COUNTER:</Value>
+        <Row>4</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="89" PointY="80">
+        <Value>COUNTER</Value>
+        <Row>4</Row>
+        <Column>12</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="160" PointY="80">
+        <Value>SEASON :</Value>
+        <Row>4</Row>
+        <Column>15</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="TXTVALUE" PointX="226" PointY="80">
+        <Value>2024-25</Value>
+        <Row>4</Row>
+        <Column>24</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="240" PointY="120">
+        <Value>SHIFT:</Value>
+        <Row>6</Row>
+        <Column>23</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="300" PointY="120">
+        <Value>T_SHIFT</Value>
+        <Row>6</Row>
+        <Column>32</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="550" PointY="80">
+        <Value>COUNTER:</Value>
+        <Row>4</Row>
+        <Column>42</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="615" PointY="80">
+        <Value>COUNTER</Value>
+        <Row>4</Row>
+        <Column>54</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="703" PointY="80">
+        <Value>SEASON:</Value>
+        <Row>4</Row>
+        <Column>58</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="TXTVALUE" PointX="762" PointY="80">
+        <Value>2024-25</Value>
+        <Row>4</Row>
+        <Column>68</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="780" PointY="120">
+        <Value>SHIFT:</Value>
+        <Row>6</Row>
+        <Column>64</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="834" PointY="120">
+        <Value>T_SHIFT</Value>
+        <Row>6</Row>
+        <Column>73</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="40" PointY="510">
+        <Value>Sign. of Tare Operator</Value>
+        <Row>26</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="551" PointY="510">
+        <Value>Sign. of Tare Operator</Value>
+        <Row>26</Row>
+        <Column>42</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="27" PointY="25">
+        <Value>BPML UNIT- SUGAR &amp; DISTILLERY</Value>
+        <Row>1</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="552" PointY="31">
+        <Value>BPML-UNIT-SUGAR &amp; DISTILLERY</Value>
+        <Row>1</Row>
+        <Column>42</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="555" PointY="48">
+        <Value>TRUCK TARE TRANPORTER SLIP</Value>
+        <Row>2</Row>
+        <Column>42</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="140" PointY="162">
+        <Value />
+        <Row>8</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="142" PointY="183">
+        <Value />
+        <Row>9</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="144" PointY="202">
+        <Value />
+        <Row>10</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="140" PointY="166">
+        <Value>T_date</Value>
+        <Row>8</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="200" PointY="168">
+        <Value>T_TIME</Value>
+        <Row>8</Row>
+        <Column>30</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="144" PointY="188">
+        <Value>T_G_DATE</Value>
+        <Row>9</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="228" PointY="188">
+        <Value>T_G_WMNT</Value>
+        <Row>9</Row>
+        <Column>29</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="148" PointY="208">
+        <Value>T_A_MILLDT</Value>
+        <Row>10</Row>
+        <Column>16</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="239" PointY="214">
+        <Value>T_A_MILL</Value>
+        <Row>10</Row>
+        <Column>30</Column>
+      </ViewElement>
+    </page>
+  </report>
+</root>

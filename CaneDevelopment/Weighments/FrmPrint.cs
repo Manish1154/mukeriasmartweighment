@@ -1,0 +1,27 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+
+namespace CaneDevelopment.Weighments
+{
+    public partial class FrmPrint : Form 
+    {
+
+        
+        
+        public FrmPrint()
+        {
+            InitializeComponent();
+        }
+
+        private void FrmPrint_Load(object sender, EventArgs e)
+        {
+
+        }
+    }
+}
