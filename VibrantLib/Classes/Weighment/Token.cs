@@ -44,7 +44,7 @@ namespace VibrantLib.Classes.Weighment
         }
         public string CheckChallanValidForGross(string ChallanNo)
         {
-            string Status = "";            
+            string Status = "";
             Status = oracle.OracleDb.get_String("select (case when ISNULL(t_tare,0)>0 then 'Tare' else 'Gross' end) from VIB_TRUCKDAT where t_tag=0 AND t_challan='" + ChallanNo + "'", Constr.constr);
             if (Status.Length > 0)
             {
@@ -85,6 +85,40 @@ TT_NO,   TT_CHLN,  TT_CNT,  TT_TRUCK, c_name ,TT_TP_CD,  TT_LD_CD, TT_A_CDT,TT_A
                         WHERE TT_NO='" + TokenNo + "'";
             return oracle.OracleDb.get_Table(Query, Constr.constr);
         }
+
+
+        public bool CheckTranLockToken(string Token)
+        {
+            string Query = "SELECT  1 FROM VIB_T_TOKEN WHERE TT_NO=" + Token + " and isnull(tt_tag,0)=0 ";
+            string GBadCaneSupp = oracle.OracleDb.get_String(Query, Constr.constr);
+            if (GBadCaneSupp == "1")
+            {
+                return false;
+            }
+            else
+            {
+                return true;
+            }
+        }
+        public bool CheckTranLockGross(string Token)
+        {
+            string Query = "SELECT  1 FROM VIB_truckdat WHERE T_TOKEN=" + Token + " and isnull(T_TAG,0)=0 ";
+            string GBadCaneSupp = oracle.OracleDb.get_String(Query, Constr.constr);
+            if (GBadCaneSupp == "1")
+            {
+                return false;
+            }
+            else
+            {
+                return true;
+            }
+        }
+
+
+
+
+
+
 
         public bool CheckManualTokenNo(string MToken)
         {
@@ -177,13 +211,13 @@ TT_NO,   TT_CHLN,  TT_CNT,  TT_TRUCK, c_name ,TT_TP_CD,  TT_LD_CD, TT_A_CDT,TT_A
             return Status;
         }
 
-        public DateTime getLastTruckTare(string TruckNo,out string RefCentre,out string refChallan)
+        public DateTime getLastTruckTare(string TruckNo, out string RefCentre, out string refChallan)
         {
             DateTime dt = new DateTime();
             RefCentre = "0";
             refChallan = "0";
             //"select T_TR_DATE_TIME from VIB_TruckDat where t_truck='"+TruckNo+"' AND Rownum = 1 ORDER BY T_TR_DATE_TIME DESC"
-            DataRow Data = oracle.OracleDb.get_DataRow("select top(1) T_TR_DATE_TIME,t_challan,t_centre from VIB_TruckDat where t_truck='"+ TruckNo + "' order by T_TR_DATE_TIME DESC", Constr.constr);
+            DataRow Data = oracle.OracleDb.get_DataRow("select top(1) T_TR_DATE_TIME,t_challan,t_centre from VIB_TruckDat where t_truck='" + TruckNo + "' order by T_TR_DATE_TIME DESC", Constr.constr);
             if (Data != null)
             {
                 dt = Convert.ToDateTime(Data["T_TR_DATE_TIME"].ToString());
@@ -372,7 +406,7 @@ TT_NO,   TT_CHLN,  TT_CNT,  TT_TRUCK, c_name ,TT_TP_CD,  TT_LD_CD, TT_A_CDT,TT_A
 
         public DataRow GetTRTypes(string TruckNo)
         {
-            string Query = @"SELECT TR_MINWT,TR_MAX_GROSS,TR_MIN_TARE,TR_TARE FROM TRUCKS where TR_NO='"+TruckNo+"'";
+            string Query = @"SELECT TR_MINWT,TR_MAX_GROSS,TR_MIN_TARE,TR_TARE FROM TRUCKS where TR_NO='" + TruckNo + "'";
             return oracle.OracleDb.get_DataRow(Query, Constr.constr);
         }
     }

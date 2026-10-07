@@ -1078,6 +1078,25 @@ namespace CaneDevelopment.Weighment
                             timer1.Start();
                             return;
                         }
+                        if (tok.CheckTranLockGross(txtTokenNo.Text.Trim()))
+                        {
+                            lblError.ForeColor = Color.Red;
+                            speaker.Speak(@"WAV\other\Token Cancel.wav");
+                            lblError.Text = "TRANSACTION IS LOCKED BY ADMIN";
+                            if (timer2.Enabled)
+                            {
+                                timer2.Stop();
+                            }
+                            GreenBtnPrassed = false;
+                            card = true;
+                            soundlavel = 0;
+                            Retry = 0;
+                            DongaUpdate();
+                            timer1.Interval = 1000 * 5;
+                            timer1willstart = 1;
+                            timer1.Start();
+                            return;
+                        }
                         #endregion
 
                         string Result = t.InsertTare(txtChalanNo.Text.Trim(), txtShift.Text.Trim(), txtCounterNo.Text.Trim(), mtbDate.Value, TRTIME, txtGatePassNO.Text.Trim(), txtGrossWT.Text.Trim(), txtTareWt.Text.Trim(), txtJoona.Text.Trim(),
@@ -1965,6 +1984,16 @@ namespace CaneDevelopment.Weighment
                                         return;
                                     }
                                 }
+                                if (tok.CheckTranLockGross(txtTokenNo.Text.Trim()))
+                                {
+                                    speaker.Speak(@"WAV\other\Token Cancel.wav");
+                                    lblError.Text = "TRANSACTION IS LOCKED BY ADMIN";
+                                    lblError.ForeColor = Color.Red;
+                                    timer1.Interval = 2000;
+                                    soundlavel = 0;
+                                    return;
+                                }
+
                                 if (IsProceedPress)
                                 {
                                     string TWtWQ = txtTareWt.Text.Substring(0, txtTareWt.Text.IndexOf('.'));

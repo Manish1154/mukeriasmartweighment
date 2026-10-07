@@ -154,6 +154,12 @@ namespace CaneDevelopment.Weighment
             {
                 System.IO.File.WriteAllText("vibclose.txt", "ok");
             }
+            gv_dispaly.Visible = false;
+            if (GWControl.FACTORY_CODE == 701 || GWControl.FACTORY_CODE == 702)
+            {
+                gv_dispaly.Visible = true;
+                UpdateOutYardPosition();
+            }
             label27.Text = "WEIGHTPORT:" + GWControl.KANTA_WEIGHTPORTNAME.ToString() + "   LPT:" + GWControl.KANTA_LPTPURCHASE.ToString();
             san_form1.start();
             panel6.Visible = true;
@@ -796,6 +802,11 @@ namespace CaneDevelopment.Weighment
                         speaker.Speak(@"WAV\token issued.wav");
                         //  setLastToken();
                         UpdateLastData();
+                        if (GWControl.FACTORY_CODE == 701 || GWControl.FACTORY_CODE == 702)
+                        {
+                            gv_dispaly.Visible = true;
+                            UpdateOutYardPosition();
+                        }
                         if (GWControl.AUDIT_LOG_IMPLEMENT == 1 && GWControl.KANTA_TOKWB == 1)
                         {
                             int wkg, txtnumber, Cardmode;
@@ -1274,7 +1285,7 @@ namespace CaneDevelopment.Weighment
                             txtManualTokenNo.Enabled = false;
                             txtDriverName.Enabled = false;
                             txtTrollyNo.Enabled = false;
-                            string Sql = @"SELECT TK_NO_HHT,TK_VAR_HHT,vr_name,TK_VAR_CHKR_HHT,CL_NAME,TK_CANEQUALITY,TK_RP_FLAG,CANE_TYPE_NAME,TK_DRIVER,TK_TROLLEY FROM TOKEN_HHT
+                            string Sql = @"SELECT TK_NO_HHT,TK_VAR_HHT,vr_name,TK_VAR_CHKR_HHT,CL_NAME,TK_CANEQUALITY,TK_RP_FLAG,CANE_TYPE_NAME,TK_DRIVER,TK_TROLLEY,TK_STATUS FROM TOKEN_HHT
 left outer join VIB_VARIETY on vr_code = TK_VAR_HHT
 left outer join CLERK  on CL_CODE = TK_VAR_CHKR_HHT
 left outer join CANE_TYPE on CANE_TYPE_CD = TK_RP_FLAG
@@ -1292,6 +1303,20 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
                                 txtManualTokenNo.Text = dr["TK_NO_HHT"].ToString();
                                 txtDriverName.Text = dr["TK_DRIVER"].ToString();
                                 txtTrollyNo.Text = dr["TK_TROLLEY"].ToString();
+                                if (dr["TK_STATUS"].ToString()=="5")
+                                {
+                                    MessageBox.Show("Yard Token Status Already Weighted");
+                                    txtIndent.Text = "";
+                                    txtIndent.Focus();
+                                    return;
+                                }
+                                if (dr["TK_STATUS"].ToString() == "6")
+                                {
+                                    MessageBox.Show("Yard Token Cancelled");
+                                    txtIndent.Text = "";
+                                    txtIndent.Focus();
+                                    return;
+                                }
                                 if (!CheckYardToken())
                                 {
                                     txtIndent.Text = "";
@@ -1359,6 +1384,23 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
 
         #region Besic
 
+
+        void UpdateOutYardPosition()
+        {
+          DataTable dtYard=Token.getOutYardStatus();
+            if (dtYard != null && dtYard.Rows.Count > 0)
+            {
+                gv_dispaly.DataSource = dtYard;
+            }
+            else
+            {
+                gv_dispaly.DataSource = null;
+            }
+            
+
+        }
+
+
         bool CheckYardToken()
         {
             KACHA_NO_UPDATE = 1;
@@ -1389,7 +1431,7 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
             //Check in Token Master
             if (!Token.CheckManualTokenNo(txtManualTokenNo.Text.Trim(), txtModeOfSupp.Text.Trim(), "0", ModeGroup))
             {
-                MessageBox.Show("Manual Token NOT FOUND");
+                MessageBox.Show("MANUAL TOKEN NOT FOUND OR STATUS NOT VALID");
                 return false;
             }
             //Check in SEQUANCE

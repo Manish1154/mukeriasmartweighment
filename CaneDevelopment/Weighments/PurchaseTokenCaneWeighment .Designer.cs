@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(PurchaseTokenCaneWeighment));
             sql_san.numberfields numberfields1 = new sql_san.numberfields();
             sql_san.numberfields numberfields2 = new sql_san.numberfields();
             sql_san.numberfields numberfields3 = new sql_san.numberfields();
@@ -43,6 +42,8 @@
             sql_san.numberfields numberfields11 = new sql_san.numberfields();
             sql_san.numberfields numberfields12 = new sql_san.numberfields();
             sql_san.numberfields numberfields13 = new sql_san.numberfields();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(PurchaseTokenCaneWeighment));
             this.txtCenterCode = new System.Windows.Forms.TextBox();
             this.txtVillCode = new System.Windows.Forms.TextBox();
             this.txtGrowerCode = new System.Windows.Forms.TextBox();
@@ -69,8 +70,6 @@
             this.label3 = new System.Windows.Forms.Label();
             this.txtShift = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
-            this.btnExit = new CaneDevelopment.Delete();
-            this.btnProceed = new CaneDevelopment.Savebtn();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.lblGrowUnicode = new System.Windows.Forms.Label();
             this.button1 = new System.Windows.Forms.Button();
@@ -143,6 +142,9 @@
             this.printDialog1 = new System.Windows.Forms.PrintDialog();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.timer2 = new System.Windows.Forms.Timer(this.components);
+            this.gv_dispaly = new System.Windows.Forms.DataGridView();
+            this.btnExit = new CaneDevelopment.Delete();
+            this.btnProceed = new CaneDevelopment.Savebtn();
             this.userActions1 = new CaneDevelopment.UserManagement.UserActions(this.components);
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
@@ -155,6 +157,7 @@
             this.groupBox3.SuspendLayout();
             this.groupBox5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gv_dispaly)).BeginInit();
             this.SuspendLayout();
             // 
             // txtCenterCode
@@ -501,41 +504,6 @@
             this.label2.Size = new System.Drawing.Size(48, 19);
             this.label2.TabIndex = 16;
             this.label2.Text = "Shift :";
-            // 
-            // btnExit
-            // 
-            this.btnExit.Font = new System.Drawing.Font("Calibri", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnExit.Image = ((System.Drawing.Image)(resources.GetObject("btnExit.Image")));
-            this.btnExit.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnExit.Location = new System.Drawing.Point(239, 426);
-            this.btnExit.Name = "btnExit";
-            this.btnExit.Padding = new System.Windows.Forms.Padding(7, 0, 7, 0);
-            this.san_form1.Setrequiered(this.btnExit, false);
-            this.san_form1.Setserial(this.btnExit, 0);
-            this.btnExit.Size = new System.Drawing.Size(100, 32);
-            this.btnExit.TabIndex = 2;
-            this.btnExit.TabStop = false;
-            this.btnExit.Text = "&Exit";
-            this.btnExit.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.btnExit.UseVisualStyleBackColor = true;
-            this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
-            // 
-            // btnProceed
-            // 
-            this.btnProceed.Font = new System.Drawing.Font("Calibri", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnProceed.Image = ((System.Drawing.Image)(resources.GetObject("btnProceed.Image")));
-            this.btnProceed.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnProceed.Location = new System.Drawing.Point(102, 426);
-            this.btnProceed.Name = "btnProceed";
-            this.btnProceed.Padding = new System.Windows.Forms.Padding(7, 0, 7, 0);
-            this.san_form1.Setrequiered(this.btnProceed, false);
-            this.san_form1.Setserial(this.btnProceed, 0);
-            this.btnProceed.Size = new System.Drawing.Size(100, 32);
-            this.btnProceed.TabIndex = 1;
-            this.btnProceed.Text = "&Proceed";
-            this.btnProceed.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.btnProceed.UseVisualStyleBackColor = true;
-            this.btnProceed.Click += new System.EventHandler(this.btnProceed_Click);
             // 
             // groupBox2
             // 
@@ -1131,6 +1099,7 @@
             // panel4
             // 
             this.panel4.AutoScroll = true;
+            this.panel4.Controls.Add(this.gv_dispaly);
             this.panel4.Controls.Add(this.RealPlayWnd2);
             this.panel4.Controls.Add(this.RealPlayWnd1);
             this.panel4.Controls.Add(this.panel6);
@@ -1437,6 +1406,64 @@
             // 
             this.timer2.Tick += new System.EventHandler(this.timer2_Tick);
             // 
+            // gv_dispaly
+            // 
+            this.gv_dispaly.AllowUserToAddRows = false;
+            this.gv_dispaly.AllowUserToResizeRows = false;
+            this.gv_dispaly.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.gv_dispaly.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
+            this.gv_dispaly.Location = new System.Drawing.Point(38, 584);
+            this.gv_dispaly.Name = "gv_dispaly";
+            this.san_form1.Setrequiered(this.gv_dispaly, false);
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.GradientActiveCaption;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.gv_dispaly.RowHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.gv_dispaly.RowHeadersVisible = false;
+            this.gv_dispaly.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.san_form1.Setserial(this.gv_dispaly, 0);
+            this.gv_dispaly.Size = new System.Drawing.Size(602, 121);
+            this.gv_dispaly.TabIndex = 165;
+            // 
+            // btnExit
+            // 
+            this.btnExit.Font = new System.Drawing.Font("Calibri", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnExit.Image = ((System.Drawing.Image)(resources.GetObject("btnExit.Image")));
+            this.btnExit.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnExit.Location = new System.Drawing.Point(239, 426);
+            this.btnExit.Name = "btnExit";
+            this.btnExit.Padding = new System.Windows.Forms.Padding(7, 0, 7, 0);
+            this.san_form1.Setrequiered(this.btnExit, false);
+            this.san_form1.Setserial(this.btnExit, 0);
+            this.btnExit.Size = new System.Drawing.Size(100, 32);
+            this.btnExit.TabIndex = 2;
+            this.btnExit.TabStop = false;
+            this.btnExit.Text = "&Exit";
+            this.btnExit.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnExit.UseVisualStyleBackColor = true;
+            this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
+            // 
+            // btnProceed
+            // 
+            this.btnProceed.Font = new System.Drawing.Font("Calibri", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnProceed.Image = ((System.Drawing.Image)(resources.GetObject("btnProceed.Image")));
+            this.btnProceed.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnProceed.Location = new System.Drawing.Point(102, 426);
+            this.btnProceed.Name = "btnProceed";
+            this.btnProceed.Padding = new System.Windows.Forms.Padding(7, 0, 7, 0);
+            this.san_form1.Setrequiered(this.btnProceed, false);
+            this.san_form1.Setserial(this.btnProceed, 0);
+            this.btnProceed.Size = new System.Drawing.Size(100, 32);
+            this.btnProceed.TabIndex = 1;
+            this.btnProceed.Text = "&Proceed";
+            this.btnProceed.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnProceed.UseVisualStyleBackColor = true;
+            this.btnProceed.Click += new System.EventHandler(this.btnProceed_Click);
+            // 
             // userActions1
             // 
             this.userActions1.CurrentForm = this;
@@ -1476,6 +1503,7 @@
             this.groupBox5.ResumeLayout(false);
             this.groupBox5.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gv_dispaly)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1584,5 +1612,6 @@
         private System.Windows.Forms.ComboBox cbSubMode;
         private System.Windows.Forms.PictureBox RealPlayWnd2;
         private System.Windows.Forms.PictureBox RealPlayWnd1;
+        private System.Windows.Forms.DataGridView gv_dispaly;
     }
 }

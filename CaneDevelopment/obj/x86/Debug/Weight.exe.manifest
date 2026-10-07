@@ -247,26 +247,26 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="VibrantLib.dll" size="3812352">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="VibrantLib.dll" size="3813376">
       <assemblyIdentity name="VibrantLib" version="1.0.0.0" language="neutral" processorArchitecture="x86" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>f747JN+q4ZkYfOmvGimC/4++c9d+cx+f3JKqO/Y8A84=</dsig:DigestValue>
+        <dsig:DigestValue>Rd3XUJilZp+DwkNKpL2bsHUj0T+drYDeKfrC1l1ZClw=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Weight.exe" size="14385152">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Weight.exe" size="14387712">
       <assemblyIdentity name="Weight" version="2.0.0.2" language="neutral" processorArchitecture="x86" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>Db5Hhl/F7tu4uTapJFR8BJYoNMamrgBqGE3YYwsdWno=</dsig:DigestValue>
+        <dsig:DigestValue>WFJ/Jf22OYRu5YZkLdyNGCOckYarON7kHaI1H4I7+HQ=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

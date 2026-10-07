@@ -761,7 +761,7 @@ namespace VibrantLib.Classes.Weighment
             }
             else if (GWControl.KACHA_TOKEN_IMPLEMENT == 6)//BIHAR
             {
-                Query = "SELECT 1 FROM TOKEN_HHT WHERE TK_NO_HHT=" + MToken + "";
+                Query = "SELECT 1 FROM TOKEN_HHT WHERE TK_NO_HHT=" + MToken + " and tk_status=0";
             }
             else if (GWControl.KACHA_TOKEN_IMPLEMENT == 7)//HARGOAN
             {
@@ -872,6 +872,40 @@ namespace VibrantLib.Classes.Weighment
             }
             return 0;
         }
+
+
+        public bool CheckTranLockToken(string Token)
+        {
+            string Query = "SELECT  1 FROM vib_token WHERE tk_no=" + Token + " and isnull(TK_LFLAG,0)=0 ";
+            string GBadCaneSupp = oracle.OracleDb.get_String(Query, Constr.constr);
+            if (GBadCaneSupp == "1")
+            {
+                return false;
+            }
+            else
+            {
+                return true;
+            }
+        }
+        public bool CheckTranLockGross(string Token)
+        {
+            string Query = "SELECT  1 FROM vib_gross WHERE GR_token=" + Token + " and isnull(GR_LFLAG,0)=0 ";
+            string GBadCaneSupp = oracle.OracleDb.get_String(Query, Constr.constr);
+            if (GBadCaneSupp == "1")
+            {
+                return false;
+            }
+            else
+            {
+                return true;
+            }
+        }
+
+
+
+
+
+
         public bool CheckBurntCane(string Indno)
         {
             string Query = "SELECT  1 FROM BURNT_INDENT WHERE BI_NUMBER = " + Indno;
@@ -987,6 +1021,12 @@ namespace VibrantLib.Classes.Weighment
         {
             string Query = "select  ISNULL(ERLY_ALLOWED,0)ERLY_ALLOWED, ISNULL(GEN_ALLOWED,0)GEN_ALLOWED, ISNULL(REJ_ALLOWED,0)REJ_ALLOWED from CATEG_VALID where CATEG_CODE='" + code + "'";
             return oracle.OracleDb.get_DataRow(Query, Constr.constr);
+        }
+
+        public DataTable getOutYardStatus()
+        {
+            string Query = "SELECT MODECODE,MODENAME,LASTYTOKEN,(LASTYTOKEN-JUMPBACK)'FROM',(LASTYTOKEN+JUMPNEXT)'TO' FROM MODEGROUP WHERE LINEFROM>0";
+            return oracle.OracleDb.get_Dataset(Query, Constr.constr).Tables[0];
         }
     }
 }

@@ -999,7 +999,28 @@ namespace CaneDevelopment.Weighment
                             timer1.Start();
                             return;
                         }
+
                         lblstatusError.Text = "THIS INDENT ALREADY WEIGHTED Check Complete";
+                        if (Token.CheckTranLockGross(txtTokenNo.Text.Trim()))
+                        {
+                            lblError.ForeColor = Color.Red;
+                            speaker.Speak(@"WAV\other\Token Cancel.wav");
+                            lblError.Text = "TRANSACTION IS LOCKED BY ADMIN";
+                            if (timer2.Enabled)
+                            {
+                                timer2.Stop();
+                            }
+                            GreenBtnPrassed = false;
+                            card = true;
+                            soundlavel = 0;
+                            Retry = 0;
+                            DongaUpdate();
+                            timer1.Interval = 1000 * 2;
+                            timer1willstart = 1;
+                            timer1.Start();
+                            return;
+                        }
+
                         string Result = Tare.InsertTare(txtIndent.Text, txtShift.Text, txtCounterNo.Text, dtpDate.Value, TRTIME, txtGrossSlipNo.Text, txtVillCode.Text, txtGrowerCode.Text, txtGrossWt.Text.ToString(), txtTareWt.Text.ToString(), txtJoonaWt.Text.ToString(), txtFinalWt.Text.ToString(), FImagName, BImagName, txtPurchyAmount.Text, SMPAmount.ToString(), ModeGroup, STATE.ToString(), GWControl.PURCHASE_EXIT_COUNTER_IMPLEMENT.ToString(), Constr.currentuser, _CardNo, SOCCD.ToString(), 0,0);
                         lblstatusError.Text = "Proc Call Complete";
                         if (Result.Length > 0)
@@ -1502,6 +1523,15 @@ namespace CaneDevelopment.Weighment
                                         soundlavel = 0;
                                         return;
                                     }
+                                }
+                                if (Token.CheckTranLockGross(txtTokenNo.Text.Trim()))
+                                {
+                                    speaker.Speak(@"WAV\other\Token Cancel.wav");
+                                    lblError.Text = "TRANSACTION IS LOCKED BY ADMIN";
+                                    lblError.ForeColor = Color.Red;
+                                    timer1.Interval = 2000;
+                                    soundlavel = 0;
+                                    return;
                                 }
                                 if (IsProceedPress)
                                 {

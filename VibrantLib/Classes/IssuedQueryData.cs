@@ -20,7 +20,7 @@ namespace VibrantLib.Classes
         public DataSet PurchaseIndent_Data(string IndNo)
         {
             string query = @"select TK_NO_HHT, Format(TK_DATE_HHT,'dd-MM-yyyy')Tk_Date, TK_TIME_HHT, TK_VILL_HHT, v_name, TK_MODE_HHT, md_Name,TK_GROW_HHT,g_name, g_father,g_phone g_phonno ,TK_INDNO_HHT, 
-                            Format(TK_INDDT_HHT,'dd-MM-yyyy')Tk_InDDT, TK_VAR_HHT,vr_name, TK_CATEG_HHT,TK_RP_FLAG
+                            Format(TK_INDDT_HHT,'dd-MM-yyyy')Tk_InDDT, TK_VAR_HHT,vr_name, TK_CATEG_HHT,TK_STATUS
                             from token_hht
                             left outer join vib_village on v_code = TK_VILL_HHT
                             left outer join vib_grower on g_code= TK_GROW_HHT and g_vill=TK_VILL_HHT 
@@ -55,7 +55,7 @@ namespace VibrantLib.Classes
         }
         public DataTable PurchaseCheckIndentInTokenHHT(string IndNo)
         {
-            string query = "select * from TOKEN_HHT where TK_INDNO_HHT=" + IndNo + " and TK_STATUS=0";
+            string query = "select * from TOKEN_HHT where TK_INDNO_HHT=" + IndNo + " and TK_STATUS in(0,6)";
             return oracle.OracleDb.get_Table(query, Constr.constr);
         }
         public DataTable PurchaseCheckIndentInVibToken(string IndNo)
@@ -93,7 +93,7 @@ namespace VibrantLib.Classes
         public bool PurchaseUpdateVibGross(string GrossNo, string IndNo, string UpdateQuery)
         {
             bool s = false;
-            string query = "Update vib_gross set " + UpdateQuery + " where GR_NO = '" + GrossNo + "' and GR_INDNO='" + IndNo + "'";
+            string query = "Update vib_gross set " + UpdateQuery + " where GR_TOKEN = '" + GrossNo + "' and GR_INDNO='" + IndNo + "'";
             int i = oracle.OracleDb.ExecuteNonQuery(query, Constr.constr);
             if (i > 0)
             {

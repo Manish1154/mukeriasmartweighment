@@ -29,10 +29,10 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            sql_san.numberfields numberfields1 = new sql_san.numberfields();
+            sql_san.numberfields numberfields2 = new sql_san.numberfields();
+            this.txtIndentNo = new System.Windows.Forms.TextBox();
             this.txtVillageCode = new System.Windows.Forms.TextBox();
             this.txtGrowerCode = new System.Windows.Forms.TextBox();
-            this.txtIndentNo = new System.Windows.Forms.TextBox();
             this.txtVariety = new System.Windows.Forms.TextBox();
             this.txtCateg = new System.Windows.Forms.TextBox();
             this.lblpretoken = new System.Windows.Forms.Label();
@@ -67,6 +67,20 @@
             this.gboxToken.SuspendLayout();
             this.SuspendLayout();
             // 
+            // txtIndentNo
+            // 
+            this.txtIndentNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtIndentNo.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
+            this.txtIndentNo.Location = new System.Drawing.Point(103, 51);
+            this.txtIndentNo.MaxLength = 13;
+            this.txtIndentNo.Name = "txtIndentNo";
+            this.san_form1.Setrequiered(this.txtIndentNo, false);
+            this.san_form1.Setserial(this.txtIndentNo, 0);
+            this.txtIndentNo.Size = new System.Drawing.Size(126, 23);
+            this.txtIndentNo.TabIndex = 0;
+            this.txtIndentNo.TextChanged += new System.EventHandler(this.txtIndentNo_TextChanged);
+            this.txtIndentNo.Leave += new System.EventHandler(this.txtIndentNo_Leave);
+            // 
             // txtVillageCode
             // 
             this.txtVillageCode.BackColor = System.Drawing.SystemColors.Window;
@@ -81,6 +95,7 @@
             this.san_form1.Setserial(this.txtVillageCode, 0);
             this.txtVillageCode.Size = new System.Drawing.Size(47, 23);
             this.txtVillageCode.TabIndex = 3;
+            this.txtVillageCode.TabStop = false;
             // 
             // txtGrowerCode
             // 
@@ -97,19 +112,6 @@
             this.txtGrowerCode.Size = new System.Drawing.Size(47, 23);
             this.txtGrowerCode.TabIndex = 5;
             // 
-            // txtIndentNo
-            // 
-            this.txtIndentNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtIndentNo.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
-            this.txtIndentNo.Location = new System.Drawing.Point(103, 51);
-            this.txtIndentNo.MaxLength = 13;
-            this.txtIndentNo.Name = "txtIndentNo";
-            this.san_form1.Setrequiered(this.txtIndentNo, false);
-            this.san_form1.Setserial(this.txtIndentNo, 0);
-            this.txtIndentNo.Size = new System.Drawing.Size(126, 23);
-            this.txtIndentNo.TabIndex = 7;
-            this.txtIndentNo.Leave += new System.EventHandler(this.txtIndentNo_Leave);
-            // 
             // txtVariety
             // 
             this.txtVariety.BackColor = System.Drawing.SystemColors.Window;
@@ -123,8 +125,7 @@
             this.san_form1.Setrequiered(this.txtVariety, false);
             this.san_form1.Setserial(this.txtVariety, 0);
             this.txtVariety.Size = new System.Drawing.Size(47, 23);
-            this.txtVariety.TabIndex = 10;
- 
+            this.txtVariety.TabIndex = 9;
             // 
             // txtCateg
             // 
@@ -167,7 +168,7 @@
             this.san_form1.Setrequiered(this.txttokenNo, false);
             this.san_form1.Setserial(this.txttokenNo, 0);
             this.txttokenNo.Size = new System.Drawing.Size(47, 23);
-            this.txttokenNo.TabIndex = 92;
+            this.txttokenNo.TabIndex = 15;
             // 
             // txtgrossweight
             // 
@@ -183,7 +184,7 @@
             this.san_form1.Setrequiered(this.txtgrossweight, false);
             this.san_form1.Setserial(this.txtgrossweight, 0);
             this.txtgrossweight.Size = new System.Drawing.Size(100, 23);
-            this.txtgrossweight.TabIndex = 88;
+            this.txtgrossweight.TabIndex = 12;
             // 
             // txtGrossNo
             // 
@@ -198,7 +199,7 @@
             this.san_form1.Setrequiered(this.txtGrossNo, false);
             this.san_form1.Setserial(this.txtGrossNo, 0);
             this.txtGrossNo.Size = new System.Drawing.Size(47, 23);
-            this.txtGrossNo.TabIndex = 86;
+            this.txtGrossNo.TabIndex = 11;
             // 
             // txtMobile
             // 
@@ -213,7 +214,7 @@
             this.san_form1.Setrequiered(this.txtMobile, false);
             this.san_form1.Setserial(this.txtMobile, 0);
             this.txtMobile.Size = new System.Drawing.Size(100, 23);
-            this.txtMobile.TabIndex = 6;
+            this.txtMobile.TabIndex = 8;
             // 
             // p_main
             // 
@@ -278,7 +279,7 @@
             this.san_form1.Setrequiered(this.txtlockstatus, false);
             this.san_form1.Setserial(this.txtlockstatus, 0);
             this.txtlockstatus.Size = new System.Drawing.Size(79, 19);
-            this.txtlockstatus.TabIndex = 93;
+            this.txtlockstatus.TabIndex = 16;
             this.txtlockstatus.Text = "IsLock For";
             this.txtlockstatus.UseVisualStyleBackColor = true;
             // 
@@ -308,7 +309,7 @@
             this.san_form1.Setrequiered(this.txtpretokenNo, false);
             this.san_form1.Setserial(this.txtpretokenNo, 0);
             this.txtpretokenNo.Size = new System.Drawing.Size(47, 23);
-            this.txtpretokenNo.TabIndex = 90;
+            this.txtpretokenNo.TabIndex = 14;
             // 
             // lblgrossweight
             // 
@@ -349,7 +350,8 @@
             this.san_form1.Setrequiered(this.txtindatetime, false);
             this.san_form1.Setserial(this.txtindatetime, 0);
             this.txtindatetime.Size = new System.Drawing.Size(100, 23);
-            this.txtindatetime.TabIndex = 81;
+            this.txtindatetime.TabIndex = 2;
+            this.txtindatetime.TabStop = false;
             // 
             // label2
             // 
@@ -376,7 +378,7 @@
             this.san_form1.Setrequiered(this.btnUpdate, false);
             this.san_form1.Setserial(this.btnUpdate, 0);
             this.btnUpdate.Size = new System.Drawing.Size(96, 32);
-            this.btnUpdate.TabIndex = 80;
+            this.btnUpdate.TabIndex = 17;
             this.btnUpdate.Text = "&Update";
             this.btnUpdate.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnUpdate.UseVisualStyleBackColor = true;
@@ -409,7 +411,7 @@
             this.san_form1.Setrequiered(this.txtVarName, false);
             this.san_form1.Setserial(this.txtVarName, 0);
             this.txtVarName.Size = new System.Drawing.Size(125, 23);
-            this.txtVarName.TabIndex = 72;
+            this.txtVarName.TabIndex = 10;
             // 
             // txtFatherName
             // 
@@ -425,7 +427,7 @@
             this.san_form1.Setrequiered(this.txtFatherName, false);
             this.san_form1.Setserial(this.txtFatherName, 0);
             this.txtFatherName.Size = new System.Drawing.Size(203, 23);
-            this.txtFatherName.TabIndex = 13;
+            this.txtFatherName.TabIndex = 7;
             // 
             // txtIndentDate
             // 
@@ -440,7 +442,8 @@
             this.san_form1.Setrequiered(this.txtIndentDate, false);
             this.san_form1.Setserial(this.txtIndentDate, 0);
             this.txtIndentDate.Size = new System.Drawing.Size(100, 23);
-            this.txtIndentDate.TabIndex = 8;
+            this.txtIndentDate.TabIndex = 1;
+            this.txtIndentDate.TabStop = false;
             // 
             // txtGrowerName
             // 
@@ -565,10 +568,10 @@
             this.san_form1.is_closeonescape = true;
             this.san_form1.mdichildcalls = null;
             this.san_form1.mdiparent = null;
-            numberfields1.num_control = this.txtIndentNo;
-            numberfields1.num_type = sql_san.san_form.numbertype.number;
+            numberfields2.num_control = this.txtIndentNo;
+            numberfields2.num_type = sql_san.san_form.numbertype.number;
             this.san_form1.num_fields = new sql_san.numberfields[] {
-        numberfields1};
+        numberfields2};
             this.san_form1.start_control = null;
             this.san_form1.StringFields = new sql_san.StringField[0];
             this.san_form1.submit_button = null;

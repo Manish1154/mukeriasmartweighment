@@ -752,6 +752,15 @@ namespace CaneDevelopment.Weighment
                                         return;
                                     }
                                 }
+                                if (tok.CheckTranLockToken(txtTokenNo.Text.Trim()))
+                                {
+                                    speaker.Speak(@"WAV\other\Token Cancel.wav");
+                                    lblError.Text = "TRANSACTION IS LOCKED BY ADMIN";
+                                    lblError.ForeColor = Color.Red;
+                                    timer1.Interval = 2000;
+                                    soundlavel = 0;
+                                    return;
+                                }
                                 IsSeqAllow = 0;
                                 int SpecialVill = Convert.ToInt32(new Village().get_SPECIAL_Flag(txtVillCode.Text));
                                 bool ISAllowFound = GWControl.getTRANS_BYPASS(5, txtTokenNo.Text);
@@ -1796,6 +1805,25 @@ namespace CaneDevelopment.Weighment
                             speaker.Speak(@"WAV\indent_weighted.wav");
                             lblError.ForeColor = Color.Red;
                             lblError.Text = "THIS INDENT ALREADY WEIGHTED";
+                            if (timer2.Enabled)
+                            {
+                                timer2.Stop();
+                            }
+                            GreenBtnPrassed = false;
+                            card = true;
+                            soundlavel = 0;
+                            Retry = 0;
+                            DongaUpdate();
+                            timer1.Interval = 1000 * 2;
+                            timer1willstart = 1;
+                            timer1.Start();
+                            return;
+                        }
+                        if (tok.CheckTranLockToken(txtTokenNo.Text.Trim()))
+                        {
+                            lblError.ForeColor = Color.Red;
+                            speaker.Speak(@"WAV\other\Token Cancel.wav");
+                            lblError.Text = "TRANSACTION IS LOCKED BY ADMIN";
                             if (timer2.Enabled)
                             {
                                 timer2.Stop();
