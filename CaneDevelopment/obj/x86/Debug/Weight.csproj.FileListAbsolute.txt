@@ -22674,3 +22674,6 @@ D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\BirlaGate2627\CaneDe
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\BirlaGate2627\CaneDevelopment\obj\x86\Debug\Weight.csproj.CopyComplete
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\BirlaGate2627\CaneDevelopment\obj\x86\Debug\Weight.exe
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\BirlaGate2627\CaneDevelopment\obj\x86\Debug\Weight.pdb
+D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\BirlaGate2627\CaneDevelopment\obj\x86\Debug\CaneDevelopment.Weighments.ControlRoom.resources
+D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\BirlaGate2627\CaneDevelopment\obj\x86\Debug\CaneDevelopment.Weighments.ControlRoomPopup.resources
+D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\BirlaGate2627\CaneDevelopment\obj\x86\Debug\CaneDevelopment.Enquiry.ControlRoomView.resources

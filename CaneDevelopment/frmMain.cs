@@ -2032,6 +2032,12 @@ namespace CaneDevelopment
             callform(centreToolStripMenuItem3);
         }
 
+        private void controlRoomToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frm = new CaneDevelopment.Weighments.ControlRoom();
+            callform(controlRoomToolStripMenuItem);
+        }
+
 
         //private void pressmudToolStripMenuItem_Click(object sender, EventArgs e)
         //{

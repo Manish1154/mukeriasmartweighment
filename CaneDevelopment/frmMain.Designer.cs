@@ -187,6 +187,7 @@
             this.tabForm = new System.Windows.Forms.TabControl();
             this.pictureBox6 = new System.Windows.Forms.PictureBox();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
+            this.controlRoomToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.statusStrip1.SuspendLayout();
             this.top_panel.SuspendLayout();
@@ -543,7 +544,8 @@
             this.allowParameterToolStripMenuItem,
             this.allowAbnormalToolStripMenuItem,
             this.abnormalControlToolStripMenuItem,
-            this.lockWeighmentToolStripMenuItem});
+            this.lockWeighmentToolStripMenuItem,
+            this.controlRoomToolStripMenuItem});
             this.dataImportToolToolStripMenuItem.Name = "dataImportToolToolStripMenuItem";
             this.dataImportToolToolStripMenuItem.Size = new System.Drawing.Size(53, 30);
             this.dataImportToolToolStripMenuItem.Text = "Tool";
@@ -708,14 +710,14 @@
             // purchaseToolStripMenuItem4
             // 
             this.purchaseToolStripMenuItem4.Name = "purchaseToolStripMenuItem4";
-            this.purchaseToolStripMenuItem4.Size = new System.Drawing.Size(180, 22);
+            this.purchaseToolStripMenuItem4.Size = new System.Drawing.Size(123, 22);
             this.purchaseToolStripMenuItem4.Text = "Purchase";
             this.purchaseToolStripMenuItem4.Click += new System.EventHandler(this.purchaseToolStripMenuItem4_Click);
             // 
             // centreToolStripMenuItem3
             // 
             this.centreToolStripMenuItem3.Name = "centreToolStripMenuItem3";
-            this.centreToolStripMenuItem3.Size = new System.Drawing.Size(180, 22);
+            this.centreToolStripMenuItem3.Size = new System.Drawing.Size(123, 22);
             this.centreToolStripMenuItem3.Text = "Centre";
             this.centreToolStripMenuItem3.Click += new System.EventHandler(this.centreToolStripMenuItem3_Click);
             // 
@@ -1556,6 +1558,14 @@
             this.timer1.Enabled = true;
             this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
             // 
+            // controlRoomToolStripMenuItem
+            // 
+            this.controlRoomToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9F);
+            this.controlRoomToolStripMenuItem.Name = "controlRoomToolStripMenuItem";
+            this.controlRoomToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.controlRoomToolStripMenuItem.Text = "ControlRoom";
+            this.controlRoomToolStripMenuItem.Click += new System.EventHandler(this.controlRoomToolStripMenuItem_Click);
+            // 
             // frmMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1755,6 +1765,7 @@
         private System.Windows.Forms.ToolStripMenuItem lockWeighmentToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem purchaseToolStripMenuItem4;
         private System.Windows.Forms.ToolStripMenuItem centreToolStripMenuItem3;
+        private System.Windows.Forms.ToolStripMenuItem controlRoomToolStripMenuItem;
     }
 }
 

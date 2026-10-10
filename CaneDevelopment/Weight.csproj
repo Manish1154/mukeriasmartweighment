@@ -722,6 +722,24 @@
       <DependentUpon>CameraPopup.cs</DependentUpon>
     </Compile>
     <Compile Include="Weighments\CHCNetSDK.cs" />
+    <Compile Include="Weighments\ControlRoom.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Weighments\ControlRoom.Designer.cs">
+      <DependentUpon>ControlRoom.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Weighments\ControlRoomPopup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Weighments\ControlRoomPopup.Designer.cs">
+      <DependentUpon>ControlRoomPopup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Weighments\ControlRoomView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Weighments\ControlRoomView.designer.cs">
+      <DependentUpon>ControlRoomView.cs</DependentUpon>
+    </Compile>
     <Compile Include="Weighments\Enquiry\CentreLock.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1661,6 +1679,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Weighments\CameraPopup.resx">
       <DependentUpon>CameraPopup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Weighments\ControlRoom.resx">
+      <DependentUpon>ControlRoom.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Weighments\ControlRoomPopup.resx">
+      <DependentUpon>ControlRoomPopup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Weighments\ControlRoomView.resx">
+      <DependentUpon>ControlRoomView.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Weighments\Enquiry\CentreLock.resx">
       <DependentUpon>CentreLock.cs</DependentUpon>

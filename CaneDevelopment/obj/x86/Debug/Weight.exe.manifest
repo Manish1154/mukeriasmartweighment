@@ -259,14 +259,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Weight.exe" size="14387712">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Weight.exe" size="14466560">
       <assemblyIdentity name="Weight" version="2.0.0.2" language="neutral" processorArchitecture="x86" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>WFJ/Jf22OYRu5YZkLdyNGCOckYarON7kHaI1H4I7+HQ=</dsig:DigestValue>
+        <dsig:DigestValue>4EoWoC3FvM8o5GV2KD4u8FKl8JZmSdil8DkMz5quIFs=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
