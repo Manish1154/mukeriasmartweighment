@@ -199,7 +199,7 @@ namespace CaneDevelopment
                     this.WindowState = FormWindowState.Maximized;
                     VibrantLib.Classes.Constr.ComPort = "COM3";
                     //LBLUserName.Text = "WELCOME  " + Constr.currentuserName+("2.4");
-                    Constr.EXEDate = "RD 06.10.2026";
+                    Constr.EXEDate = "RD 13.10.2026";
                     LBLUserName.Text = "" + Constr.currentuser.Trim() + ("V2.4(" + Constr.EXEDate + ")");
                     //LBLDatabaseName.Text = "DB  " + Constr.DatabaseName;
                     LBLUserName.ForeColor = Color.Red;

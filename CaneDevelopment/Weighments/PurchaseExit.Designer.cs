@@ -29,8 +29,9 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            sql_san.numberfields numberfields1 = new sql_san.numberfields();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(PurchaseExit));
+            sql_san.numberfields numberfields1 = new sql_san.numberfields();
+            this.txtPrintslip = new System.Windows.Forms.TextBox();
             this.txtVillCode = new System.Windows.Forms.TextBox();
             this.txtGrowerCode = new System.Windows.Forms.TextBox();
             this.txtModeOfSupp = new System.Windows.Forms.TextBox();
@@ -90,6 +91,7 @@
             this.label23 = new System.Windows.Forms.Label();
             this.txtVarietyName = new System.Windows.Forms.TextBox();
             this.label14 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.txtSuppName = new System.Windows.Forms.TextBox();
@@ -103,30 +105,29 @@
             this.label9 = new System.Windows.Forms.Label();
             this.san_form1 = new sql_san.san_form(this.components);
             this.panel4 = new System.Windows.Forms.Panel();
-            this.pictureBTare = new System.Windows.Forms.PictureBox();
-            this.pictureFTare = new System.Windows.Forms.PictureBox();
-            this.axVLCPlugin21 = new AxAXVLC.AxVLCPlugin2();
-            this.axVLCPlugin22 = new AxAXVLC.AxVLCPlugin2();
             this.lblPort = new System.Windows.Forms.Label();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.printDocument1 = new System.Drawing.Printing.PrintDocument();
             this.printDialog1 = new System.Windows.Forms.PrintDialog();
-            this.timer1 = new System.Windows.Forms.Timer(this.components);
-            this.timer2 = new System.Windows.Forms.Timer(this.components);
-            this.userActions1 = new CaneDevelopment.UserManagement.UserActions(this.components);
-            this.txtPrintslip = new System.Windows.Forms.TextBox();
-            this.label6 = new System.Windows.Forms.Label();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.panel4.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBTare)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureFTare)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.axVLCPlugin21)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.axVLCPlugin22)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             this.SuspendLayout();
+            // 
+            // txtPrintslip
+            // 
+            this.txtPrintslip.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtPrintslip.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
+            this.txtPrintslip.Location = new System.Drawing.Point(649, 50);
+            this.txtPrintslip.MaxLength = 9;
+            this.txtPrintslip.Name = "txtPrintslip";
+            this.san_form1.Setrequiered(this.txtPrintslip, false);
+            this.san_form1.Setserial(this.txtPrintslip, 0);
+            this.txtPrintslip.Size = new System.Drawing.Size(111, 27);
+            this.txtPrintslip.TabIndex = 63;
             // 
             // txtVillCode
             // 
@@ -889,6 +890,17 @@
             this.label14.TabIndex = 40;
             this.label14.Text = "Variety :";
             // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Location = new System.Drawing.Point(557, 52);
+            this.label6.Name = "label6";
+            this.san_form1.Setrequiered(this.label6, false);
+            this.san_form1.Setserial(this.label6, 0);
+            this.label6.Size = new System.Drawing.Size(76, 19);
+            this.label6.TabIndex = 38;
+            this.label6.Text = "PrintSlip :";
+            // 
             // label13
             // 
             this.label13.AutoSize = true;
@@ -1036,10 +1048,6 @@
             // panel4
             // 
             this.panel4.AutoScroll = true;
-            this.panel4.Controls.Add(this.pictureBTare);
-            this.panel4.Controls.Add(this.pictureFTare);
-            this.panel4.Controls.Add(this.axVLCPlugin21);
-            this.panel4.Controls.Add(this.axVLCPlugin22);
             this.panel4.Controls.Add(this.panel2);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel4.Location = new System.Drawing.Point(0, 28);
@@ -1049,50 +1057,6 @@
             this.panel4.Size = new System.Drawing.Size(1249, 717);
             this.panel4.TabIndex = 4;
             this.panel4.Paint += new System.Windows.Forms.PaintEventHandler(this.panel4_Paint);
-            // 
-            // pictureBTare
-            // 
-            this.pictureBTare.Location = new System.Drawing.Point(1043, 161);
-            this.pictureBTare.Name = "pictureBTare";
-            this.san_form1.Setrequiered(this.pictureBTare, false);
-            this.san_form1.Setserial(this.pictureBTare, 0);
-            this.pictureBTare.Size = new System.Drawing.Size(194, 141);
-            this.pictureBTare.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBTare.TabIndex = 60;
-            this.pictureBTare.TabStop = false;
-            // 
-            // pictureFTare
-            // 
-            this.pictureFTare.Location = new System.Drawing.Point(833, 164);
-            this.pictureFTare.Name = "pictureFTare";
-            this.san_form1.Setrequiered(this.pictureFTare, false);
-            this.san_form1.Setserial(this.pictureFTare, 0);
-            this.pictureFTare.Size = new System.Drawing.Size(194, 141);
-            this.pictureFTare.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureFTare.TabIndex = 59;
-            this.pictureFTare.TabStop = false;
-            // 
-            // axVLCPlugin21
-            // 
-            this.axVLCPlugin21.Enabled = true;
-            this.axVLCPlugin21.Location = new System.Drawing.Point(833, 18);
-            this.axVLCPlugin21.Name = "axVLCPlugin21";
-            this.axVLCPlugin21.OcxState = ((System.Windows.Forms.AxHost.State)(resources.GetObject("axVLCPlugin21.OcxState")));
-            this.san_form1.Setrequiered(this.axVLCPlugin21, false);
-            this.san_form1.Setserial(this.axVLCPlugin21, 0);
-            this.axVLCPlugin21.Size = new System.Drawing.Size(194, 141);
-            this.axVLCPlugin21.TabIndex = 52;
-            // 
-            // axVLCPlugin22
-            // 
-            this.axVLCPlugin22.Enabled = true;
-            this.axVLCPlugin22.Location = new System.Drawing.Point(1043, 18);
-            this.axVLCPlugin22.Name = "axVLCPlugin22";
-            this.axVLCPlugin22.OcxState = ((System.Windows.Forms.AxHost.State)(resources.GetObject("axVLCPlugin22.OcxState")));
-            this.san_form1.Setrequiered(this.axVLCPlugin22, false);
-            this.san_form1.Setserial(this.axVLCPlugin22, 0);
-            this.axVLCPlugin22.Size = new System.Drawing.Size(194, 141);
-            this.axVLCPlugin22.TabIndex = 52;
             // 
             // lblPort
             // 
@@ -1116,33 +1080,6 @@
             // 
             this.printDialog1.UseEXDialog = true;
             // 
-            // userActions1
-            // 
-            this.userActions1.CurrentForm = this;
-            // 
-            // txtPrintslip
-            // 
-            this.txtPrintslip.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtPrintslip.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
-            this.txtPrintslip.Location = new System.Drawing.Point(649, 50);
-            this.txtPrintslip.MaxLength = 9;
-            this.txtPrintslip.Name = "txtPrintslip";
-            this.san_form1.Setrequiered(this.txtPrintslip, false);
-            this.san_form1.Setserial(this.txtPrintslip, 0);
-            this.txtPrintslip.Size = new System.Drawing.Size(111, 27);
-            this.txtPrintslip.TabIndex = 63;
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(557, 52);
-            this.label6.Name = "label6";
-            this.san_form1.Setrequiered(this.label6, false);
-            this.san_form1.Setserial(this.label6, 0);
-            this.label6.Size = new System.Drawing.Size(76, 19);
-            this.label6.TabIndex = 38;
-            this.label6.Text = "PrintSlip :";
-            // 
             // PurchaseExit
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1165,10 +1102,6 @@
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
             this.panel4.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBTare)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureFTare)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.axVLCPlugin21)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.axVLCPlugin22)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -1222,13 +1155,8 @@
         private System.Windows.Forms.Label label19;
         private System.Windows.Forms.TextBox txtPlantID;
         private System.Windows.Forms.TextBox txtPlantName;
-        private System.Windows.Forms.Timer timer1;
         private System.Windows.Forms.Panel panel3;
-        private UserManagement.UserActions userActions1;
         private System.Windows.Forms.Panel panel4;
-        private System.Windows.Forms.Timer timer2;
-        private AxAXVLC.AxVLCPlugin2 axVLCPlugin21;
-        private AxAXVLC.AxVLCPlugin2 axVLCPlugin22;
         private System.Windows.Forms.TextBox txtBindingFlag;
         private System.Windows.Forms.Label label22;
         private System.Windows.Forms.TextBox txtVarietyCheckerCode;
@@ -1257,8 +1185,6 @@
         private System.Windows.Forms.Label label30;
         private System.Windows.Forms.TextBox txtMillPurNo;
         private System.Windows.Forms.Label label31;
-        private System.Windows.Forms.PictureBox pictureBTare;
-        private System.Windows.Forms.PictureBox pictureFTare;
         private System.Windows.Forms.Label lblPort;
         private System.Windows.Forms.TextBox txtPrintslip;
         private System.Windows.Forms.Label label6;

@@ -157,12 +157,12 @@ namespace VibrantLib.Classes
         public static int BURNT_INDENNO_CHECK { get; set; } //34
         public static int FREE_PURCHY_CANE_BRINGING_DATE { get; set; } //35
         public static int FREE_PURCHY_MODE_UPDATE { get; set; } //36
-
         public static int PURCHY_VALID_DAYS_BIHAR { get; set; } //37
         public static int PURCHY_ADVANCE_DAYS_BIHAR { get; set; } //38
         public static int INDENT_EXPIRE_ALLOW_HOURS { get; set; } //39
-
         public static int ALLOW_YARD_PRINT_TOKEN { get; set; }//40
+        public static int VARIETY_SLIP_IMPLEMENT { get; set; }//41
+
 
         #endregion
 
@@ -657,7 +657,8 @@ from Season";
                         case 38: PURCHY_ADVANCE_DAYS_BIHAR = Value; break;
                         case 39: INDENT_EXPIRE_ALLOW_HOURS = Value; break;
                         case 40: ALLOW_YARD_PRINT_TOKEN = Value; break;
-                            
+                        case 41: VARIETY_SLIP_IMPLEMENT = Value; break;
+
                         #endregion
 
                         #region Purchase Gross
@@ -1894,6 +1895,7 @@ WHERE(AU_UCODE ='" + User + "' OR AU_UCODE IS NULL) AND ISNULL(AM_STATUS,0)= 1  
             objList.Add(new ParameterLimit { PID = 38, MinValue = 0, MaxValue = 999 });
             objList.Add(new ParameterLimit { PID = 39, MinValue = 0, MaxValue = 9999 });
             objList.Add(new ParameterLimit { PID = 40, MinValue = 0, MaxValue = 2});
+            objList.Add(new ParameterLimit { PID = 41, MinValue = 0, MaxValue = 1 });
 
             objList.Add(new ParameterLimit { PID = 51, MinValue = 0, MaxValue = 2 });
             objList.Add(new ParameterLimit { PID = 52, MinValue = 0, MaxValue = 99999 });

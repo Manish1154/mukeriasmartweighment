@@ -815,7 +815,7 @@ namespace CaneDevelopment.Weighment
 
                     string Result = Token.InsertToken(txtIndent.Text, GWControl.MILL_GATE_CODE.ToString(), txtCounterNo.Text, txtShift.Text, txtVillCode.Text, txtGrowerCode.Text,
                                                     txtct.Text.Trim(), CmbCaneQuality.Text.Trim(), _VarietyCode, _TrollyNo, Cno, FImagName, BImagName,
-                                                     _Plant, Bad, dtpDate.Value, Constr.currentuser, txtModeOfSupp.Text, ModeGroup.ToString(), _DriverName, _BindingFlag, _TrolleyMake, _VarietyCheckerCode, _ManualTokenNo, _FactoryVehcleNo, TKTIME, Gname, KACHA_NO_UPDATE, _SubDelMode);
+                                                     _Plant, Bad, dtpDate.Value, Constr.currentuser, txtModeOfSupp.Text, ModeGroup.ToString(), _DriverName, _BindingFlag, _TrolleyMake, _VarietyCheckerCode, _ManualTokenNo, _FactoryVehcleNo, TKTIME, Gname, KACHA_NO_UPDATE, _SubDelMode,"0");
                     if (Result.Length > 0)
                     {
                         int temp;

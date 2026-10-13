@@ -102,32 +102,20 @@
             this.label19 = new System.Windows.Forms.Label();
             this.san_form1 = new sql_san.san_form(this.components);
             this.panel4 = new System.Windows.Forms.Panel();
-            this.pictureBTare = new System.Windows.Forms.PictureBox();
-            this.pictureFTare = new System.Windows.Forms.PictureBox();
-            this.axVLCPlugin21 = new AxAXVLC.AxVLCPlugin2();
-            this.axVLCPlugin22 = new AxAXVLC.AxVLCPlugin2();
             this.lblPort = new System.Windows.Forms.Label();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.printDocument1 = new System.Drawing.Printing.PrintDocument();
             this.printDialog1 = new System.Windows.Forms.PrintDialog();
-            this.timer1 = new System.Windows.Forms.Timer(this.components);
-            this.timer2 = new System.Windows.Forms.Timer(this.components);
-            this.userActions1 = new CaneDevelopment.UserManagement.UserActions(this.components);
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.panel4.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBTare)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureFTare)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.axVLCPlugin21)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.axVLCPlugin22)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             this.SuspendLayout();
             // 
             // txtCounterNo
             // 
-            
             this.txtCounterNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtCounterNo.Enabled = false;
             this.txtCounterNo.Location = new System.Drawing.Point(265, 22);
@@ -231,7 +219,6 @@
             // 
             // txtShift
             // 
-            
             this.txtShift.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtShift.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtShift.Enabled = false;
@@ -358,7 +345,6 @@
             // 
             // txtCardNo
             // 
-            
             this.txtCardNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtCardNo.Enabled = false;
             this.txtCardNo.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -383,7 +369,6 @@
             // 
             // txtTareTime
             // 
-            
             this.txtTareTime.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtTareTime.Enabled = false;
             this.txtTareTime.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -408,7 +393,6 @@
             // 
             // txtGrossTime
             // 
-            
             this.txtGrossTime.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtGrossTime.Enabled = false;
             this.txtGrossTime.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -433,7 +417,6 @@
             // 
             // txtTokenNo
             // 
-            
             this.txtTokenNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtTokenNo.Enabled = false;
             this.txtTokenNo.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -458,7 +441,6 @@
             // 
             // txtBindingFlag
             // 
-            
             this.txtBindingFlag.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtBindingFlag.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtBindingFlag.Enabled = false;
@@ -486,7 +468,6 @@
             // 
             // txtManualTokenNo
             // 
-            
             this.txtManualTokenNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtManualTokenNo.Enabled = false;
             this.txtManualTokenNo.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -524,7 +505,6 @@
             // 
             // txtGrossWT
             // 
-            
             this.txtGrossWT.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtGrossWT.Enabled = false;
             this.txtGrossWT.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -537,7 +517,6 @@
             // 
             // txtLoaderName
             // 
-            
             this.txtLoaderName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtLoaderName.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtLoaderName.Enabled = false;
@@ -551,7 +530,6 @@
             // 
             // txtLoaderCode
             // 
-            
             this.txtLoaderCode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtLoaderCode.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtLoaderCode.Enabled = false;
@@ -578,7 +556,6 @@
             // 
             // txtArrivalTime
             // 
-            
             this.txtArrivalTime.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtArrivalTime.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtArrivalTime.Enabled = false;
@@ -593,7 +570,6 @@
             // 
             // txtDepTime
             // 
-            
             this.txtDepTime.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtDepTime.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtDepTime.Enabled = false;
@@ -666,7 +642,6 @@
             // 
             // txtCenterBalance
             // 
-            
             this.txtCenterBalance.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtCenterBalance.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtCenterBalance.Enabled = false;
@@ -765,7 +740,6 @@
             // 
             // txtDriverName
             // 
-            
             this.txtDriverName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtDriverName.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtDriverName.Enabled = false;
@@ -791,7 +765,6 @@
             // 
             // txtClerkName
             // 
-            
             this.txtClerkName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtClerkName.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtClerkName.Enabled = false;
@@ -805,7 +778,6 @@
             // 
             // txtCenterClerk
             // 
-            
             this.txtCenterClerk.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtCenterClerk.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtCenterClerk.Enabled = false;
@@ -831,7 +803,6 @@
             // 
             // txtModeOfSupp
             // 
-            
             this.txtModeOfSupp.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtModeOfSupp.Enabled = false;
             this.txtModeOfSupp.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -856,7 +827,6 @@
             // 
             // txtSuppName
             // 
-            
             this.txtSuppName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtSuppName.Enabled = false;
             this.txtSuppName.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -905,7 +875,6 @@
             // 
             // txtJoona
             // 
-            
             this.txtJoona.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtJoona.Enabled = false;
             this.txtJoona.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -918,7 +887,6 @@
             // 
             // txtNetWeight
             // 
-            
             this.txtNetWeight.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtNetWeight.Enabled = false;
             this.txtNetWeight.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -931,7 +899,6 @@
             // 
             // txtTareWt
             // 
-            
             this.txtTareWt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtTareWt.Enabled = false;
             this.txtTareWt.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -944,7 +911,6 @@
             // 
             // txtTransName
             // 
-            
             this.txtTransName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtTransName.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtTransName.Enabled = false;
@@ -958,7 +924,6 @@
             // 
             // txtTransCode
             // 
-            
             this.txtTransCode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtTransCode.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtTransCode.Enabled = false;
@@ -984,7 +949,6 @@
             // 
             // txtCenterName
             // 
-            
             this.txtCenterName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtCenterName.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtCenterName.Enabled = false;
@@ -998,7 +962,6 @@
             // 
             // txtCenterCode
             // 
-            
             this.txtCenterCode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtCenterCode.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtCenterCode.Enabled = false;
@@ -1024,7 +987,6 @@
             // 
             // txtChalanNo
             // 
-            
             this.txtChalanNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtChalanNo.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtChalanNo.Enabled = false;
@@ -1050,7 +1012,6 @@
             // 
             // txtTruckNo
             // 
-            
             this.txtTruckNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtTruckNo.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtTruckNo.Enabled = false;
@@ -1076,7 +1037,6 @@
             // 
             // txtGatePassNO
             // 
-            
             this.txtGatePassNO.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtGatePassNO.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtGatePassNO.Enabled = false;
@@ -1123,10 +1083,6 @@
             // panel4
             // 
             this.panel4.AutoScroll = true;
-            this.panel4.Controls.Add(this.pictureBTare);
-            this.panel4.Controls.Add(this.pictureFTare);
-            this.panel4.Controls.Add(this.axVLCPlugin21);
-            this.panel4.Controls.Add(this.axVLCPlugin22);
             this.panel4.Controls.Add(this.panel2);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel4.Location = new System.Drawing.Point(0, 28);
@@ -1136,50 +1092,6 @@
             this.panel4.Size = new System.Drawing.Size(1249, 717);
             this.panel4.TabIndex = 4;
             this.panel4.Paint += new System.Windows.Forms.PaintEventHandler(this.panel4_Paint);
-            // 
-            // pictureBTare
-            // 
-            this.pictureBTare.Location = new System.Drawing.Point(1044, 195);
-            this.pictureBTare.Name = "pictureBTare";
-            this.san_form1.Setrequiered(this.pictureBTare, false);
-            this.san_form1.Setserial(this.pictureBTare, 0);
-            this.pictureBTare.Size = new System.Drawing.Size(191, 164);
-            this.pictureBTare.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBTare.TabIndex = 60;
-            this.pictureBTare.TabStop = false;
-            // 
-            // pictureFTare
-            // 
-            this.pictureFTare.Location = new System.Drawing.Point(838, 197);
-            this.pictureFTare.Name = "pictureFTare";
-            this.san_form1.Setrequiered(this.pictureFTare, false);
-            this.san_form1.Setserial(this.pictureFTare, 0);
-            this.pictureFTare.Size = new System.Drawing.Size(191, 164);
-            this.pictureFTare.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureFTare.TabIndex = 59;
-            this.pictureFTare.TabStop = false;
-            // 
-            // axVLCPlugin21
-            // 
-            this.axVLCPlugin21.Enabled = true;
-            this.axVLCPlugin21.Location = new System.Drawing.Point(838, 18);
-            this.axVLCPlugin21.Name = "axVLCPlugin21";
-            this.axVLCPlugin21.OcxState = ((System.Windows.Forms.AxHost.State)(resources.GetObject("axVLCPlugin21.OcxState")));
-            this.san_form1.Setrequiered(this.axVLCPlugin21, false);
-            this.san_form1.Setserial(this.axVLCPlugin21, 0);
-            this.axVLCPlugin21.Size = new System.Drawing.Size(191, 164);
-            this.axVLCPlugin21.TabIndex = 52;
-            // 
-            // axVLCPlugin22
-            // 
-            this.axVLCPlugin22.Enabled = true;
-            this.axVLCPlugin22.Location = new System.Drawing.Point(1044, 18);
-            this.axVLCPlugin22.Name = "axVLCPlugin22";
-            this.axVLCPlugin22.OcxState = ((System.Windows.Forms.AxHost.State)(resources.GetObject("axVLCPlugin22.OcxState")));
-            this.san_form1.Setrequiered(this.axVLCPlugin22, false);
-            this.san_form1.Setserial(this.axVLCPlugin22, 0);
-            this.axVLCPlugin22.Size = new System.Drawing.Size(191, 164);
-            this.axVLCPlugin22.TabIndex = 52;
             // 
             // lblPort
             // 
@@ -1203,10 +1115,6 @@
             // 
             this.printDialog1.UseEXDialog = true;
             // 
-            // userActions1
-            // 
-            this.userActions1.CurrentForm = this;
-            // 
             // CentreExit
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1229,10 +1137,6 @@
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
             this.panel4.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBTare)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureFTare)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.axVLCPlugin21)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.axVLCPlugin22)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -1256,16 +1160,9 @@
         private System.Windows.Forms.DateTimePicker dtpDate;
         private System.Drawing.Printing.PrintDocument printDocument1;
         private System.Windows.Forms.PrintDialog printDialog1;
-        private System.Windows.Forms.Timer timer1;
         private System.Windows.Forms.Panel panel3;
-        private UserManagement.UserActions userActions1;
         private System.Windows.Forms.Panel panel4;
-        private System.Windows.Forms.Timer timer2;
-        private AxAXVLC.AxVLCPlugin2 axVLCPlugin21;
-        private AxAXVLC.AxVLCPlugin2 axVLCPlugin22;
         private System.Windows.Forms.Button btn_cardpunch;
-        private System.Windows.Forms.PictureBox pictureBTare;
-        private System.Windows.Forms.PictureBox pictureFTare;
         private System.Windows.Forms.TextBox txtTareTime;
         private System.Windows.Forms.Label label31;
         private System.Windows.Forms.TextBox txtGrossTime;

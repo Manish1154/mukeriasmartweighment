@@ -89,6 +89,7 @@
             this.lockWeighmentToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.purchaseToolStripMenuItem4 = new System.Windows.Forms.ToolStripMenuItem();
             this.centreToolStripMenuItem3 = new System.Windows.Forms.ToolStripMenuItem();
+            this.controlRoomToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.userManagementToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.actionMenuToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.actionUserToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -187,7 +188,6 @@
             this.tabForm = new System.Windows.Forms.TabControl();
             this.pictureBox6 = new System.Windows.Forms.PictureBox();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
-            this.controlRoomToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.statusStrip1.SuspendLayout();
             this.top_panel.SuspendLayout();
@@ -238,7 +238,7 @@
             this.tokenToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tokenToolStripMenuItem.Name = "tokenToolStripMenuItem";
             this.tokenToolStripMenuItem.Padding = new System.Windows.Forms.Padding(0);
-            this.tokenToolStripMenuItem.Size = new System.Drawing.Size(141, 20);
+            this.tokenToolStripMenuItem.Size = new System.Drawing.Size(180, 20);
             this.tokenToolStripMenuItem.Text = "Token";
             // 
             // purchaseTokenToolStripMenuItem
@@ -263,7 +263,7 @@
             this.grossWeighmentToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grossWeighmentToolStripMenuItem.Name = "grossWeighmentToolStripMenuItem";
             this.grossWeighmentToolStripMenuItem.Padding = new System.Windows.Forms.Padding(0);
-            this.grossWeighmentToolStripMenuItem.Size = new System.Drawing.Size(141, 20);
+            this.grossWeighmentToolStripMenuItem.Size = new System.Drawing.Size(180, 20);
             this.grossWeighmentToolStripMenuItem.Text = "Gross ";
             // 
             // purchaseGrossToolStripMenuItem
@@ -286,7 +286,7 @@
             this.purchaseGrossVerifyToolStripMenuItem});
             this.verifyGrossToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.verifyGrossToolStripMenuItem.Name = "verifyGrossToolStripMenuItem";
-            this.verifyGrossToolStripMenuItem.Size = new System.Drawing.Size(141, 22);
+            this.verifyGrossToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.verifyGrossToolStripMenuItem.Text = "Gross Verify";
             this.verifyGrossToolStripMenuItem.Visible = false;
             // 
@@ -305,7 +305,7 @@
             this.tareWeighmentToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tareWeighmentToolStripMenuItem.Name = "tareWeighmentToolStripMenuItem";
             this.tareWeighmentToolStripMenuItem.Padding = new System.Windows.Forms.Padding(0);
-            this.tareWeighmentToolStripMenuItem.Size = new System.Drawing.Size(141, 20);
+            this.tareWeighmentToolStripMenuItem.Size = new System.Drawing.Size(180, 20);
             this.tareWeighmentToolStripMenuItem.Text = "Tare ";
             // 
             // purchaseTareToolStripMenuItem
@@ -329,21 +329,20 @@
             this.centreExitToolStripMenuItem});
             this.exitCounterToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9F);
             this.exitCounterToolStripMenuItem.Name = "exitCounterToolStripMenuItem";
-            this.exitCounterToolStripMenuItem.Size = new System.Drawing.Size(141, 22);
+            this.exitCounterToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.exitCounterToolStripMenuItem.Text = "ExitCounter";
-            this.exitCounterToolStripMenuItem.Visible = false;
             // 
             // purchaseExitToolStripMenuItem
             // 
             this.purchaseExitToolStripMenuItem.Name = "purchaseExitToolStripMenuItem";
-            this.purchaseExitToolStripMenuItem.Size = new System.Drawing.Size(145, 22);
+            this.purchaseExitToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.purchaseExitToolStripMenuItem.Text = "Purchase Exit";
             this.purchaseExitToolStripMenuItem.Click += new System.EventHandler(this.purchaseExitToolStripMenuItem_Click);
             // 
             // centreExitToolStripMenuItem
             // 
             this.centreExitToolStripMenuItem.Name = "centreExitToolStripMenuItem";
-            this.centreExitToolStripMenuItem.Size = new System.Drawing.Size(145, 22);
+            this.centreExitToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.centreExitToolStripMenuItem.Text = "Centre Exit";
             this.centreExitToolStripMenuItem.Click += new System.EventHandler(this.centreExitToolStripMenuItem_Click);
             // 
@@ -351,7 +350,7 @@
             // 
             this.yardTokenToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9F);
             this.yardTokenToolStripMenuItem.Name = "yardTokenToolStripMenuItem";
-            this.yardTokenToolStripMenuItem.Size = new System.Drawing.Size(141, 22);
+            this.yardTokenToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.yardTokenToolStripMenuItem.Text = "Yard Token";
             this.yardTokenToolStripMenuItem.Click += new System.EventHandler(this.yardTokenToolStripMenuItem_Click);
             // 
@@ -555,7 +554,7 @@
             this.settingToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.settingToolStripMenuItem.Name = "settingToolStripMenuItem";
             this.settingToolStripMenuItem.Padding = new System.Windows.Forms.Padding(0);
-            this.settingToolStripMenuItem.Size = new System.Drawing.Size(180, 20);
+            this.settingToolStripMenuItem.Size = new System.Drawing.Size(178, 20);
             this.settingToolStripMenuItem.Text = "Setting";
             this.settingToolStripMenuItem.Click += new System.EventHandler(this.settingToolStripMenuItem_Click);
             // 
@@ -563,7 +562,7 @@
             // 
             this.parameterSettingToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9F);
             this.parameterSettingToolStripMenuItem.Name = "parameterSettingToolStripMenuItem";
-            this.parameterSettingToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.parameterSettingToolStripMenuItem.Size = new System.Drawing.Size(178, 22);
             this.parameterSettingToolStripMenuItem.Text = "Parameter Setting";
             this.parameterSettingToolStripMenuItem.Click += new System.EventHandler(this.parameterSettingToolStripMenuItem_Click);
             // 
@@ -571,7 +570,7 @@
             // 
             this.refreshParameterToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9F);
             this.refreshParameterToolStripMenuItem.Name = "refreshParameterToolStripMenuItem";
-            this.refreshParameterToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.refreshParameterToolStripMenuItem.Size = new System.Drawing.Size(178, 22);
             this.refreshParameterToolStripMenuItem.Text = "Refresh Parameter";
             this.refreshParameterToolStripMenuItem.Click += new System.EventHandler(this.refreshParameterToolStripMenuItem_Click);
             // 
@@ -582,7 +581,7 @@
             this.centreToolStripMenuItem});
             this.cardReissuanceToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9F);
             this.cardReissuanceToolStripMenuItem.Name = "cardReissuanceToolStripMenuItem";
-            this.cardReissuanceToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.cardReissuanceToolStripMenuItem.Size = new System.Drawing.Size(178, 22);
             this.cardReissuanceToolStripMenuItem.Text = "Card Reissuance";
             // 
             // purchaseToolStripMenuItem
@@ -603,7 +602,7 @@
             // 
             this.printSettingToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9F);
             this.printSettingToolStripMenuItem.Name = "printSettingToolStripMenuItem";
-            this.printSettingToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.printSettingToolStripMenuItem.Size = new System.Drawing.Size(178, 22);
             this.printSettingToolStripMenuItem.Text = "Print Setting";
             this.printSettingToolStripMenuItem.Click += new System.EventHandler(this.printSettingToolStripMenuItem_Click);
             // 
@@ -614,7 +613,7 @@
             this.centreToolStripMenuItem1});
             this.reprintPrintToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9F);
             this.reprintPrintToolStripMenuItem.Name = "reprintPrintToolStripMenuItem";
-            this.reprintPrintToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.reprintPrintToolStripMenuItem.Size = new System.Drawing.Size(178, 22);
             this.reprintPrintToolStripMenuItem.Text = "Reprint";
             // 
             // purchaseToolStripMenuItem1
@@ -638,7 +637,7 @@
             this.centreToolStripMenuItem2});
             this.cancelToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9F);
             this.cancelToolStripMenuItem.Name = "cancelToolStripMenuItem";
-            this.cancelToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.cancelToolStripMenuItem.Size = new System.Drawing.Size(178, 22);
             this.cancelToolStripMenuItem.Text = "Cancel";
             this.cancelToolStripMenuItem.Click += new System.EventHandler(this.cancelToolStripMenuItem_Click);
             // 
@@ -660,7 +659,7 @@
             // 
             this.varietyChangeToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9F);
             this.varietyChangeToolStripMenuItem.Name = "varietyChangeToolStripMenuItem";
-            this.varietyChangeToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.varietyChangeToolStripMenuItem.Size = new System.Drawing.Size(178, 22);
             this.varietyChangeToolStripMenuItem.Text = "VarietyChange";
             this.varietyChangeToolStripMenuItem.Click += new System.EventHandler(this.varietyChangeToolStripMenuItem_Click);
             // 
@@ -668,7 +667,7 @@
             // 
             this.dongaLimitToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9F);
             this.dongaLimitToolStripMenuItem.Name = "dongaLimitToolStripMenuItem";
-            this.dongaLimitToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.dongaLimitToolStripMenuItem.Size = new System.Drawing.Size(178, 22);
             this.dongaLimitToolStripMenuItem.Text = "Donga Limit";
             this.dongaLimitToolStripMenuItem.Click += new System.EventHandler(this.dongaLimitToolStripMenuItem_Click);
             // 
@@ -676,7 +675,7 @@
             // 
             this.allowParameterToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9F);
             this.allowParameterToolStripMenuItem.Name = "allowParameterToolStripMenuItem";
-            this.allowParameterToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.allowParameterToolStripMenuItem.Size = new System.Drawing.Size(178, 22);
             this.allowParameterToolStripMenuItem.Text = "Allow Parameter";
             this.allowParameterToolStripMenuItem.Visible = false;
             this.allowParameterToolStripMenuItem.Click += new System.EventHandler(this.allowParameterToolStripMenuItem_Click);
@@ -685,7 +684,7 @@
             // 
             this.allowAbnormalToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9F);
             this.allowAbnormalToolStripMenuItem.Name = "allowAbnormalToolStripMenuItem";
-            this.allowAbnormalToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.allowAbnormalToolStripMenuItem.Size = new System.Drawing.Size(178, 22);
             this.allowAbnormalToolStripMenuItem.Text = "Allow Abnormal ";
             this.allowAbnormalToolStripMenuItem.Click += new System.EventHandler(this.allowAbnormalToolStripMenuItem_Click);
             // 
@@ -693,7 +692,7 @@
             // 
             this.abnormalControlToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9F);
             this.abnormalControlToolStripMenuItem.Name = "abnormalControlToolStripMenuItem";
-            this.abnormalControlToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.abnormalControlToolStripMenuItem.Size = new System.Drawing.Size(178, 22);
             this.abnormalControlToolStripMenuItem.Text = "Abnormal Control";
             this.abnormalControlToolStripMenuItem.Click += new System.EventHandler(this.abnormalControlToolStripMenuItem_Click);
             // 
@@ -704,7 +703,7 @@
             this.centreToolStripMenuItem3});
             this.lockWeighmentToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9F);
             this.lockWeighmentToolStripMenuItem.Name = "lockWeighmentToolStripMenuItem";
-            this.lockWeighmentToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.lockWeighmentToolStripMenuItem.Size = new System.Drawing.Size(178, 22);
             this.lockWeighmentToolStripMenuItem.Text = "LockWeighment";
             // 
             // purchaseToolStripMenuItem4
@@ -720,6 +719,14 @@
             this.centreToolStripMenuItem3.Size = new System.Drawing.Size(123, 22);
             this.centreToolStripMenuItem3.Text = "Centre";
             this.centreToolStripMenuItem3.Click += new System.EventHandler(this.centreToolStripMenuItem3_Click);
+            // 
+            // controlRoomToolStripMenuItem
+            // 
+            this.controlRoomToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9F);
+            this.controlRoomToolStripMenuItem.Name = "controlRoomToolStripMenuItem";
+            this.controlRoomToolStripMenuItem.Size = new System.Drawing.Size(178, 22);
+            this.controlRoomToolStripMenuItem.Text = "ControlRoom";
+            this.controlRoomToolStripMenuItem.Click += new System.EventHandler(this.controlRoomToolStripMenuItem_Click);
             // 
             // userManagementToolStripMenuItem
             // 
@@ -1557,14 +1564,6 @@
             // 
             this.timer1.Enabled = true;
             this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
-            // 
-            // controlRoomToolStripMenuItem
-            // 
-            this.controlRoomToolStripMenuItem.Font = new System.Drawing.Font("Calibri", 9F);
-            this.controlRoomToolStripMenuItem.Name = "controlRoomToolStripMenuItem";
-            this.controlRoomToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.controlRoomToolStripMenuItem.Text = "ControlRoom";
-            this.controlRoomToolStripMenuItem.Click += new System.EventHandler(this.controlRoomToolStripMenuItem_Click);
             // 
             // frmMain
             // 

@@ -2,9 +2,7 @@
 using sql_san;
 using System;
 using System.Data;
-using System.Drawing;
 using System.Threading;
-using System.Web;
 using System.Windows.Forms;
 using VibrantLib.Classes;
 using VibrantLib.Classes.oracle;
@@ -18,106 +16,17 @@ namespace CaneDevelopment.Weighment
         VibrantLib.Classes.Weighment.PurTokenCaneWt Token = new VibrantLib.Classes.Weighment.PurTokenCaneWt();
         VibrantLib.Classes.AssignCardNumber AssCardNo = new AssignCardNumber();
         SmartCard smCard = new SmartCard();
-        Speaker speaker = new Speaker();
-        VibrantLib.Server.Command cmd = new VibrantLib.Server.Command();
+        Speaker speaker = new Speaker();     
         #endregion
-
-        #region Variable creation  
-        bool soundplaying = false;
-        string TokKantaFlg = "";
+        #region Variable creation        
         public static int CameraMode = 0;
-        public static int ModeGroup = 0;
-        string FImagName = " ", BImagName = " ";
-        int KACHA_NO_UPDATE = 0;
-        int Retry = 0;
-        string CardNo = "";
-        string istype = "";
+        public static int ModeGroup = 0; 
+        string CardNo = ""; 
         DateTime dttAREdt = new DateTime();
         #endregion
 
-        #region Camera Code     
-        public void PlayCam()
-        {
-            cmd = new VibrantLib.Server.Command();
-
-            if (GWControl.KANTA_COUNTERNO != 0)
-            {
-                string CMode = GWControl.KANTA_CAMERA_MODE.ToString();
-                int.TryParse(CMode, out CameraMode);
-                axVLCPlugin21.Visible = false;
-                axVLCPlugin22.Visible = false;
-                if (CameraMode == 0)
-                {
-                    return;
-                }
-                if (CameraMode == 1 || CameraMode == 3)
-                {
-                    string userid = GWControl.KANTA_CameraI_User.ToString();
-                    string password = GWControl.KANTA_CameraI_Pass.ToString();
-                    string ip = GWControl.KANTA_CameraI_IP.ToString();
-                    password = HttpUtility.UrlEncode(password);
-                    userid = HttpUtility.UrlEncode(userid);
-                    string url = string.Format(GWControl.VLCFRONT, userid, password, ip);
-                    var uri = new Uri(url);
-                    axVLCPlugin21.Visible = true;
-                    var convertedURI = uri.AbsoluteUri;
-                    axVLCPlugin21.playlist.add(convertedURI);
-                    axVLCPlugin21.playlist.play();
-                }
-                if (CameraMode == 2 || CameraMode == 3)
-                {
-                    string userid2 = GWControl.KANTA_CameraII_User.ToString();
-                    string password2 = GWControl.KANTA_CameraII_Pass.ToString();
-                    string ip2 = GWControl.KANTA_CameraII_IP.ToString();
-                    password2 = HttpUtility.UrlEncode(password2);
-                    userid2 = HttpUtility.UrlEncode(userid2);
-                    string url2 = string.Format(GWControl.VLCBACK, userid2, password2, ip2);
-                    var uri2 = new Uri(url2);
-                    axVLCPlugin22.Visible = true;
-                    var convertedURI2 = uri2.AbsoluteUri;
-                    axVLCPlugin22.playlist.add(convertedURI2);
-                    axVLCPlugin22.playlist.play();
-                }
-            }
-        }
-        void streamPlayerControl1_StreamStarted()
-        {
-            panel2.Visible = true;
-            axVLCPlugin21.Visible = true;
-        }
-        private void streamPlayerControl1_StreamFailed()
-        {
-            if (CameraMode == 0)
-            {
-                return;
-            }
-            if (CameraMode == 1 || CameraMode == 3)
-            {
-                axVLCPlugin21.Visible = false;
-                panel2.Visible = false;
-                MessageBox.Show("Please Check Camera");
-            }
-
-        }
-        void streamPlayerControl2_StreamStarted()
-        {
-            panel2.Visible = true;
-            axVLCPlugin22.Visible = true;
-        }
-        private void streamPlayerControl2_StreamFailed()
-        {
-            if (CameraMode == 0)
-            {
-                return;
-            }
-            if (CameraMode == 2 || CameraMode == 3)
-            {
-                axVLCPlugin22.Visible = false;
-                panel2.Visible = false;
-                MessageBox.Show("Please Check Camera");
-            }
-        }
-        #endregion
+     
+      
 
         #region Main Code
         private void PurchaseTokenCaneWeighment_Load(object sender, EventArgs e)
@@ -151,8 +60,7 @@ namespace CaneDevelopment.Weighment
                 MessageBox.Show("Please Set Counter No. from Setting");
                 panel2.Enabled = false;
             }
-            speaker.OnPlayComplete += speaker_OnPlayComplete;
-            speaker.OnPlayStarted += speaker_OnPlayStarted;
+           
             bool IsConnected = false;
             string cardnumber = smCard.getCardNumber(out IsConnected);
             if (CameraMode > 0)
@@ -174,8 +82,7 @@ namespace CaneDevelopment.Weighment
                 //}
             }
             panel2.Visible = true;
-            axVLCPlugin21.Visible = false;
-            axVLCPlugin22.Visible = false;
+
         }
 
         private void btn_cardpunch_Click(object sender, EventArgs e)
@@ -278,22 +185,7 @@ namespace CaneDevelopment.Weighment
                             }
                             txtTareTime.Text = dt.Rows[0]["TARETM"].ToString();
                             txtCardNo.Text = Cno;
-                            try
-                            {
-                                if (TFimage.Trim().Length > 5)
-                                {
-                                    pictureFTare.Image = Image.FromStream(cmd.CopyServerToLocal(GWControl.FTPIP, TFimage));
-                                    pictureFTare.SizeMode = PictureBoxSizeMode.StretchImage;
-                                }
-                                if (TBImage.Trim().Length > 5)
-                                {
-                                    pictureBTare.Image = Image.FromStream(cmd.CopyServerToLocal(GWControl.FTPIP, TBImage));
-                                    pictureBTare.SizeMode = PictureBoxSizeMode.StretchImage;
-                                }
-                            }
-                            catch (Exception ex)
-                            {
-                            }
+                           
                             DateTime CDate = VibrantLib.Classes.Constr.getDateTime();
                             dtpDate.Value = CDate;
                             txtShift.Text = GWControl.GetShift(CDate).ToString();
@@ -470,17 +362,9 @@ namespace CaneDevelopment.Weighment
             txtClerkName.Text = "";
             txtCardNo.Text = "";
             txtGatePassNO.Text = "";
-            pictureFTare.Image = null;
-            pictureBTare.Image = null;
+
         }
-        void speaker_OnPlayComplete(object sender, PlayEventArgs e)
-        {
-            soundplaying = false;
-        }
-        void speaker_OnPlayStarted(object sender, PlayEventArgs e)
-        {
-            soundplaying = true;
-        }
+       
 
         private void panel4_Paint(object sender, PaintEventArgs e)
         {

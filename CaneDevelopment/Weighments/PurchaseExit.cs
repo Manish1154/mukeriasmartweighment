@@ -34,91 +34,7 @@ namespace CaneDevelopment.Weighment
         DateTime dtPurchasedt = new DateTime();
         #endregion
 
-        #region Camera Code     
-        public void PlayCam()
-        {
-            cmd = new VibrantLib.Server.Command();
-
-            if (GWControl.KANTA_COUNTERNO != 0)
-            {
-                string CMode = GWControl.KANTA_CAMERA_MODE.ToString();
-                int.TryParse(CMode, out CameraMode);
-                axVLCPlugin21.Visible = false;
-                axVLCPlugin22.Visible = false;
-                if (CameraMode == 0)
-                {
-                    return;
-                }
-                if (CameraMode == 1 || CameraMode == 3)
-                {
-                    string userid = GWControl.KANTA_CameraI_User.ToString();
-                    string password = GWControl.KANTA_CameraI_Pass.ToString();
-                    string ip = GWControl.KANTA_CameraI_IP.ToString();
-                    password = HttpUtility.UrlEncode(password);
-                    userid = HttpUtility.UrlEncode(userid);
-                    string url = string.Format(GWControl.VLCFRONT, userid, password, ip);
-                    var uri = new Uri(url);
-                    axVLCPlugin21.Visible = true;
-                    var convertedURI = uri.AbsoluteUri;
-                    axVLCPlugin21.playlist.add(convertedURI);
-                    axVLCPlugin21.playlist.play();
-                }
-                if (CameraMode == 2 || CameraMode == 3)
-                {
-                    string userid2 = GWControl.KANTA_CameraII_User.ToString();
-                    string password2 = GWControl.KANTA_CameraII_Pass.ToString();
-                    string ip2 = GWControl.KANTA_CameraII_IP.ToString();
-                    password2 = HttpUtility.UrlEncode(password2);
-                    userid2 = HttpUtility.UrlEncode(userid2);
-                    string url2 = string.Format(GWControl.VLCBACK, userid2, password2, ip2);
-                    var uri2 = new Uri(url2);
-                    axVLCPlugin22.Visible = true;
-                    var convertedURI2 = uri2.AbsoluteUri;
-                    axVLCPlugin22.playlist.add(convertedURI2);
-                    axVLCPlugin22.playlist.play();
-                }
-            }
-        }
-        void streamPlayerControl1_StreamStarted()
-        {
-
-            panel2.Visible = true;
-            axVLCPlugin21.Visible = true;
-
-        }
-        private void streamPlayerControl1_StreamFailed()
-        {
-            if (CameraMode == 0)
-            {
-                return;
-            }
-            if (CameraMode == 1 || CameraMode == 3)
-            {
-                axVLCPlugin21.Visible = false;
-                panel2.Visible = false;
-                MessageBox.Show("Please Check Camera");
-            }
-
-        }
-        void streamPlayerControl2_StreamStarted()
-        {
-            panel2.Visible = true;
-            axVLCPlugin22.Visible = true;
-        }
-        private void streamPlayerControl2_StreamFailed()
-        {
-            if (CameraMode == 0)
-            {
-                return;
-            }
-            if (CameraMode == 2 || CameraMode == 3)
-            {
-                axVLCPlugin22.Visible = false;
-                panel2.Visible = false;
-                MessageBox.Show("Please Check Camera");
-            }
-        }
-        #endregion
+        
 
         #region Main Code
         private void PurchaseTokenCaneWeighment_Load(object sender, EventArgs e)
@@ -182,8 +98,7 @@ namespace CaneDevelopment.Weighment
                 txtPrintslip.Enabled = false;
             }
             panel2.Visible = true;
-            axVLCPlugin21.Visible = false;
-            axVLCPlugin22.Visible = false;
+         
         }
 
         private void btn_cardpunch_Click(object sender, EventArgs e)
@@ -281,23 +196,7 @@ namespace CaneDevelopment.Weighment
                             txtTrolleyMake.Text = dt.Rows[0]["M_TR_MAKE"].ToString();
                             txtFactoryVehcleNo.Text = dt.Rows[0]["M_FACT_VEH_NO"].ToString();
                             txtPurchyAmount.Text = dt.Rows[0]["M_AMOUNT"].ToString();
-                            try
-                            {
-                                if (dt.Rows[0]["M_FIMG"].ToString().Trim().Length > 5)
-                                {
-                                    pictureFTare.Image = Image.FromStream(cmd.CopyServerToLocal(GWControl.FTPIP, dt.Rows[0]["M_FIMG"].ToString()));
-                                    pictureFTare.SizeMode = PictureBoxSizeMode.StretchImage;
-                                }
-                                if (dt.Rows[0]["M_BIMG"].ToString().Trim().Length > 5)
-                                {
-                                    pictureBTare.Image = Image.FromStream(cmd.CopyServerToLocal(GWControl.FTPIP, dt.Rows[0]["M_BIMG"].ToString()));
-                                    pictureBTare.SizeMode = PictureBoxSizeMode.StretchImage;
-                                }
-                            }
-                            catch (Exception ex)
-                            {
-
-                            }
+                           
                         }
                         else
                         {
@@ -562,8 +461,7 @@ namespace CaneDevelopment.Weighment
             txtTrolleyMake.Text = "";
             txtFactoryVehcleNo.Text = "";
             txtPurchyAmount.Text = "";
-            pictureFTare.Image = null;
-            pictureBTare.Image = null;
+          
         }
         void speaker_OnPlayComplete(object sender, PlayEventArgs e)
         {

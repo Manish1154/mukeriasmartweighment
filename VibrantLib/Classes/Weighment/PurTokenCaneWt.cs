@@ -93,7 +93,7 @@ namespace VibrantLib.Classes.Weighment
         public string InsertToken(string IndentNO, string CenterCode, string CounterNo, string Shift, string VillCode, string GrowerCode,
                                     string CaneCategory, string CaneQuality, string VarietyCode, string TrollyNo, string CardNo, string Fimg,
                                     string Bimg, string Cane_TYPE, string BdCd, DateTime Date, string User, string mode, string modegrp,
-                                    string DRIVER, string TOKEN_JOONA, string MAKE, string VAR_C_CODE, string KACHA_NO, string FACT_VEH_NO, string TKTIME, string GNAME, int KACHA_NO_UPDATE, string SubMode)
+                                    string DRIVER, string TOKEN_JOONA, string MAKE, string VAR_C_CODE, string KACHA_NO, string FACT_VEH_NO, string TKTIME, string GNAME, int KACHA_NO_UPDATE, string SubMode, string VarietySlip)
         {
             try
             {
@@ -137,6 +137,7 @@ namespace VibrantLib.Classes.Weighment
                     cmd.Parameters.Add(new SqlParameter("GNAME", GNAME));
                     cmd.Parameters.Add(new SqlParameter("KACHA_NO_UPDATE", KACHA_NO_UPDATE));
                     cmd.Parameters.Add(new SqlParameter("SUBMODE", SubMode));
+                    cmd.Parameters.Add(new SqlParameter("VARIETYSLIP", VarietySlip));
                     SqlParameter spResult = new SqlParameter("res", SqlDbType.VarChar, 100);
                     spResult.Direction = ParameterDirection.Output;
                     cmd.Parameters.Add(spResult);
@@ -804,6 +805,31 @@ namespace VibrantLib.Classes.Weighment
             }
             return 0;
         }
+
+
+        public int CheckVarietySlipinTGT(string MToken)
+        {
+            string Query = "SELECT  1 FROM TOKEN WHERE TK_VARIETYSLIP = " + MToken;
+            string val = oracle.OracleDb.get_String(Query, Constr.constr);
+            if (val == "1")
+            {
+                return 1;
+            }
+            Query = "SELECT  1 FROM GROSS WHERE GR_VARIETYSLIP = " + MToken;
+            val = oracle.OracleDb.get_String(Query, Constr.constr);
+            if (val == "1")
+            {
+                return 2;
+            }
+            Query = "SELECT  1 FROM MILL_PUR WHERE M_VARIETYSLIP = " + MToken;
+            val = oracle.OracleDb.get_String(Query, Constr.constr);
+            if (val == "1")
+            {
+                return 3;
+            }
+            return 0;
+        }
+
 
         public int CheckManualTokenNoInTGT_Gola(string MToken,string TokenNo)
         {

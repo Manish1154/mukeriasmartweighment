@@ -619,6 +619,11 @@ namespace CaneDevelopment.Weighment
                     string _Plant = txtPlantID.Text.ToString();
                     string _VarietyCheckerCode = txtVarietyCheckerCode.Text.ToString();
                     string _SubDelMode = "0";
+                    string _VarietySLIP = txtVarietySlip.Text.Trim();
+                    if (_VarietySLIP.Trim() == "")
+                    {
+                        _VarietySLIP = "0";
+                    }
                     if (_FactoryVehcleNo.Trim() == "")
                     {
                         _FactoryVehcleNo = "0";
@@ -783,11 +788,40 @@ namespace CaneDevelopment.Weighment
                             return;
                         }
                     }
+                    if ( GWControl.VARIETY_SLIP_IMPLEMENT != 0)
+                    {
+                        if (txtVarietySlip.Text.Trim().Length == 0)
+                        {
+                            MessageBox.Show("Variety Slip Not Found");
+                            return;
+                        }
+                        int Status = Token.CheckVarietySlipinTGT(txtVarietySlip.Text.Trim());
+                        if (Status > 0)
+                        {
+                            string mgs = "";
+                            switch (Status)
+                            {
+                                case 1:
+                                    mgs = "Variety Slip NO IN TOKEN"; break;
+                                case 2:
+                                    mgs = "Variety Slip NO IN GROSS"; break;
+                                case 3:
+                                    mgs = "Variety Slip NO IN TARE"; break;
+                            }
+                            MessageBox.Show(mgs);                           
+                            txtVarietySlip.Focus();
+                            return;
+                        }
+                    }
+
+
+
+
                     #endregion                    
 
                     string Result = Token.InsertToken(txtIndent.Text, GWControl.MILL_GATE_CODE.ToString(), txtCounterNo.Text, txtShift.Text, txtVillCode.Text, txtGrowerCode.Text,
                                                     txtct.Text.Trim(), CmbCaneQuality.Text.Trim(), txtVarietyCode.Text, _TrollyNo, Cno, FImagName, BImagName,
-                                                     _Plant, Bad, dtpDate.Value, Constr.currentuser, txtModeOfSupp.Text, ModeGroup.ToString(), _DriverName, _BindingFlag, _TrolleyMake, _VarietyCheckerCode, _ManualTokenNo, _FactoryVehcleNo, TKTIME, txtGrowerName.Text, KACHA_NO_UPDATE, _SubDelMode);
+                                                     _Plant, Bad, dtpDate.Value, Constr.currentuser, txtModeOfSupp.Text, ModeGroup.ToString(), _DriverName, _BindingFlag, _TrolleyMake, _VarietyCheckerCode, _ManualTokenNo, _FactoryVehcleNo, TKTIME, txtGrowerName.Text, KACHA_NO_UPDATE, _SubDelMode, _VarietySLIP);
                     if (Result.Length > 0)
                     {
                         int temp;
@@ -1303,7 +1337,7 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
                                 txtManualTokenNo.Text = dr["TK_NO_HHT"].ToString();
                                 txtDriverName.Text = dr["TK_DRIVER"].ToString();
                                 txtTrollyNo.Text = dr["TK_TROLLEY"].ToString();
-                                if (dr["TK_STATUS"].ToString()=="5")
+                                if (dr["TK_STATUS"].ToString() == "5")
                                 {
                                     MessageBox.Show("Yard Token Status Already Weighted");
                                     txtIndent.Text = "";
@@ -1387,7 +1421,7 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
 
         void UpdateOutYardPosition()
         {
-          DataTable dtYard=Token.getOutYardStatus();
+            DataTable dtYard = Token.getOutYardStatus();
             if (dtYard != null && dtYard.Rows.Count > 0)
             {
                 gv_dispaly.DataSource = dtYard;
@@ -1396,7 +1430,7 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
             {
                 gv_dispaly.DataSource = null;
             }
-            
+
 
         }
 
@@ -1571,6 +1605,14 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
                 if (txtManualTokenNo.Text == "")
                 {
                     errorProvider1.SetError(txtManualTokenNo, "Cannot Be Blank");
+                    isvalidate = false;
+                }
+            }
+            if (GWControl.VARIETY_SLIP_IMPLEMENT == 1)
+            {
+                if (txtVarietySlip.Text.Trim() == "")
+                {
+                    errorProvider1.SetError(txtVarietySlip, "Cannot Be Blank");
                     isvalidate = false;
                 }
             }
@@ -2443,7 +2485,7 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
                                 txtManualTokenNo.Text = "";
                                 txtManualTokenNo.Focus();
                                 KACHA_NO_UPDATE = 0;
-                                return;                               
+                                return;
                             }
                         }
                     }
@@ -2804,6 +2846,31 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
             if (txtIndent.Text.Trim() == "")
             {
                 txtIndent.Focus();
+            }
+        }
+
+        private void txtVarietySlip_Leave(object sender, EventArgs e)
+        {
+            if (txtVarietySlip.Text.Trim().Length > 0 && GWControl.VARIETY_SLIP_IMPLEMENT != 0)
+            {             
+                int Status = Token.CheckVarietySlipinTGT(txtVarietySlip.Text.Trim());
+                if (Status > 0)
+                {
+                    string mgs = "";
+                    switch (Status)
+                    {
+                        case 1:
+                            mgs = "Variety Slip NO IN TOKEN"; break;
+                        case 2:
+                            mgs = "Variety Slip NO IN GROSS"; break;
+                        case 3:
+                            mgs = "Variety Slip NO IN TARE"; break;
+                    }
+                    MessageBox.Show(mgs);
+                    txtVarietySlip.Text = "";
+                    txtVarietySlip.Focus();
+                    return;
+                }
             }
         }
 

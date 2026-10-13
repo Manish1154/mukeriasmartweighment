@@ -42,6 +42,7 @@
             sql_san.numberfields numberfields11 = new sql_san.numberfields();
             sql_san.numberfields numberfields12 = new sql_san.numberfields();
             sql_san.numberfields numberfields13 = new sql_san.numberfields();
+            sql_san.numberfields numberfields14 = new sql_san.numberfields();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(PurchaseTokenCaneWeighment));
             this.txtCenterCode = new System.Windows.Forms.TextBox();
@@ -57,6 +58,7 @@
             this.txtFactoryVehcleNo = new System.Windows.Forms.TextBox();
             this.txtPlantID = new System.Windows.Forms.TextBox();
             this.txtUnicode = new System.Windows.Forms.TextBox();
+            this.txtVarietySlip = new System.Windows.Forms.TextBox();
             this.txtVarietyCheckerCode = new System.Windows.Forms.TextBox();
             this.txtct = new System.Windows.Forms.TextBox();
             this.txtDriverName = new System.Windows.Forms.TextBox();
@@ -90,6 +92,7 @@
             this.txtCenterName = new System.Windows.Forms.TextBox();
             this.label17 = new System.Windows.Forms.Label();
             this.label25 = new System.Windows.Forms.Label();
+            this.label30 = new System.Windows.Forms.Label();
             this.label16 = new System.Windows.Forms.Label();
             this.label29 = new System.Windows.Forms.Label();
             this.label24 = new System.Windows.Forms.Label();
@@ -114,6 +117,7 @@
             this.label21 = new System.Windows.Forms.Label();
             this.san_form1 = new sql_san.san_form(this.components);
             this.panel4 = new System.Windows.Forms.Panel();
+            this.gv_dispaly = new System.Windows.Forms.DataGridView();
             this.RealPlayWnd2 = new System.Windows.Forms.PictureBox();
             this.RealPlayWnd1 = new System.Windows.Forms.PictureBox();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
@@ -142,7 +146,6 @@
             this.printDialog1 = new System.Windows.Forms.PrintDialog();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.timer2 = new System.Windows.Forms.Timer(this.components);
-            this.gv_dispaly = new System.Windows.Forms.DataGridView();
             this.btnExit = new CaneDevelopment.Delete();
             this.btnProceed = new CaneDevelopment.Savebtn();
             this.userActions1 = new CaneDevelopment.UserManagement.UserActions(this.components);
@@ -152,12 +155,12 @@
             this.groupBox2.SuspendLayout();
             this.panel6.SuspendLayout();
             this.panel4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.gv_dispaly)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.RealPlayWnd2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.RealPlayWnd1)).BeginInit();
             this.groupBox3.SuspendLayout();
             this.groupBox5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.gv_dispaly)).BeginInit();
             this.SuspendLayout();
             // 
             // txtCenterCode
@@ -274,13 +277,13 @@
             // 
             this.txtTokenNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtTokenNo.Enabled = false;
-            this.txtTokenNo.Location = new System.Drawing.Point(503, 329);
+            this.txtTokenNo.Location = new System.Drawing.Point(497, 361);
             this.txtTokenNo.MaxLength = 20;
             this.txtTokenNo.Name = "txtTokenNo";
             this.san_form1.Setrequiered(this.txtTokenNo, false);
             this.san_form1.Setserial(this.txtTokenNo, 0);
             this.txtTokenNo.Size = new System.Drawing.Size(137, 27);
-            this.txtTokenNo.TabIndex = 26;
+            this.txtTokenNo.TabIndex = 27;
             // 
             // txtBindingFlag
             // 
@@ -338,6 +341,18 @@
             this.txtUnicode.Enter += new System.EventHandler(this.txtUnicode_Enter);
             this.txtUnicode.Leave += new System.EventHandler(this.txtUnicode_Leave);
             // 
+            // txtVarietySlip
+            // 
+            this.txtVarietySlip.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtVarietySlip.Location = new System.Drawing.Point(138, 362);
+            this.txtVarietySlip.MaxLength = 10;
+            this.txtVarietySlip.Name = "txtVarietySlip";
+            this.san_form1.Setrequiered(this.txtVarietySlip, false);
+            this.san_form1.Setserial(this.txtVarietySlip, 0);
+            this.txtVarietySlip.Size = new System.Drawing.Size(120, 27);
+            this.txtVarietySlip.TabIndex = 26;
+            this.txtVarietySlip.Leave += new System.EventHandler(this.txtVarietySlip_Leave);
+            // 
             // txtVarietyCheckerCode
             // 
             this.txtVarietyCheckerCode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -386,7 +401,7 @@
             this.panel2.Name = "panel2";
             this.san_form1.Setrequiered(this.panel2, false);
             this.san_form1.Setserial(this.panel2, 0);
-            this.panel2.Size = new System.Drawing.Size(661, 472);
+            this.panel2.Size = new System.Drawing.Size(661, 515);
             this.panel2.TabIndex = 1;
             this.panel2.Visible = false;
             // 
@@ -403,7 +418,7 @@
             this.panel3.Name = "panel3";
             this.san_form1.Setrequiered(this.panel3, false);
             this.san_form1.Setserial(this.panel3, 0);
-            this.panel3.Size = new System.Drawing.Size(653, 463);
+            this.panel3.Size = new System.Drawing.Size(653, 508);
             this.panel3.TabIndex = 0;
             // 
             // lblwt
@@ -423,7 +438,7 @@
             this.lblGrossWT.AutoSize = true;
             this.lblGrossWT.BackColor = System.Drawing.Color.Transparent;
             this.lblGrossWT.Font = new System.Drawing.Font("Calibri", 17F, System.Drawing.FontStyle.Bold);
-            this.lblGrossWT.Location = new System.Drawing.Point(349, 428);
+            this.lblGrossWT.Location = new System.Drawing.Point(349, 472);
             this.lblGrossWT.Name = "lblGrossWT";
             this.san_form1.Setrequiered(this.lblGrossWT, false);
             this.san_form1.Setserial(this.lblGrossWT, 0);
@@ -533,6 +548,8 @@
             this.groupBox2.Controls.Add(this.label17);
             this.groupBox2.Controls.Add(this.txtFactoryVehcleNo);
             this.groupBox2.Controls.Add(this.label25);
+            this.groupBox2.Controls.Add(this.txtVarietySlip);
+            this.groupBox2.Controls.Add(this.label30);
             this.groupBox2.Controls.Add(this.txtManualTokenNo);
             this.groupBox2.Controls.Add(this.label16);
             this.groupBox2.Controls.Add(this.txtDriverName);
@@ -566,7 +583,7 @@
             this.groupBox2.Name = "groupBox2";
             this.san_form1.Setrequiered(this.groupBox2, false);
             this.san_form1.Setserial(this.groupBox2, 0);
-            this.groupBox2.Size = new System.Drawing.Size(644, 365);
+            this.groupBox2.Size = new System.Drawing.Size(644, 405);
             this.groupBox2.TabIndex = 0;
             this.groupBox2.TabStop = false;
             // 
@@ -774,7 +791,7 @@
             // label17
             // 
             this.label17.AutoSize = true;
-            this.label17.Location = new System.Drawing.Point(444, 333);
+            this.label17.Location = new System.Drawing.Point(436, 365);
             this.label17.Name = "label17";
             this.san_form1.Setrequiered(this.label17, false);
             this.san_form1.Setserial(this.label17, 0);
@@ -792,6 +809,17 @@
             this.label25.Size = new System.Drawing.Size(112, 19);
             this.label25.TabIndex = 44;
             this.label25.Text = "FactoryVehcle :";
+            // 
+            // label30
+            // 
+            this.label30.AutoSize = true;
+            this.label30.Location = new System.Drawing.Point(36, 366);
+            this.label30.Name = "label30";
+            this.san_form1.Setrequiered(this.label30, false);
+            this.san_form1.Setserial(this.label30, 0);
+            this.label30.Size = new System.Drawing.Size(90, 19);
+            this.label30.TabIndex = 44;
+            this.label30.Text = "VarietySlip :";
             // 
             // label16
             // 
@@ -1016,7 +1044,7 @@
             // panel6
             // 
             this.panel6.Controls.Add(this.label21);
-            this.panel6.Location = new System.Drawing.Point(9, 481);
+            this.panel6.Location = new System.Drawing.Point(759, 584);
             this.panel6.Name = "panel6";
             this.san_form1.Setrequiered(this.panel6, false);
             this.san_form1.Setserial(this.panel6, 0);
@@ -1075,6 +1103,8 @@
             numberfields12.num_type = sql_san.san_form.numbertype.number;
             numberfields13.num_control = this.txtUnicode;
             numberfields13.num_type = sql_san.san_form.numbertype.number;
+            numberfields14.num_control = this.txtVarietySlip;
+            numberfields14.num_type = sql_san.san_form.numbertype.number;
             this.san_form1.num_fields = new sql_san.numberfields[] {
         numberfields1,
         numberfields2,
@@ -1088,7 +1118,8 @@
         numberfields10,
         numberfields11,
         numberfields12,
-        numberfields13};
+        numberfields13,
+        numberfields14};
             this.san_form1.start_control = this.txtIndent;
             this.san_form1.StringFields = null;
             this.san_form1.submit_button = null;
@@ -1113,6 +1144,29 @@
             this.san_form1.Setserial(this.panel4, 0);
             this.panel4.Size = new System.Drawing.Size(1249, 717);
             this.panel4.TabIndex = 4;
+            // 
+            // gv_dispaly
+            // 
+            this.gv_dispaly.AllowUserToAddRows = false;
+            this.gv_dispaly.AllowUserToResizeRows = false;
+            this.gv_dispaly.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.gv_dispaly.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
+            this.gv_dispaly.Location = new System.Drawing.Point(38, 606);
+            this.gv_dispaly.Name = "gv_dispaly";
+            this.san_form1.Setrequiered(this.gv_dispaly, false);
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.GradientActiveCaption;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.gv_dispaly.RowHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.gv_dispaly.RowHeadersVisible = false;
+            this.gv_dispaly.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.san_form1.Setserial(this.gv_dispaly, 0);
+            this.gv_dispaly.Size = new System.Drawing.Size(602, 99);
+            this.gv_dispaly.TabIndex = 165;
             // 
             // RealPlayWnd2
             // 
@@ -1237,11 +1291,11 @@
             this.groupBox5.Controls.Add(this.label31);
             this.groupBox5.Controls.Add(this.label32);
             this.groupBox5.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
-            this.groupBox5.Location = new System.Drawing.Point(38, 503);
+            this.groupBox5.Location = new System.Drawing.Point(32, 539);
             this.groupBox5.Name = "groupBox5";
             this.san_form1.Setrequiered(this.groupBox5, false);
             this.san_form1.Setserial(this.groupBox5, 0);
-            this.groupBox5.Size = new System.Drawing.Size(661, 75);
+            this.groupBox5.Size = new System.Drawing.Size(661, 64);
             this.groupBox5.TabIndex = 56;
             this.groupBox5.TabStop = false;
             this.groupBox5.Text = "LAST WEIGHMENT DETAILS PURCHASE";
@@ -1406,35 +1460,12 @@
             // 
             this.timer2.Tick += new System.EventHandler(this.timer2_Tick);
             // 
-            // gv_dispaly
-            // 
-            this.gv_dispaly.AllowUserToAddRows = false;
-            this.gv_dispaly.AllowUserToResizeRows = false;
-            this.gv_dispaly.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.gv_dispaly.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
-            this.gv_dispaly.Location = new System.Drawing.Point(38, 584);
-            this.gv_dispaly.Name = "gv_dispaly";
-            this.san_form1.Setrequiered(this.gv_dispaly, false);
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.gv_dispaly.RowHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            this.gv_dispaly.RowHeadersVisible = false;
-            this.gv_dispaly.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.san_form1.Setserial(this.gv_dispaly, 0);
-            this.gv_dispaly.Size = new System.Drawing.Size(602, 121);
-            this.gv_dispaly.TabIndex = 165;
-            // 
             // btnExit
             // 
             this.btnExit.Font = new System.Drawing.Font("Calibri", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnExit.Image = ((System.Drawing.Image)(resources.GetObject("btnExit.Image")));
             this.btnExit.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnExit.Location = new System.Drawing.Point(239, 426);
+            this.btnExit.Location = new System.Drawing.Point(303, 467);
             this.btnExit.Name = "btnExit";
             this.btnExit.Padding = new System.Windows.Forms.Padding(7, 0, 7, 0);
             this.san_form1.Setrequiered(this.btnExit, false);
@@ -1452,7 +1483,7 @@
             this.btnProceed.Font = new System.Drawing.Font("Calibri", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnProceed.Image = ((System.Drawing.Image)(resources.GetObject("btnProceed.Image")));
             this.btnProceed.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnProceed.Location = new System.Drawing.Point(102, 426);
+            this.btnProceed.Location = new System.Drawing.Point(166, 467);
             this.btnProceed.Name = "btnProceed";
             this.btnProceed.Padding = new System.Windows.Forms.Padding(7, 0, 7, 0);
             this.san_form1.Setrequiered(this.btnProceed, false);
@@ -1496,6 +1527,7 @@
             this.panel6.ResumeLayout(false);
             this.panel6.PerformLayout();
             this.panel4.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.gv_dispaly)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.RealPlayWnd2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.RealPlayWnd1)).EndInit();
             this.groupBox3.ResumeLayout(false);
@@ -1503,7 +1535,6 @@
             this.groupBox5.ResumeLayout(false);
             this.groupBox5.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.gv_dispaly)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1613,5 +1644,7 @@
         private System.Windows.Forms.PictureBox RealPlayWnd2;
         private System.Windows.Forms.PictureBox RealPlayWnd1;
         private System.Windows.Forms.DataGridView gv_dispaly;
+        private System.Windows.Forms.TextBox txtVarietySlip;
+        private System.Windows.Forms.Label label30;
     }
 }

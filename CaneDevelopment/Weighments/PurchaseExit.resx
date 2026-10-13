@@ -123,52 +123,24 @@
   <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>50</value>
   </metadata>
-  <data name="axVLCPlugin21.OcxState" mimetype="application/x-microsoft.net.object.binary.base64">
-    <value>
-        AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj00LjAuMC4w
-        LCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkFAQAAACFTeXN0
-        ZW0uV2luZG93cy5Gb3Jtcy5BeEhvc3QrU3RhdGUBAAAABERhdGEHAgIAAAAJAwAAAA8DAAAAgwEAAAIB
-        AAAAAQAAAAAAAAAAAAAAAG4BAAAHAAAAKABDAG8AdQBuAHQAKQADAA0AAAAIAAAAQQB1AHQAbwBMAG8A
-        bwBwAAsAAAAIAAAAQQB1AHQAbwBQAGwAYQB5AAsA//8JAAAAQgBhAGMAawBDAG8AbABvAHIAAwD///8A
-        BwAAAEIAYQBzAGUAVQBSAEwACAAAAAAACAAAAEIAcgBhAG4AZABpAG4AZwALAP//DAAAAEUAeAB0AGUA
-        bgB0AEgAZQBpAGcAaAB0AAMAkw4AAAsAAABFAHgAdABlAG4AdABXAGkAZAB0AGgAAwANFAAAEQAAAEYA
-        dQBsAGwAcwBjAHIAZQBlAG4ARQBuAGEAYgBsAGUAZAALAP//AwAAAE0AUgBMAAgAAAAAAAkAAABTAHQA
-        YQByAHQAVABpAG0AZQADAAAAAAAHAAAAVABvAG8AbABiAGEAcgALAP//BwAAAFYAaQBzAGkAYgBsAGUA
-        CwD//wYAAABWAG8AbAB1AG0AZQADADIAAAAL
-</value>
-  </data>
-  <data name="axVLCPlugin22.OcxState" mimetype="application/x-microsoft.net.object.binary.base64">
-    <value>
-        AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj00LjAuMC4w
-        LCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkFAQAAACFTeXN0
-        ZW0uV2luZG93cy5Gb3Jtcy5BeEhvc3QrU3RhdGUBAAAABERhdGEHAgIAAAAJAwAAAA8DAAAAgwEAAAIB
-        AAAAAQAAAAAAAAAAAAAAAG4BAAAHAAAAKABDAG8AdQBuAHQAKQADAA0AAAAIAAAAQQB1AHQAbwBMAG8A
-        bwBwAAsAAAAIAAAAQQB1AHQAbwBQAGwAYQB5AAsA//8JAAAAQgBhAGMAawBDAG8AbABvAHIAAwD///8A
-        BwAAAEIAYQBzAGUAVQBSAEwACAAAAAAACAAAAEIAcgBhAG4AZABpAG4AZwALAP//DAAAAEUAeAB0AGUA
-        bgB0AEgAZQBpAGcAaAB0AAMAkw4AAAsAAABFAHgAdABlAG4AdABXAGkAZAB0AGgAAwANFAAAEQAAAEYA
-        dQBsAGwAcwBjAHIAZQBlAG4ARQBuAGEAYgBsAGUAZAALAP//AwAAAE0AUgBMAAgAAAAAAAkAAABTAHQA
-        YQByAHQAVABpAG0AZQADAAAAAAAHAAAAVABvAG8AbABiAGEAcgALAP//BwAAAFYAaQBzAGkAYgBsAGUA
-        CwD//wYAAABWAG8AbAB1AG0AZQADADIAAAAL
-</value>
-  </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="btnExit.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        DAAACwwBP0AiyAAAABx0RVh0U29mdHdhcmUAQWRvYmUgRmlyZXdvcmtzIENTM5jWRgMAAACrSURBVDhP
-        nYuxCsJAEETv/3/CTghYCDZJpZUgWGklKdKlsrOy0nGdlb3NbgIO9+CYeVtsXvLmkzpPDAqrSVLngcLD
-        6ZfUueOTIQISbYoIIz7/IMeaAYWnJ9HGszo3DJYL8T31OFcIyonYjlqeMyTlQGxHLc4RgqUlvqdeZ4/B
-        syXRxrNvOhQRDYm2D3K8wydDBCTaFBE2+HhkMFl01igUVpMsOquZY03tlPIGI/gSAq2osxAAAAAASUVO
-        RK5CYII=
+        DAAACwwBP0AiyAAAABx0RVh0U29mdHdhcmUAQWRvYmUgRmlyZXdvcmtzIENTM5jWRgMAAACpSURBVDhP
+        nY6xCsJAFATn/3/CThAsBButtBIEK1OJhZ2VnZXVSuI9crfnRXDINPt2yUGGhm+aZucFCv0WNDtPkFsU
+        pjoPUMsYe1517qB/HN8H3EDuNel5bzEOLqDcc9Jz3xV0oPCYzDPvV5xA4T6ZZ94vOIByN0nPfTewA7mr
+        pOe9xXgL+uYi6Xk4jNeglvEDz6vOEuSO7/vg96ozB4XFIeNnZ9Y6ZHjnDSP4EgJenRepAAAAAElFTkSu
+        QmCC
 </value>
   </data>
   <data name="btnProceed.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        DAAACwwBP0AiyAAAABx0RVh0U29mdHdhcmUAQWRvYmUgRmlyZXdvcmtzIENTM5jWRgMAAAChSURBVDhP
-        pY6xEcJADARFF+6CMlwGXVAGZdAAsYtwAAmRExISEhIS4QWkeXhh/vHOXOB73Y5FVWclLGtSzWxBs1uM
-        uz8FjPc30VRSDKPuKh6TvBGWI/Tbi3jCP6DcnJ+Pr+qB9ZZ07ALK9Uk8Jon6dOwC4HE1iCf65u6rADhq
-        j5LFxjApAI6XB/GkY/gpAEZNn4+hSADRGDLBZ1GbsCyPyh0ZMrArgTWe9gAAAABJRU5ErkJggg==
+        DAAACwwBP0AiyAAAABx0RVh0U29mdHdhcmUAQWRvYmUgRmlyZXdvcmtzIENTM5jWRgMAAACaSURBVDhP
+        Y/j//z8DJRhDgFRMMqDYAInNjP/JNgCk+eovhv/IhhANQJr2fmWAY5ghGIowBKHiyz4wwDFWF4AE+15D
+        JNE1g8RhGGsYgATLnjHAMcwQbOI4YwEkGf+QAY6x8UHqcBoAM8T9NgMGRvYWXgNAAKRY/xoDHKOHCUED
+        QACkSeIipmYQIMoAEMCmGQQwDEAXIBVjCJCKARkysCvDI01gAAAAAElFTkSuQmCC
 </value>
   </data>
   <metadata name="errorProvider1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
@@ -179,14 +151,5 @@
   </metadata>
   <metadata name="printDialog1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>158, 17</value>
-  </metadata>
-  <metadata name="timer1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>515, 17</value>
-  </metadata>
-  <metadata name="timer2.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>724, 17</value>
-  </metadata>
-  <metadata name="userActions1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>590, 17</value>
   </metadata>
 </root>
