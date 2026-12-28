@@ -64,6 +64,7 @@ namespace CaneDevelopment.Weighment
         string MinTare = "0";
         string MaxTare = "0";
         string MinNet = "0";
+        string MaxNet = "0";
         string STSUPWT = "0";
         string MinSUPWT = "0";
         string ModeGroup = "0";
@@ -307,14 +308,14 @@ namespace CaneDevelopment.Weighment
                 txtUnicode.Enabled = false;
                 //lblGrowUnicode.Visible = false;
             }
-            if (GWControl.TARE_PRE_PRINTED_SLIP >= 1)
-            {
-                txtPrePrintedNo.Enabled = true;
-            }
-            else
-            {
-                txtPrePrintedNo.Enabled = false;
-            }
+            //if (GWControl.TARE_PRE_PRINTED_SLIP >= 1)
+            //{
+            //    txtPrePrintedNo.Enabled = true;
+            //}
+            //else
+            //{
+            //    txtPrePrintedNo.Enabled = false;
+            //}
             if (GWControl.MILL_NO_IMPLEMENT == 1)
             {
                 txtMillNo.Enabled = true;
@@ -479,19 +480,19 @@ namespace CaneDevelopment.Weighment
                         MessageBox.Show(lblError.Text);
                         return;
                     }
-                    if (GWControl.TARE_PRE_PRINTED_SLIP == 0)
-                    {
-                        int.TryParse(txtPrePrintedNo.Text, out _PrePrinted);
-                        ReceiptStationary _receipt = new ReceiptStationary();
-                        if (_receipt.CheckPriprintSlip(_PrePrinted.ToString(), GWControl.MILL_GATE_CODE.ToString()) <= 0)
-                        {
-                            lblError.ForeColor = Color.Red;
-                            lblError.Text = "PRE PRINTED SLIP NO NOT FOUND";
-                            MessageBox.Show(lblError.Text);
-                            return;
-                        }
+                    //if (GWControl.TARE_PRE_PRINTED_SLIP == 0)
+                    //{
+                    //    int.TryParse(txtPrePrintedNo.Text, out _PrePrinted);
+                    //    ReceiptStationary _receipt = new ReceiptStationary();
+                    //    if (_receipt.CheckPriprintSlip(_PrePrinted.ToString(), GWControl.MILL_GATE_CODE.ToString()) <= 0)
+                    //    {
+                    //        lblError.ForeColor = Color.Red;
+                    //        lblError.Text = "PRE PRINTED SLIP NO NOT FOUND";
+                    //        MessageBox.Show(lblError.Text);
+                    //        return;
+                    //    }
 
-                    }
+                    //}
                     if (GWControl.GROWER_TROLLEY_TARE_DIFF_CHECK_IMPLEMENT == 1 && ModeGroup.Trim() == "2")
                     {
                         string LastTare = Tare.getLastTare(txtVillCode.Text.Trim(), txtGrowerCode.Text.Trim());
@@ -647,24 +648,90 @@ namespace CaneDevelopment.Weighment
                         }
 
                     }
+                    bool CheckHada = true;
+                    if (GWControl.BURNT_CANE_HADA_FREE == 1 && txtCategCode.Text.ToUpper().Trim() == "0")
+                    {
+                        CheckHada = false;
+                    }
+                    if (GWControl.PURCHASE_NET_HADA_WEIGHT_CHECK_IMPLEMENT >= 1 & CheckHada)
+                    {
+                        if (Convert.ToDecimal(txtFinalWt.Text.Trim()) < Convert.ToDecimal(MinNet))
+                        {
+                            GWControl.InsertAbnormal("1", txtGrossSlip.Text.Trim(), "0", txtModeOfSupp.Text.Trim(), "0", txtCounterNo.Text, "3", "24", "0", "0", "Net Wt:" + Math.Round(Convert.ToDecimal(txtFinalWt.Text), 2) + " MIN Net Wt:" + MinNet + "");
+                            //if (GWControl.SetData(107).ToString() != txtToken.Text.Trim())
+                            if (!GWControl.CheckAbnormalAllow("1", txtGrossSlip.Text.Trim(), "24"))
+                            {
+                                // speaker.Speak(@"WAV\over weight.wav");
+                                lblError.ForeColor = Color.Red;
+                                lblError.Text = "ALLOW MINIUM NET WEIGHT  " + MinNet + " QUINTAL ";
+                                MessageBox.Show(lblError.Text);
+                                if (GWControl.SubDelMode == 1)
+                                {
+                                    MinNet = GWControl.GetModeData(_SubDelMode, 5).ToString();
+                                }
+                                else
+                                {
+                                    MinNet = GWControl.GetModeData(txtModeOfSupp.Text, 5).ToString();
+                                }
+                                return;
+                            }
+                        }
+                        if (Convert.ToDecimal(txtFinalWt.Text.Trim()) > Convert.ToDecimal(MaxNet))
+                        {
+                            GWControl.InsertAbnormal("1", txtGrossSlip.Text.Trim(), "0", txtModeOfSupp.Text.Trim(), "0", txtCounterNo.Text, "3", "53", "0", "0", "Net Wt:" + Math.Round(Convert.ToDecimal(txtFinalWt.Text), 2) + " MAX Net Wt:" + MaxNet + "");
+                            //if (GWControl.SetData(107).ToString() != txtToken.Text.Trim())
+                            if (!GWControl.CheckAbnormalAllow("1", txtGrossSlip.Text.Trim(), "53"))
+                            {
+                                // speaker.Speak(@"WAV\over weight.wav");
+                                lblError.ForeColor = Color.Red;
+                                lblError.Text = "ALLOW MAXIMUM NET WEIGHT  " + MaxNet + " QUINTAL ";
+                                MessageBox.Show(lblError.Text);
+                                if (GWControl.SubDelMode == 1)
+                                {
+                                    MaxNet = GWControl.GetModeData(_SubDelMode, 7).ToString();
+                                }
+                                else
+                                {
+                                    MaxNet = GWControl.GetModeData(txtModeOfSupp.Text, 7).ToString();
+                                }
+                                return;
+                            }
+                        }
+                    }
 
-                    if (GWControl.SubDelMode == 1)
-                    {
-                        MinNet = GWControl.GetModeData(_SubDelMode, 5).ToString();
-                    }
-                    else
-                    {
-                        MinNet = GWControl.GetModeData(txtModeOfSupp.Text, 5).ToString();
-                    }
-                    if (Convert.ToDecimal(txtFinalWt.Text.Trim()) < Convert.ToDecimal(MinNet))
-                    {
-                        soundlavel = 0;
-                        lblError.ForeColor = Color.Red;
-                        lblError.Text = "NET WEIGHT LESS THAN LIMIT ";
-                        MessageBox.Show(lblError.Text);
-                        return;
-                    }
+                    //if (GWControl.SubDelMode == 1)
+                    //{
+                    //    MinNet = GWControl.GetModeData(_SubDelMode, 5).ToString();
+                    //}
+                    //else
+                    //{
+                    //    MinNet = GWControl.GetModeData(txtModeOfSupp.Text, 5).ToString();
+                    //}
+                    //if (Convert.ToDecimal(txtFinalWt.Text.Trim()) < Convert.ToDecimal(MinNet))
+                    //{
+                    //    soundlavel = 0;
+                    //    lblError.ForeColor = Color.Red;
+                    //    lblError.Text = "NET WEIGHT LESS THAN LIMIT ";
+                    //    MessageBox.Show(lblError.Text);
+                    //    return;
+                    //}
 
+                    //if (GWControl.SubDelMode == 1)
+                    //{
+                    //    MaxNet = GWControl.GetModeData(_SubDelMode, 7).ToString();
+                    //}
+                    //else
+                    //{
+                    //    MaxNet = GWControl.GetModeData(txtModeOfSupp.Text, 7).ToString();
+                    //}
+                    //if (Convert.ToDecimal(txtFinalWt.Text.Trim()) > Convert.ToDecimal(MaxNet))
+                    //{
+                    //    soundlavel = 0;
+                    //    lblError.ForeColor = Color.Red;
+                    //    lblError.Text = "NET WEIGHT GREATER THAN LIMIT ";
+                    //    MessageBox.Show(lblError.Text);
+                    //    return;
+                    //}
 
                     #endregion
 
@@ -754,9 +821,9 @@ namespace CaneDevelopment.Weighment
                     }
                     string TRTIME = dtpDate.Value.ToString("HHmm");
                     string D_TRTIME = dtpDate.Value.ToString("HH:mm");
+                    double SMPAmt = 0; double TotalAmt = 0;
                     if (txtCategCode.Text.Trim() != "0" && txtCategCode.Text.Trim().ToUpper() != "BURNT")
                     {
-                        double SMPAmt = 0; double TotalAmt = 0;
                         if (txtCategName.Text.ToUpper() == "EARLY")
                         {
                             if (STATE == 0)
@@ -813,7 +880,7 @@ namespace CaneDevelopment.Weighment
                         MessageBox.Show(lblError.Text);
                         return;
                     }
-                    string Result = Tare.InsertTare(txtIndent.Text, txtShift.Text, txtCounterNo.Text, dtpDate.Value, TRTIME, txtGrossSlip.Text, txtVillCode.Text, txtGrowerCode.Text, txtGrossWt.Text.ToString(), txtTareWt.Text.ToString(), txtJoonaWt.Text.ToString(), txtFinalWt.Text.ToString(), FImagName, BImagName, txtPurchyAmount.Text, SMPAmount.ToString(), ModeGroup, STATE.ToString(), GWControl.PURCHASE_EXIT_COUNTER_IMPLEMENT.ToString(), Constr.currentuser, _CardNo, SOCCD.ToString(), _PrePrinted, _MillNO);
+                    string Result = Tare.InsertTare(txtIndent.Text, txtShift.Text, txtCounterNo.Text, dtpDate.Value, TRTIME, txtGrossSlip.Text, txtVillCode.Text, txtGrowerCode.Text, txtGrossWt.Text.ToString(), txtTareWt.Text.ToString(), txtJoonaWt.Text.ToString(), txtFinalWt.Text.ToString(), FImagName, BImagName, txtPurchyAmount.Text, SMPAmount.ToString(), ModeGroup, STATE.ToString(), GWControl.PURCHASE_EXIT_COUNTER_IMPLEMENT.ToString(), Constr.currentuser, _CardNo, SOCCD.ToString(), _PrePrinted, _MillNO, SMPAmt, TotalAmt);
                     if (Result.Length > 0)
                     {
                         int temp;
@@ -887,16 +954,16 @@ namespace CaneDevelopment.Weighment
 
                         UpdateLastData();
                         DongaUpdate();
-                        if (GWControl.TARE_PRE_PRINTED_SLIP >= 1 && txtPrePrintedNo.Text.Trim().Length > 0)
-                        {
-                            int _temPRINTED_SLIP;
-                            int.TryParse(txtPrePrintedNo.Text.Trim(), out _temPRINTED_SLIP);
-                            if (_temPRINTED_SLIP > 0)
-                            {
-                                _temPRINTED_SLIP++;
-                                txtPrePrintedNo.Text = _temPRINTED_SLIP.ToString();
-                            }
-                        }
+                        //if (GWControl.TARE_PRE_PRINTED_SLIP >= 1 && txtPrePrintedNo.Text.Trim().Length > 0)
+                        //{
+                        //    int _temPRINTED_SLIP;
+                        //    int.TryParse(txtPrePrintedNo.Text.Trim(), out _temPRINTED_SLIP);
+                        //    if (_temPRINTED_SLIP > 0)
+                        //    {
+                        //        _temPRINTED_SLIP++;
+                        //        txtPrePrintedNo.Text = _temPRINTED_SLIP.ToString();
+                        //    }
+                        //}
 
                         if (GWControl.AUDIT_LOG_IMPLEMENT == 1)
                         {
@@ -1187,6 +1254,8 @@ namespace CaneDevelopment.Weighment
             STSUPWT = dt.Rows[0]["StSUPWT"].ToString();
             MinTare = dt.Rows[0]["md_min_tr"].ToString();
             MaxTare = dt.Rows[0]["md_max_tr"].ToString();
+            MinNet = dt.Rows[0]["md_min_nt"].ToString();
+            MaxNet = dt.Rows[0]["md_max_nt"].ToString();
             _SubDelMode = "0";
             if (GWControl.SubDelMode == 1)
             {
@@ -1207,6 +1276,8 @@ namespace CaneDevelopment.Weighment
                 _SubDelMode = drSubdel["MD_CODE"].ToString();
                 MinTare = drSubdel["md_min_tr"].ToString();
                 MaxTare = drSubdel["md_max_tr"].ToString();
+                MinNet = dt.Rows[0]["md_min_nt"].ToString();
+                MaxNet = dt.Rows[0]["md_max_nt"].ToString();
             }
             
             ModeGroup = dt.Rows[0]["MD_GROUP"].ToString();
@@ -1487,14 +1558,14 @@ namespace CaneDevelopment.Weighment
                 errorProvider1.SetError(txtPurchyAmount, "Cannot Be Blank");
                 isvalidate = false;
             }
-            if (GWControl.TARE_PRE_PRINTED_SLIP >= 1)
-            {
-                if (txtPrePrintedNo.Text == "")
-                {
-                    errorProvider1.SetError(txtPrePrintedNo, "Cannot Be Blank");
-                    isvalidate = false;
-                }
-            }
+            //if (GWControl.TARE_PRE_PRINTED_SLIP >= 1)
+            //{
+            //    if (txtPrePrintedNo.Text == "")
+            //    {
+            //        errorProvider1.SetError(txtPrePrintedNo, "Cannot Be Blank");
+            //        isvalidate = false;
+            //    }
+            //}
             if (GWControl.MILL_NO_IMPLEMENT == 1)
             {
                 if (txtMillNo.Text == "")
@@ -1543,10 +1614,10 @@ namespace CaneDevelopment.Weighment
             pictureBox2.Image = null;
             pictureBox3.Image = null;
             txtSubmode.Text = "";
-            if (GWControl.TARE_PRE_PRINTED_SLIP == 0)
-            {
-                txtPrePrintedNo.Text = "";
-            }
+            //if (GWControl.TARE_PRE_PRINTED_SLIP == 0)
+            //{
+            //    txtPrePrintedNo.Text = "";
+            //}
             txtMillNo.Text = "";
             if (GWControl.MILL_NO_IMPLEMENT == 1)
             {

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Data;
 using System.Linq;
 using System.Text;
@@ -66,6 +67,9 @@ namespace VibrantLib.Classes.Tool
         public int Row { get; set; }
         [XmlElement]
         public int Column { get; set; }
+        [XmlAttribute]
+        [DefaultValue(0)]
+        public int RightAlignWidth { get; set; }
     }
 
     public class RepeatElement : Element

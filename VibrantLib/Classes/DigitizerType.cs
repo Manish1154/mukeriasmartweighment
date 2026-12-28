@@ -66,6 +66,19 @@ namespace VibrantLib.Classes
                             port.DiscardInBuffer();
                             return;
                         }
+                    case 6:
+                        {
+                           
+                            string temp = port.ReadExisting();
+                            string weightStr = port.ReadTo("M");
+                            if (weightStr.Length < 7) { s = ""; return; }
+                            string k = weightStr.Substring(weightStr.Length - 7);
+                            k = k.Replace(" ", "");
+                            int data = Convert.ToInt32(k);
+                            s = data.ToString();
+                            port.DiscardInBuffer();
+                            return;
+                        }
                     default:
                         {
                             s = "";

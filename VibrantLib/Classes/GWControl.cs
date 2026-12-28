@@ -77,20 +77,26 @@ namespace VibrantLib.Classes
         public static int KANTA_SPECIAL_VILL_ALLOW { get; set; }
         public static int KANTA_SEQ_FREE { get; set; }
         public static int KANTA_VOICE { get; set; }
+        public static int KANTA_AI_IMPLEMENT { get; set; }
         public static int KANTA_DIGITIZER_OFFLINE { get; set; }
         public static int KANTA_XP_SYSTEM { get; set; }
         public static int KANTA_PROCEED_BTN { get; set; }
-        public static int DEVLOPMENT_MODE { get {
-                if(FACTORY_CODE == 701 || FACTORY_CODE == 702 || FACTORY_CODE == 703)
-                return 1;
+        public static int DEVLOPMENT_MODE
+        {
+            get
+            {
+                if (FACTORY_CODE == 701 || FACTORY_CODE == 702 || FACTORY_CODE == 703  || FACTORY_CODE == 1)
+                    return 1;
                 else
                     return 0;
-            } set { } }
+            }
+            set { }
+        }
         public static string KANTA_TRAFFICLIGHT_PORT { get; set; }
         public static int KANTA_TRAFFIC_LIGHT_IMPLEMENT { get; set; }
         public static int KANTA_GRAPHICS_PRINT { get; set; }
         public static int KANTA_SENSOR_IMPLEMENT { get; set; }
-        public static int KANTA_SENSOR_DIRECTION_IMPLEMENT  { get; set; }
+        public static int KANTA_SENSOR_DIRECTION_IMPLEMENT { get; set; }
 
         #endregion
 
@@ -179,6 +185,7 @@ namespace VibrantLib.Classes
         public static int PURCHASE_GROSS_CONSECUTIVE_WEIGHT_IN_KG { get { return SetData(60); } set { } }//60
         public static int ALLOW_PURCHASE_GROSS_CONSECUTIVE_WEIGHT_TKENNO { get; set; }//61
         public static int PURCHASE_GROSS_HADA_WEIGHT_CHECK_IMPLEMENT { get; set; }//62
+        public static int PURCHASE_NET_HADA_WEIGHT_CHECK_IMPLEMENT { get; set; }//257
         public static int ALLOW_PURCHASE_TKENNO_FOR_GROSS_HADA_MIN_WEIGHT_CHECK { get; set; }//63
         public static int ALLOW_PURCHASE_TKENNO_FOR_GROSS_HADA_MAX_WEIGHT_CHECK { get; set; }//64
         public static int PURCHASE_MAXIMUM_CART_OR_TROLLEY_AT_DONGA_IMPLEMENT { get; set; }//65
@@ -196,7 +203,8 @@ namespace VibrantLib.Classes
         public static int PURCHASE_GROSS_TROLLEY_MAKE_UPDATE { get; set; }//77
         public static int PURCHASE_GROSS_TRAFFIC_LIGHT { get; set; } //78
         public static int PURCHASE_GROSS_SENSOR_IMPLEMENT { get; set; } //79
-        public static int PURCHASE_TIME_GAP_BETWEEN_GROSS_OF_SAME_GROWER{ get; set; } //80
+        public static int PURCHASE_TIME_GAP_BETWEEN_GROSS_OF_SAME_GROWER { get; set; } //80
+        public static int PURCHSE_GROSS_AI_IMPLEMENT { get; set; } //81
 
 
         #endregion
@@ -223,6 +231,7 @@ namespace VibrantLib.Classes
         public static int GROWER_TROLLEY_TARE_DIFF_KG { get { return SetData(118); } set { } } //118
         public static int PURCHSE_TARE_TRAFFIC_LIGHT { get; set; } //119
         public static int PURCHSE_TARE_SENSOR_IMPLEMENT { get; set; } //120
+        public static int PURCHSE_TARE_AI_IMPLEMENT { get; set; } //121
 
 
         #endregion
@@ -373,7 +382,7 @@ namespace VibrantLib.Classes
         public static int OTH_ABNORMAL_RIGHTS_IMPLEMENT { get; set; }//370
         public static int OTH_ALLOW_SUGAR_WEIGHT_DIFF_IN_KG_2 { get { return SetData(371); } set { } }//371 //kINAUNI
         public static int OTH_PP_50_KG_BAG_WEIGHT_IN_GRAM_2 { get; set; } //372
-       // public static int OTH_SMART_WEIGHTMENT { get; set; } //373
+                                                                          // public static int OTH_SMART_WEIGHTMENT { get; set; } //373
         public static int OTH_ZERO_SUGAR_BAG_ALLOW { get { return SetData(374); } set { } } //374
 
         public static int OTH_AUDIT_LOG_IMPLEMENT { get; set; } //375
@@ -462,7 +471,7 @@ namespace VibrantLib.Classes
   K_CEXITCOUNTER,
   K_BAUDRATE,
   K_DIGITIZERTYPE, K_SPLVILL,k_SEQ_FREE,K_VOICE,K_DIGITIZER_OFFLINE,
-  K_TOKWB,K_XP,K_PROCEEDBTN,K_TRAFFICLIGHTPORT,K_TRAFFIC_lIGHT,K_GRAPHICS_PRINT,K_SENSOR,K_SENSOR_DIRECTION from kanta where k_id='" + _KID + "'";
+  K_TOKWB,K_XP,K_PROCEEDBTN,K_TRAFFICLIGHTPORT,K_TRAFFIC_lIGHT,K_GRAPHICS_PRINT,K_SENSOR,K_SENSOR_DIRECTION,K_AI from kanta where k_id='" + _KID + "'";
                     DataRow drKanta = oracle.OracleDb.get_DataRow(Query, Constr.constr);
                     if (drKanta == null)
                     {
@@ -505,6 +514,7 @@ namespace VibrantLib.Classes
                     KANTA_SPECIAL_VILL_ALLOW = Convert.ToInt32(drKanta["K_SPLVILL"].ToString());
                     KANTA_SEQ_FREE = Convert.ToInt32(drKanta["k_SEQ_FREE"].ToString());
                     KANTA_VOICE = Convert.ToInt32(drKanta["K_VOICE"].ToString());
+                    KANTA_AI_IMPLEMENT = Convert.ToInt32(drKanta["K_AI"]);
                     KANTA_DIGITIZER_OFFLINE = Convert.ToInt32(drKanta["K_DIGITIZER_OFFLINE"].ToString());
                     KANTA_XP_SYSTEM = Convert.ToInt32(drKanta["K_XP"].ToString());
                     KANTA_PROCEED_BTN = Convert.ToInt32(drKanta["K_PROCEEDBTN"].ToString());
@@ -563,7 +573,7 @@ from Season";
                     BIHAR_TOT_REJECTED_RATE = Convert.ToDouble(dr["BIHAR_TOT_REJECTED_RATE"].ToString());
                     JOONA_PERCENT = Convert.ToDecimal(dr["JOONA_PERCENT"].ToString());
                     SEASONSTARTDATE = Convert.ToDateTime(dr["S_SEASONSTARTDATE"].ToString());
-                    //UNIT_NAME = dr["UNITNAME"].ToString();
+                    HeaderName = dr["UNITNAME"].ToString();
                     FONTFAMILY = dr["S_FONTFAMILY"].ToString();
                     FONTSIZE = Convert.ToInt32(dr["S_FONTSIZE"].ToString());
                     UNIT_NAME = " ";
@@ -606,9 +616,9 @@ from Season";
                     //}
                     //else
                     //{
-                        Value = Convert.ToInt32(item["CON_VALUE"].ToString());
-                        TempValues = Value;
-                  //  }
+                    Value = Convert.ToInt32(item["CON_VALUE"].ToString());
+                    TempValues = Value;
+                    //  }
                     Int64 MinValue = 0, MaxValue = 0;
                     if (!CheckValidate(Code, TempValues, out MinValue, out MaxValue))
                     {
@@ -674,6 +684,7 @@ from Season";
                         case 60: PURCHASE_GROSS_CONSECUTIVE_WEIGHT_IN_KG = Value; break;
                         case 61: ALLOW_PURCHASE_GROSS_CONSECUTIVE_WEIGHT_TKENNO = Value; break;
                         case 62: PURCHASE_GROSS_HADA_WEIGHT_CHECK_IMPLEMENT = Value; break;
+                        case 520: PURCHASE_NET_HADA_WEIGHT_CHECK_IMPLEMENT = Value; break;
                         case 63: ALLOW_PURCHASE_TKENNO_FOR_GROSS_HADA_MIN_WEIGHT_CHECK = Value; break;
                         case 64: ALLOW_PURCHASE_TKENNO_FOR_GROSS_HADA_MAX_WEIGHT_CHECK = Value; break;
                         case 65: PURCHASE_MAXIMUM_CART_OR_TROLLEY_AT_DONGA_IMPLEMENT = Value; break;
@@ -692,6 +703,7 @@ from Season";
                         case 78: PURCHASE_GROSS_TRAFFIC_LIGHT = Value; break;
                         case 79: PURCHASE_GROSS_SENSOR_IMPLEMENT = Value; break;
                         case 80: PURCHASE_TIME_GAP_BETWEEN_GROSS_OF_SAME_GROWER = Value; break;
+                        case 81: PURCHSE_GROSS_AI_IMPLEMENT = Value; break;
 
                         #endregion
 
@@ -716,6 +728,7 @@ from Season";
                         case 118: GROWER_TROLLEY_TARE_DIFF_KG = Value; break;
                         case 119: PURCHSE_TARE_TRAFFIC_LIGHT = Value; break;
                         case 120: PURCHSE_TARE_SENSOR_IMPLEMENT = Value; break;
+                        case 121: PURCHSE_TARE_AI_IMPLEMENT = Value; break;
                         #endregion
 
                         #region CENTRE TOKEN
@@ -769,7 +782,7 @@ from Season";
                         case 219: CENTRE_TOKEN_TO_GROSS_TRALA_FORNT_JUMP_ALLOWED = Value; break;
                         case 220: CENTRE_TOKEN_TO_GROSS_TRALA_BACK_JUMP_ALLOWED = Value; break;
                         case 221: CENTRE_MAXIMUM_TRALA_AT_DONGA = Value; break;
-                        case 222:  CENTRE_GROSS_TRAFFIC_LIGHT = Value; break;
+                        case 222: CENTRE_GROSS_TRAFFIC_LIGHT = Value; break;
                         case 223: CENTRE_GROSS_SENSOR_IMPLEMENT = Value; break;
 
                         #endregion
@@ -859,7 +872,7 @@ from Season";
                         case 370: OTH_ABNORMAL_RIGHTS_IMPLEMENT = Value; break;
                         case 371: OTH_ALLOW_SUGAR_WEIGHT_DIFF_IN_KG_2 = Value; break;
                         case 372: OTH_PP_50_KG_BAG_WEIGHT_IN_GRAM_2 = Value; break;
-                       // case 373: OTH_SMART_WEIGHTMENT = Value;break;
+                        // case 373: OTH_SMART_WEIGHTMENT = Value;break;
                         case 374: OTH_ZERO_SUGAR_BAG_ALLOW = Value; break;
                         case 375: OTH_AUDIT_LOG_IMPLEMENT = Value; break;
                         case 376: OTH_AUDIT_LOG_MINIMUM_KG = Value; break;
@@ -873,8 +886,8 @@ from Season";
                         case 404: IMP_MODE_UPDATE = Value; break;
                         case 405: IMP_DELETE_LOG = Value; break;
                         case 406: GROWER_NAME_OR_FATHER_NAME = Value; break;
-                        case 407: IMP_FREEPURCHY = Value;break;
-                        case 408: IMP_FREEPURCHY_MODE = Value;break;
+                        case 407: IMP_FREEPURCHY = Value; break;
+                        case 408: IMP_FREEPURCHY_MODE = Value; break;
                         #endregion
 
                         default: break;
@@ -936,14 +949,41 @@ from Season";
         #endregion
 
         #region Used Method
+        //public static char GetShift(DateTime CDate)
+        //{
+        //    string tim = CDate.ToString("HH");
+        //    if (GWControl.FACTORY_CODE == 50)// GOLA SHIFT CONDITION
+        //    {
+        //        return GetShiftGola(Convert.ToInt32(tim));
+        //    }
+        //    int c = Convert.ToInt32(tim) - ShiftStartTime;
+        //    int a = Convert.ToInt32(c) / ShiftHour;
+        //    if (c < 0)
+        //    {
+        //        return 'C';
+        //    }
+        //    else if (a < 1)
+        //    {
+        //        return 'A';
+        //    }
+        //    else if (a < 2)
+        //    {
+        //        return 'B';
+        //    }
+        //    else if (a < 3)
+        //    {
+        //        return 'C';
+        //    }
+        //    else
+        //    {
+        //        return 'A';
+        //    }
+        //}
         public static char GetShift(DateTime CDate)
         {
             string tim = CDate.ToString("HH");
-            if (GWControl.FACTORY_CODE == 50)// GOLA SHIFT CONDITION
-            {
-                return GetShiftGola(Convert.ToInt32(tim));
-            }
-            int c = Convert.ToInt32(tim) - ShiftStartTime;
+
+            int c = Convert.ToInt32(tim) - 0;
             int a = Convert.ToInt32(c) / ShiftHour;
             if (c < 0)
             {
@@ -966,7 +1006,6 @@ from Season";
                 return 'A';
             }
         }
-
         public static char GetShiftGola(int Time)
         {
             if (Time == 6 || Time == 7 || Time == 8 || Time == 9 || Time == 10 || Time == 11 || Time == 12 || Time == 13 || Time == 14 || Time == 15 || Time == 16 || Time == 17)
@@ -1179,10 +1218,10 @@ from Season";
                 return false;
             }
         }
-        public static bool UpdateAbnormalImage(string AW_type, string aw_doc_no, string AwWb, string aw_reason,string IMGCol,string ImageName)
+        public static bool UpdateAbnormalImage(string AW_type, string aw_doc_no, string AwWb, string aw_reason, string IMGCol, string ImageName)
         {
             int CTCount;
-            string Query = "update  ABNORMAL_WMNT set "+IMGCol+"='"+ ImageName + "' where AW_type='" + AW_type + "' and aw_doc_no='" + aw_doc_no + "' and  aw_reason='" + aw_reason + "'";
+            string Query = "update  ABNORMAL_WMNT set " + IMGCol + "='" + ImageName + "' where AW_type='" + AW_type + "' and aw_doc_no='" + aw_doc_no + "' and  aw_reason='" + aw_reason + "'";
             string d = oracle.OracleDb.get_String(Query, Constr.constr);
             int.TryParse(d, out CTCount);
             if (CTCount > 0)
@@ -1321,7 +1360,7 @@ from Season";
                 return false;
             }
         }
-        
+
         public static bool CheckAbnormalAllow(string AW_TYPE, string AW_DOC_NO, string aw_reason, bool Check = true)
         {
             if (!Check)
@@ -1489,7 +1528,7 @@ from Season";
                 return false;
             }
         }
-     
+
         #endregion
 
         #endregion
@@ -1604,6 +1643,7 @@ from Season";
                 case 6: FileName = "VIEW_TRUCK_PRINT.purformat"; break;
                 case 7: FileName = "VIEW_EXITGATEPASS_PRINT.purformat"; break;
                 case 9: FileName = "VIEW_YARD_PRINT.purformat"; break;
+                case 10: FileName = "VIEW_PRE_TOKEN_PRINT.purformat"; break;
                 case 50: FileName = "VIEW_PRESSMUD_PRINT.purformat"; break;
                 case 51: FileName = "VIEW_OTH_GATEPASS_PRINT.purformat"; break;
                 case 52: FileName = "VIEW_OTH_WEIGHT_PRINT.purformat"; break;
@@ -1643,7 +1683,7 @@ from Season";
             // Draw the text on the page
             e.Graphics.DrawString(dataToPrint, font, brush, point);
         }
-        public void GetPurchyData(int Tran, DataTable PurchyData,bool isTestOnly=false)
+        public void GetPurchyData(int Tran, DataTable PurchyData, bool isTestOnly = false)
         {
             string Data = "";
             string FileName = getFormatFileName(Tran);
@@ -1667,6 +1707,10 @@ from Season";
                 int column = 0;
                 foreach (var rowelement in rowelements)
                 {
+                    if (rowelement.RightAlignWidth < 0 ||
+                        (rowelement.RightAlignWidth > 0 && column > rowelement.Column))
+                        throw new InvalidOperationException("Invalid right-aligned print position for " + rowelement.Name + " on row " + i + ".");
+
                     int padleft = rowelement.Column - column;
                     if (padleft > 0)
                         line += "".PadLeft(padleft, ' ');
@@ -1681,10 +1725,19 @@ from Season";
                             string value = "";
                             if (row[rowelement.Value].GetType() == typeof(DateTime))
                             {
-                                value = DateTime.Parse(row[rowelement.Value].ToString()).ToString("dd/MM/yyyy");
+                                DateTime dateValue = DateTime.Parse(row[rowelement.Value].ToString());
+                                value = rowelement.Value.EndsWith("_DATE_TIME", StringComparison.OrdinalIgnoreCase)
+                                    ? dateValue.ToString("dd-MM-yyyy HH:mm:ss")
+                                    : dateValue.ToString("dd/MM/yyyy");
                             }
                             else
-                            value = row[rowelement.Value].ToString();
+                                value = row[rowelement.Value].ToString();
+                            if (rowelement.RightAlignWidth > 0)
+                            {
+                                if (value.Length > rowelement.RightAlignWidth)
+                                    throw new InvalidOperationException("Value for " + rowelement.Value + " exceeds the print width of " + rowelement.RightAlignWidth + " characters on row " + i + ".");
+                                value = value.PadLeft(rowelement.RightAlignWidth);
+                            }
                             line += value;
                             column += value.Length;
                         }
@@ -1735,9 +1788,9 @@ from Season";
                     string RunFile = "PRINT_";
                     if (KANTA_LPTPURCHASE != null)
                     {
-                        if (Tran==4 || Tran == 5 || Tran == 6)
+                        if (Tran == 4 || Tran == 5 || Tran == 6)
                         {
-                            RunFile += KANTA_LPTCENTRE.Trim() + ".bat";                         
+                            RunFile += KANTA_LPTCENTRE.Trim() + ".bat";
                         }
                         else
                         {
@@ -1755,7 +1808,7 @@ from Season";
             {
                 MessageBox.Show("Data Not Found");
             }
-                
+
 
             //System.Diagnostics.Process.Start("test.txt");
 
@@ -1894,7 +1947,7 @@ WHERE(AU_UCODE ='" + User + "' OR AU_UCODE IS NULL) AND ISNULL(AM_STATUS,0)= 1  
             objList.Add(new ParameterLimit { PID = 37, MinValue = 0, MaxValue = 9999 });
             objList.Add(new ParameterLimit { PID = 38, MinValue = 0, MaxValue = 999 });
             objList.Add(new ParameterLimit { PID = 39, MinValue = 0, MaxValue = 9999 });
-            objList.Add(new ParameterLimit { PID = 40, MinValue = 0, MaxValue = 2});
+            objList.Add(new ParameterLimit { PID = 40, MinValue = 0, MaxValue = 2 });
             objList.Add(new ParameterLimit { PID = 41, MinValue = 0, MaxValue = 1 });
 
             objList.Add(new ParameterLimit { PID = 51, MinValue = 0, MaxValue = 2 });
@@ -2034,7 +2087,7 @@ WHERE(AU_UCODE ='" + User + "' OR AU_UCODE IS NULL) AND ISNULL(AM_STATUS,0)= 1  
             objList.Add(new ParameterLimit { PID = 368, MinValue = 0, MaxValue = 3 });
             objList.Add(new ParameterLimit { PID = 369, MinValue = 0, MaxValue = 2 });
             objList.Add(new ParameterLimit { PID = 370, MinValue = 0, MaxValue = 1 });
-            objList.Add(new ParameterLimit { PID = 371, MinValue = 0, MaxValue = 999});
+            objList.Add(new ParameterLimit { PID = 371, MinValue = 0, MaxValue = 999 });
             objList.Add(new ParameterLimit { PID = 372, MinValue = 0, MaxValue = 999 });
             objList.Add(new ParameterLimit { PID = 373, MinValue = 0, MaxValue = 1 });
             objList.Add(new ParameterLimit { PID = 374, MinValue = 0, MaxValue = 1 });

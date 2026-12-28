@@ -49,7 +49,9 @@ namespace CaneDevelopment.Weighment
                                 return;
                             }
                             GWControl Ctrl = new GWControl();
-                            Ctrl.GetPurchyData(6, PurchyData);                            
+                            ReprintLog.Add("T-TR", txtGatePassNO.Text.Trim());
+                            PurchyData = OracleDb.get_Table(Query, Constr.constr);
+                            Ctrl.GetPurchyData(6, PurchyData);
                             AllReset();
                             txtGatePassNO.Text = "";
                             txtGatePassNO.Focus();
@@ -271,6 +273,8 @@ namespace CaneDevelopment.Weighment
                     return;
                 }
                 GWControl Ctrl = new GWControl();
+                ReprintLog.Add("T-T", PurchyData.Rows[0]["TT_NO"].ToString());
+                PurchyData = OracleDb.get_Table(Query, Constr.constr);
                 Ctrl.GetPurchyData(4, PurchyData);
             }
         }
@@ -288,7 +292,10 @@ namespace CaneDevelopment.Weighment
                     return;
                 }
                 GWControl Ctrl = new GWControl();
+                ReprintLog.Add("T-G", textBox2.Text.Trim());
+                PurchyData = OracleDb.get_Table(Query, Constr.constr);
                 Ctrl.GetPurchyData(5, PurchyData);
+                
             }
         }
 

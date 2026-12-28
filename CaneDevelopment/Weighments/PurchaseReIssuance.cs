@@ -283,7 +283,7 @@ TK_TR_NO,
 TK_TR_MAKE,
 TK_VAR_C_CODE,
 CL_NAME,
-TK_KACHA_NO,
+TK_PTK_NO,
 TK_FACT_VEH_NO,
 TK_FIMG,
 TK_BIMG,
@@ -320,7 +320,7 @@ WHERE VIB_TOKEN.TK_INDNO= " + txtIndNo.Text.Trim();
                         txtVarietyName.Text = dt.Rows[0]["vr_name"].ToString();
                         CmbCaneCategory.Text = dt.Rows[0]["CATEGNAME"].ToString();
                         txtBillNo.Text = dt.Rows[0]["TK_CARD_NO"].ToString();
-                        txtHologramNo.Text = dt.Rows[0]["TK_KACHA_NO"].ToString();
+                        txtHologramNo.Text = dt.Rows[0]["TK_PTK_NO"].ToString();
                         txtTrollyNo.Text = dt.Rows[0]["TK_TROLLEY"].ToString();
                         txtTokenNo.Text = dt.Rows[0]["TK_NO"].ToString();
                         txtShift.Text = dt.Rows[0]["TK_SHIFT"].ToString();

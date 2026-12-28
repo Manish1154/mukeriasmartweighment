@@ -3,6 +3,7 @@ using sql_san;
 using System;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Web;
 using System.Windows.Forms;
 using VibrantLib.Classes;
@@ -27,14 +28,43 @@ namespace CaneDevelopment.Weighment
         public static int CameraMode = 0;
         public static int ModeGroup = 0;
         string FImagName = " ", BImagName = " ";
-        int KACHA_NO_UPDATE = 0;
         int Retry = 0;
         string CardNo = "";
+        int? loadedManualTokenNo;
         string istype = "";
         DateTime dtPurchasedt = new DateTime();
+        private VlcCamera.Connection frontCamera;
+        private VlcCamera.Connection backCamera;
         #endregion
 
-        
+        private void cameraStatusTimer_Tick(object sender, EventArgs e)
+        {
+            if (frontCamera != null)
+                frontCamera.Update();
+            if (backCamera != null)
+                backCamera.Update();
+        }
+
+        private void StopCamera(AxAXVLC.AxVLCPlugin2 player, string cameraName)
+        {
+            try
+            {
+                player.playlist.stop();
+            }
+            catch (System.Runtime.InteropServices.COMException ex)
+            {
+                MessageBox.Show("Unable to stop " + cameraName + " VLC camera: " + ex.Message);
+            }
+        }
+
+        private void PurchaseExit_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            cameraStatusTimer.Stop();
+            if (frontCamera != null && frontCamera.HasPlaylistItem)
+                StopCamera(axVLCPlugin21, "front");
+            if (backCamera != null && backCamera.HasPlaylistItem)
+                StopCamera(axVLCPlugin22, "back");
+        }
 
         #region Main Code
         private void PurchaseTokenCaneWeighment_Load(object sender, EventArgs e)
@@ -60,7 +90,36 @@ namespace CaneDevelopment.Weighment
                     this.BeginInvoke(new MethodInvoker(Close));
                     return;
                 }
-                //PlayCam();
+                CameraMode = GWControl.KANTA_CAMERA_MODE;
+                if (CameraMode > 0)
+                {
+                    if (GWControl.FACTORY_CODE == 51)
+                    {
+                        axVLCPlugin21.Size = new Size(285, 260);
+                        axVLCPlugin22.Size = new Size(285, 260);
+                        axVLCPlugin22.Location = new Point(850, 315);
+                        lblBackCameraStatus.Location = new Point(850, 295);
+                    }
+                    if (CameraMode == 1 || CameraMode == 3)
+                    {
+                        frontCamera = new VlcCamera.Connection(axVLCPlugin21, lblFrontCameraStatus, "FRONT",
+                            GWControl.VLCFRONT, GWControl.KANTA_CameraI_User,
+                            GWControl.KANTA_CameraI_Pass, GWControl.KANTA_CameraI_IP);
+                        frontCamera.Update();
+                    }
+                    if (CameraMode == 2 || CameraMode == 3)
+                    {
+                        backCamera = new VlcCamera.Connection(axVLCPlugin22, lblBackCameraStatus, "BACK",
+                            GWControl.VLCBACK, GWControl.KANTA_CameraII_User,
+                            GWControl.KANTA_CameraII_Pass, GWControl.KANTA_CameraII_IP);
+                        backCamera.Update();
+                    }
+                    if (frontCamera != null || backCamera != null)
+                    {
+                        cameraStatusTimer.Start();
+                        cameraStatusTimer_Tick(this, EventArgs.Empty);
+                    }
+                }
             }
             else
             {
@@ -71,24 +130,6 @@ namespace CaneDevelopment.Weighment
             speaker.OnPlayStarted += speaker_OnPlayStarted;
             bool IsConnected = false;
             string cardnumber = smCard.getCardNumber(out IsConnected);
-            if (CameraMode > 0)
-            {
-                //Thread.Sleep(200);
-                //if (CameraMode == 1 || CameraMode == 3)
-                //{
-                //    if (axVLCPlugin21.playlist.isPlaying)
-                //        streamPlayerControl1_StreamStarted();
-                //    else
-                //        streamPlayerControl1_StreamFailed();
-                //}
-                //if (CameraMode == 2 || CameraMode == 3)
-                //{
-                //    if (axVLCPlugin22.playlist.isPlaying)
-                //        streamPlayerControl2_StreamStarted();
-                //    else
-                //        streamPlayerControl2_StreamFailed();
-                //}
-            }
             if (GWControl.TARE_PRE_PRINTED_SLIP == 1)
             {
                 txtPrintslip.Enabled = true;
@@ -107,6 +148,10 @@ namespace CaneDevelopment.Weighment
             try
             {
                 errorProvider1.Clear();
+                        string purchaseNo = txtMillPurNo.Text.Trim();
+                        AllReset();
+                        MessageBox.Show("Purchase exit completed successfully. Purchase No: " + purchaseNo,
+                "Purchase Exit", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 bool IsConnected = false;
                 string cardnumber = smCard.getCardNumber(out IsConnected);
                 if (cardnumber.Length < 1)
@@ -137,26 +182,26 @@ namespace CaneDevelopment.Weighment
                         string Query = @" select M_NUMBER,    M_VILL,  V_NAME,   M_GROW, G_NAME,
                                     G_FATHER,  M_SOC,   M_CENTRE,  c_name ,M_DATE,     M_MODE,  MD_NAME,
                                     M_CATEG, VARGROUP.NAME AS CATEGNAME,
-                                    M_VAR,  VR_NAME, M_IND_NO,    M_IND_DT,    M_IND_CN,   M_GROSS,   M_TARE,    M_JOONA,  M_AMOUNT,   M_SMP_AMT,  M_PREMIUM,  M_O_GROSS,  M_O_TARE,  M_O_JOONA,  M_O_AMOUNT,     
+                                    M_VAR, GlobalVariety.name VR_NAME, M_IND_NO,    M_IND_DT,    M_IND_CN,   M_GROSS,   M_TARE,    M_JOONA,  M_AMOUNT,   M_SMP_AMT,  M_PREMIUM,  M_O_GROSS,  M_O_TARE,  M_O_JOONA,  M_O_AMOUNT,     
                                     M_O_SMPAMT,       M_BRIDG,  M_SHIFT,  M_BAD_CANE,   M_TOK_NO,    M_TOK_OPR,   M_TOK_DT,  M_TOK_TM,    M_GROS_NO,  M_GROS_OPR,    M_GROS_DT,   M_GROS_TM,  M_TARE_OPR,  M_TARE_DT,  M_TARE_TM,    M_TROLLEY,    M_NAME,    M_W_CLERK,  M_STAMP,    M_QUALITY,       M_DRIVER,      M_RP,  M_REPRINT,  M_CARD_NO,      M_GROSS_CATEG,  M_GROSS_BAD_CANE,    M_TOKEN_JOONA,   M_T_DATE_TIME,  M_GR_DATE_TIME,  M_TR_DATE_TIME, 
-                                    M_T_WB_NO,  M_GR_WB_NO,  M_TR_WB_NO,         M_TR_MAKE,   M_VAR_C_CODE,  M_KACHA_NO,  M_FACT_VEH_NO,   M_FIMG,  
+                                    M_T_WB_NO,  M_GR_WB_NO,  M_TR_WB_NO,         M_TR_MAKE,   M_VAR_C_CODE,  M_MANUAL_TK_NO, M_YARD_LINE,  M_FACT_VEH_NO,   M_FIMG,
                                     M_BIMG,M_GR_FIMG,M_GR_BIMG, M_TK_FIMG,M_TK_BIMG,
                                     CropCondition.NAME AS CONDITIONNAME,
                                     Cane_type.CANE_TYPE_NAME AS RPNAME,
-                                    (m_gross-m_tare-m_joona)M_finalwt,vr_name,CL_NAME,M_TR_MAKE,M_TR_DATE_TIME
+                                    (m_gross-m_tare-m_joona)M_finalwt, GlobalVariety.name vr_name,CL_NAME,M_TR_MAKE,M_TR_DATE_TIME
                                     from VIB_MILL_PUR
                                     LEFT OUTER JOIN VIB_VILLAGE ON V_CODE = M_VILL
                                     LEFT OUTER JOIN VIB_GROWER ON G_VILL = m_VILL AND G_CODE = m_GROW
                                     LEFT OUTER JOIN VIB_MODES ON VIB_MODES.MD_CODE = m_MODE
                                     LEFT OUTER JOIN VARGROUP ON VARGROUP.CODE = m_CATEG
-                                    LEFT OUTER JOIN VIB_VARIETY ON VIB_VARIETY.VR_CODE = m_VAR
+                                    LEFT OUTER JOIN GlobalVariety ON GlobalVariety.code = m_VAR
                                     LEFT OUTER JOIN CropCondition ON CropCondition.CODE = m_QUALITY
                                     LEFT OUTER JOIN VIB_CLERK ON VIB_CLERK.CL_CODE = m_VAR_C_CODE
                                     LEFT OUTER JOIN Cane_type ON Cane_type.CANE_TYPE_CD = m_RP
                                     LEFT OUTER JOIN VIB_Centre ON c_code = m_centre
-                                    where M_ind_no= '" + indentNo + "'";
+                                    where M_ind_no= '" + indentNo + "' AND M_CARD_NO = '" + Cno + "' AND M_EXIT_OPR = ' '";
                         DataTable dt = OracleDb.get_Table(Query, Constr.constr);
-                        if (dt.Rows.Count > 0)
+                        if (dt.Rows.Count == 1)
                         {
                             txtIndent.Text = dt.Rows[0]["M_IND_NO"].ToString();
                             txtVillCode.Text = dt.Rows[0]["M_VILL"].ToString();
@@ -170,7 +215,7 @@ namespace CaneDevelopment.Weighment
                             txtVarietyName.Text = dt.Rows[0]["vr_name"].ToString();
                             txtCategory.Text = dt.Rows[0]["CATEGNAME"].ToString();
                             txtCardNo.Text = dt.Rows[0]["M_CARD_NO"].ToString();
-                            txtManualTokenNo.Text = dt.Rows[0]["M_KACHA_NO"].ToString();
+                            txtYardLineNo.Text = dt.Rows[0]["M_YARD_LINE"].ToString();
                             txtTrollyNo.Text = dt.Rows[0]["M_TROLLEY"].ToString();
                             txtTokenNo.Text = dt.Rows[0]["M_TOK_NO"].ToString();
                             txtShift.Text = dt.Rows[0]["M_SHIFT"].ToString();
@@ -196,11 +241,13 @@ namespace CaneDevelopment.Weighment
                             txtTrolleyMake.Text = dt.Rows[0]["M_TR_MAKE"].ToString();
                             txtFactoryVehcleNo.Text = dt.Rows[0]["M_FACT_VEH_NO"].ToString();
                             txtPurchyAmount.Text = dt.Rows[0]["M_AMOUNT"].ToString();
-                           
+                            loadedManualTokenNo = Convert.ToInt32(dt.Rows[0]["M_MANUAL_TK_NO"]);
+                            txtManualTokenNo.Enabled = true;
+                            txtManualTokenNo.Focus();
                         }
                         else
                         {
-                            MessageBox.Show("NO DATA FOUND IN TARE FOR INDENT NO " + indentNo);
+                            MessageBox.Show("EXPECTED ONE PENDING TARE RECORD FOR CARD " + Cno);
                             return;
                         }
                     }
@@ -224,6 +271,7 @@ namespace CaneDevelopment.Weighment
             }
             catch (Exception ex)
             {
+                AllReset();
                 MessageBox.Show(ex.ToString());
                 return;
             }
@@ -287,16 +335,28 @@ namespace CaneDevelopment.Weighment
                         }
                         //Print Data
                         string Query = "";
+                        int manualTokenNo = int.Parse(txtManualTokenNo.Text.Trim(), NumberStyles.None, CultureInfo.InvariantCulture);
+                        string exitCondition = " where M_NUMBER=" + txtMillPurNo.Text.Trim()
+                            + " and M_CARD_NO=" + txtCardNo.Text.Trim()
+                            + " and M_MANUAL_TK_NO=" + manualTokenNo.ToString(CultureInfo.InvariantCulture)
+                            + " and M_EXIT_OPR=' '";
                         if (GWControl.TARE_PRE_PRINTED_SLIP == 1)
                         {
-                            Query = "update VIB_MILL_PUR set M_EXIT_OPR='" + Constr.currentuser + "',M_EXIT_DT=CAST(GETDATE() AS DATE),  M_EXIT_TM=Format(GETDATE(),'HHmm'),M_STATNO='"+ txtPrintslip.Text + "' where M_ind_no ='" + txtIndent.Text.Trim() + "'";
-                            OracleDb.ExecuteNonQuery(Query, Constr.constr);
-                            Query = "update STAT_CONTROL_GATE set STATUS='Y' where ST_NO='" + txtPrintslip.Text + "'";
-                            OracleDb.ExecuteNonQuery(Query, Constr.constr);
+                            Query = "update VIB_MILL_PUR set M_EXIT_OPR='" + Constr.currentuser + "',M_EXIT_DT=CAST(GETDATE() AS DATE),  M_EXIT_TM=Format(GETDATE(),'HHmm'),M_STATNO='"+ txtPrintslip.Text + "'" + exitCondition;
                         }
                         else
                         {
-                            Query = "update VIB_MILL_PUR set M_EXIT_OPR='" + Constr.currentuser + "',M_EXIT_DT=CAST(GETDATE() AS DATE),  M_EXIT_TM=Format(GETDATE(),'HHmm') where M_ind_no ='" + txtIndent.Text.Trim() + "'";
+                            Query = "update VIB_MILL_PUR set M_EXIT_OPR='" + Constr.currentuser + "',M_EXIT_DT=CAST(GETDATE() AS DATE),  M_EXIT_TM=Format(GETDATE(),'HHmm')" + exitCondition;
+                        }
+                        if (OracleDb.ExecuteNonQuery(Query, Constr.constr) != 1)
+                        {
+                            MessageBox.Show("PENDING CARD RECORD OR MANUAL TOKEN NUMBER HAS CHANGED. SCAN THE CARD AGAIN.");
+                            AllReset();
+                            return;
+                        }
+                        if (GWControl.TARE_PRE_PRINTED_SLIP == 1)
+                        {
+                            Query = "update STAT_CONTROL_GATE set STATUS='Y' where ST_NO='" + txtPrintslip.Text + "'";
                             OracleDb.ExecuteNonQuery(Query, Constr.constr);
                         }
                         Query = "update CARDNUMBER set SC_CRD_RUN_STATUS=0 where SC_NUMBER='" + txtCardNo.Text + "'";
@@ -348,6 +408,11 @@ namespace CaneDevelopment.Weighment
             errorProvider1.Clear();
             bool isvalidate = true;
 
+            if (!ManualTokenMatches(txtManualTokenNo.Text, loadedManualTokenNo))
+            {
+                errorProvider1.SetError(txtManualTokenNo, "Enter the metal token number matching the scanned card");
+                isvalidate = false;
+            }
             if (txtShift.Text == "")
             {
                 errorProvider1.SetError(txtShift, "Cannot Be Blank");
@@ -425,8 +490,18 @@ namespace CaneDevelopment.Weighment
             return isvalidate;
         }
 
+        private static bool ManualTokenMatches(string enteredTokenNo, int? expectedTokenNo)
+        {
+            int manualTokenNo;
+            return expectedTokenNo.HasValue
+                && int.TryParse(enteredTokenNo.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out manualTokenNo)
+                && manualTokenNo == expectedTokenNo.Value;
+        }
+
         public void AllReset()
         {
+            loadedManualTokenNo = null;
+            CardNo = "";
             txtIndent.Text = "";
             txtVillCode.Text = "";
             txtVillName.Text = "";
@@ -440,6 +515,8 @@ namespace CaneDevelopment.Weighment
             txtCategory.Text = "";
             txtCardNo.Text = "";
             txtManualTokenNo.Text = "";
+            txtManualTokenNo.Enabled = false;
+            txtYardLineNo.Text = "";
             txtTrollyNo.Text = "";
             txtTokenNo.Text = "";
             txtShift.Text = "";

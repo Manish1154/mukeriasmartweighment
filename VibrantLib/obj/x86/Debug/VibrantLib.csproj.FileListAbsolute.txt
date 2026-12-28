@@ -1914,3 +1914,83 @@ D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\BirlaGate2627\Vibran
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.csproj.CopyComplete
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.dll
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.pdb
+D:\BirlaGate2627\BirlaGate2627\VibrantLib\bin\x86\Debug\VibrantLib.dll.config
+D:\BirlaGate2627\BirlaGate2627\VibrantLib\bin\x86\Debug\VibrantLib.dll
+D:\BirlaGate2627\BirlaGate2627\VibrantLib\bin\x86\Debug\VibrantLib.pdb
+D:\BirlaGate2627\BirlaGate2627\VibrantLib\bin\x86\Debug\EntityFramework.dll
+D:\BirlaGate2627\BirlaGate2627\VibrantLib\bin\x86\Debug\EntityFramework.SqlServer.dll
+D:\BirlaGate2627\BirlaGate2627\VibrantLib\bin\x86\Debug\sql_san.dll
+D:\BirlaGate2627\BirlaGate2627\VibrantLib\bin\x86\Debug\Vibrantdblib.dll
+D:\BirlaGate2627\BirlaGate2627\VibrantLib\bin\x86\Debug\Vibrantdblib.pdb
+D:\BirlaGate2627\BirlaGate2627\VibrantLib\bin\x86\Debug\EntityFramework.xml
+D:\BirlaGate2627\BirlaGate2627\VibrantLib\bin\x86\Debug\EntityFramework.SqlServer.xml
+D:\BirlaGate2627\BirlaGate2627\VibrantLib\bin\x86\Debug\sql_san.pdb
+D:\BirlaGate2627\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.csprojAssemblyReference.cache
+D:\BirlaGate2627\BirlaGate2627\VibrantLib\obj\x86\Debug\Interop.AXVLC.dll
+D:\BirlaGate2627\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.csproj.ResolveComReference.cache
+D:\BirlaGate2627\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.Controls.headinglabel.resources
+D:\BirlaGate2627\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.csproj.GenerateResource.cache
+D:\BirlaGate2627\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.csproj.CoreCompileInputs.cache
+D:\BirlaGate2627\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.csproj.CopyComplete
+D:\BirlaGate2627\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.dll
+D:\BirlaGate2627\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.pdb
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\bin\x86\Debug\VibrantLib.dll.config
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\bin\x86\Debug\VibrantLib.dll
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\bin\x86\Debug\VibrantLib.pdb
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\bin\x86\Debug\EntityFramework.dll
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\bin\x86\Debug\EntityFramework.SqlServer.dll
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\bin\x86\Debug\sql_san.dll
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\bin\x86\Debug\Vibrantdblib.dll
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\bin\x86\Debug\Vibrantdblib.pdb
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\bin\x86\Debug\EntityFramework.xml
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\bin\x86\Debug\EntityFramework.SqlServer.xml
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\bin\x86\Debug\sql_san.pdb
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.csprojAssemblyReference.cache
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\obj\x86\Debug\Interop.AXVLC.dll
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.csproj.ResolveComReference.cache
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.Controls.headinglabel.resources
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.csproj.GenerateResource.cache
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.csproj.CoreCompileInputs.cache
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.csproj.CopyComplete
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.dll
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.pdb
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\x86\Debug\VibrantLib.dll.config
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\x86\Debug\VibrantLib.dll
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\x86\Debug\VibrantLib.pdb
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\x86\Debug\EntityFramework.dll
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\x86\Debug\EntityFramework.SqlServer.dll
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\x86\Debug\sql_san.dll
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\x86\Debug\Vibrantdblib.dll
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\x86\Debug\Vibrantdblib.pdb
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\x86\Debug\EntityFramework.xml
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\x86\Debug\EntityFramework.SqlServer.xml
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\x86\Debug\sql_san.pdb
+D:\YaduManual\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.csprojAssemblyReference.cache
+D:\YaduManual\BirlaGate2627\VibrantLib\obj\x86\Debug\Interop.AXVLC.dll
+D:\YaduManual\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.csproj.ResolveComReference.cache
+D:\YaduManual\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.Controls.headinglabel.resources
+D:\YaduManual\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.csproj.GenerateResource.cache
+D:\YaduManual\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.csproj.CoreCompileInputs.cache
+D:\YaduManual\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.csproj.CopyComplete
+D:\YaduManual\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.dll
+D:\YaduManual\BirlaGate2627\VibrantLib\obj\x86\Debug\VibrantLib.pdb
+D:\Mukeria\Mukeria\VibrantLib\obj\x86\Debug\VibrantLib.csprojAssemblyReference.cache
+D:\Mukeria\Mukeria\VibrantLib\obj\x86\Debug\Interop.AXVLC.dll
+D:\Mukeria\Mukeria\VibrantLib\obj\x86\Debug\VibrantLib.csproj.ResolveComReference.cache
+D:\Mukeria\Mukeria\VibrantLib\obj\x86\Debug\VibrantLib.Controls.headinglabel.resources
+D:\Mukeria\Mukeria\VibrantLib\obj\x86\Debug\VibrantLib.csproj.GenerateResource.cache
+D:\Mukeria\Mukeria\VibrantLib\obj\x86\Debug\VibrantLib.csproj.CoreCompileInputs.cache
+D:\Mukeria\Mukeria\VibrantLib\bin\x86\Debug\VibrantLib.dll.config
+D:\Mukeria\Mukeria\VibrantLib\bin\x86\Debug\VibrantLib.dll
+D:\Mukeria\Mukeria\VibrantLib\bin\x86\Debug\VibrantLib.pdb
+D:\Mukeria\Mukeria\VibrantLib\bin\x86\Debug\EntityFramework.dll
+D:\Mukeria\Mukeria\VibrantLib\bin\x86\Debug\EntityFramework.SqlServer.dll
+D:\Mukeria\Mukeria\VibrantLib\bin\x86\Debug\sql_san.dll
+D:\Mukeria\Mukeria\VibrantLib\bin\x86\Debug\Vibrantdblib.dll
+D:\Mukeria\Mukeria\VibrantLib\bin\x86\Debug\sql_san.pdb
+D:\Mukeria\Mukeria\VibrantLib\bin\x86\Debug\Vibrantdblib.pdb
+D:\Mukeria\Mukeria\VibrantLib\bin\x86\Debug\EntityFramework.xml
+D:\Mukeria\Mukeria\VibrantLib\bin\x86\Debug\EntityFramework.SqlServer.xml
+D:\Mukeria\Mukeria\VibrantLib\obj\x86\Debug\VibrantLib.csproj.CopyComplete
+D:\Mukeria\Mukeria\VibrantLib\obj\x86\Debug\VibrantLib.dll
+D:\Mukeria\Mukeria\VibrantLib\obj\x86\Debug\VibrantLib.pdb

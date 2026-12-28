@@ -39,6 +39,8 @@ namespace CaneDevelopment.Weighments
                 txtFTPPassword.Text = dt.Rows[0]["S_URLPASS"].ToString();
                 txtSeason.Text = dt.Rows[0]["S_SEASON"].ToString();
                 txtJoona.Text = Convert.ToDecimal(dt.Rows[0]["JOONA_PERCENT"].ToString()).ToString("0.00");
+                txtPurchyFee.Text = dt.Rows[0]["PurchyFee"] == DBNull.Value
+                    ? "" : Convert.ToDecimal(dt.Rows[0]["PurchyFee"]).ToString("0.00");
                 txtEarlySMP.Text = Convert.ToDecimal(dt.Rows[0]["UP_SMP_EARLY_RATE"].ToString()).ToString("0.00");
                 txtEarlyTotal.Text = Convert.ToDecimal(dt.Rows[0]["UP_TOT_EARLY_RATE"].ToString()).ToString("0.00");
                 txtGeneralSMP.Text = Convert.ToDecimal(dt.Rows[0]["UP_SMP_GENERAL_RATE"].ToString()).ToString("0.00");
@@ -81,14 +83,33 @@ namespace CaneDevelopment.Weighments
         }
         private void btnSetShift_Click(object sender, EventArgs e)
         {
+            decimal purchyFee;
+            if (!TryParsePurchyFee(txtPurchyFee.Text, out purchyFee))
+            {
+                MessageBox.Show("Purchy Fee must be between 0 and 999.99 with at most two decimal places.");
+                txtPurchyFee.Focus();
+                return;
+            }
             if (MessageBox.Show("Do You Want Update ?", "Process Update", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
             {
-                if (season.UpDateShiftStartTimeORShiftHour(dtpShiftStartTime.Value, dtpSeasonStart.Value, txtSeason.Text.Trim(), txtJoona.Text.Trim(), cbStdvaluechage.Checked ? "1" : "0"))
+                if (season.UpDateShiftStartTimeORShiftHour(dtpShiftStartTime.Value, dtpSeasonStart.Value, txtSeason.Text.Trim(), txtJoona.Text.Trim(), cbStdvaluechage.Checked ? "1" : "0", purchyFee))
                 {
                     MessageBox.Show("Updated");
                 }
+                else
+                {
+                    MessageBox.Show("Season settings were not updated.");
+                }
             }
         }
+
+        private static bool TryParsePurchyFee(string value, out decimal purchyFee)
+        {
+            return decimal.TryParse(value.Trim(), out purchyFee)
+                && purchyFee >= 0 && purchyFee <= 999.99m
+                && decimal.Round(purchyFee, 2) == purchyFee;
+        }
+
         private void btnSetUnit_Click(object sender, EventArgs e)
         {
             if (MessageBox.Show("Do You Want Update ?", "Process Update", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)

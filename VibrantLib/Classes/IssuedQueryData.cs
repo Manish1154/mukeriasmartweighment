@@ -921,7 +921,8 @@ left outer join vib_centre on c_code = T_CENTRE
         public bool Update_MillPurchy(string Purchy, string IndNo, string Query)
         {
             bool s = false;
-            string query = "Update vib_mill_pur set "+ Query + " where m_number='" + Purchy + "' and m_ind_no='" + IndNo + "'";
+                        
+            string query = "Update vib_mill_pur set "+ Query + ",isweb=0 where m_number='" + Purchy + "' and m_ind_no='" + IndNo + "'";
             int i = oracle.OracleDb.ExecuteNonQuery(query, Constr.constr);
             if (i > 0)
             {

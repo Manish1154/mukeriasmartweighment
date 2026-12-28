@@ -386,12 +386,12 @@ FROM VIB_TOKEN JOIN VIB_SUBMODES ON MD_CODE = TK_SUBMODE WHERE TK_NO =" + TokenN
         }
         public DataRow GetSubModeDataTare(string GrossSlipNo)
         {
-            return oracle.OracleDb.get_DataRow(@"SELECT MD_CODE,(MD_CODE+' / '+MD_NAME)MD_NAME,ISNULL(MD_MIN_TARE,0) AS MD_MIN_TR,ISNULL(MD_MAX_TARE_LIMIT,0) AS MD_MAX_TR
+            return oracle.OracleDb.get_DataRow(@"SELECT MD_CODE,(MD_CODE+' / '+MD_NAME)MD_NAME,ISNULL(MD_MIN_TARE,0) AS MD_MIN_TR,ISNULL(MD_MAX_TARE_LIMIT,0) AS MD_MAX_TR,ISNULL(MD_MIN_NT,0) AS MD_MIN_NT,ISNULL(MD_MAX_NT,0) AS MD_MAX_NT
              FROM VIB_GROSS JOIN VIB_SUBMODES ON MD_CODE = GR_SUBMODE WHERE GR_NO =" + GrossSlipNo, Constr.constr);
         }
 
 
-        public string getLastGrossWt_OLD(string ModeGroup, out string Action, out string Anumber, out string RefIndent)
+        public string getLastGrossWt(string ModeGroup, out string Action, out string Anumber, out string RefIndent)
         {
             string Query = "", RETURNVAL = "";
             //Query = "select * from(select gr_token ANO,gr_qty WEIGHT,'GROSS' ACTION,gr_indno indno from VIB_GROSS where gr_mode in(select md_code from VIB_MODES where md_group=" + ModeGroup + ") order by gr_date_time desc )cd where  rownum=1";
@@ -422,29 +422,21 @@ where gr_mode in(select md_code from VIB_MODES where md_group =" + ModeGroup + "
             }
             return RETURNVAL;
         }
-
-
-        public string getLastGrossWt(string GROSSWT, out string Action, out string Anumber, out string RefIndent)
+        public string getLastGrossWtByCounter( out string Action, out string Anumber, out string RefIndent)
         {
             string Query = "", RETURNVAL = "";
             //Query = "select * from(select gr_token ANO,gr_qty WEIGHT,'GROSS' ACTION,gr_indno indno from VIB_GROSS where gr_mode in(select md_code from VIB_MODES where md_group=" + ModeGroup + ") order by gr_date_time desc )cd where  rownum=1";
-            Query = @"select TOP("+GWControl.PURCHASE_GROSS_CONSECUTIVE_WEIGHT_CHECK_IMPLEMENT+ ") gr_token ANO,gr_qty WEIGHT,'GROSS' ACTION,gr_indno indno from VIB_GROSS where GR_BRIDG='"+GWControl.KANTA_COUNTERNO+"' order by gr_date_time desc";
-            DataTable dtLastwt = oracle.OracleDb.get_Table(Query, Constr.constr);
-            DataRow Lastwt = null;
-            foreach (DataRow item in dtLastwt.Rows)
-            {
-                string Wt = GWControl.PURCHASE_GROSS_CONSECUTIVE_WEIGHT_IN_KG.ToString();
-                Double diff = (Convert.ToDouble(GROSSWT) - Convert.ToDouble(item["WEIGHT"].ToString()) * 100);
-                Double DWT = Convert.ToDouble(Wt);
-                if (diff >= DWT || (diff + DWT) <= 0)
-                {
-                }
-                else
-                {
-                    Lastwt = item;
-                    break;
-                }
-            }       
+            Query = @"select TOP(1) GR_NO ANO,gr_qty WEIGHT,'GROSS' ACTION,gr_indno indno,GR_NO from VIB_GROSS 
+where GR_BRIDG='" + GWControl.KANTA_COUNTERNO + "' order by gr_date_time desc";
+
+            DataRow Lastwt = oracle.OracleDb.get_DataRow(Query, Constr.constr);
+            //if (Lastwt == null)
+            //{
+            //    //Query = "select * from(select M_TOK_NO ANO ,m_gross WEIGHT,'MILLPUR' ACTION,m_ind_no indno from VIB_MILL_PUR where m_centre=" + GWControl.MILL_GATE_CODE + " and m_mode in(select md_code from VIB_MODES where md_group=" + ModeGroup + ") order by m_gros_dt desc,m_gros_tm desc )cd where  rownum=1";
+            //    Query = @"select TOP(1) M_TOK_NO ANO ,m_gross WEIGHT,'MILLPUR' ACTION,m_ind_no indno from VIB_MILL_PUR where m_centre=" + GWControl.MILL_GATE_CODE + " and m_mode in(select md_code from VIB_MODES where md_group = " + ModeGroup + ") order by m_gros_dt desc, m_gros_tm desc";
+
+            //    Lastwt = oracle.OracleDb.get_DataRow(Query, Constr.constr);
+            //}
             if (Lastwt == null)
             {
                 Action = "NotFound";
@@ -463,6 +455,45 @@ where gr_mode in(select md_code from VIB_MODES where md_group =" + ModeGroup + "
         }
 
 
+        //public string getLastGrossWt(string GROSSWT, out string Action, out string Anumber, out string RefIndent)
+        //{
+        //    string Query = "", RETURNVAL = "";
+        //    //Query = "select * from(select gr_token ANO,gr_qty WEIGHT,'GROSS' ACTION,gr_indno indno from VIB_GROSS where gr_mode in(select md_code from VIB_MODES where md_group=" + ModeGroup + ") order by gr_date_time desc )cd where  rownum=1";
+        //    Query = @"select TOP("+GWControl.PURCHASE_GROSS_CONSECUTIVE_WEIGHT_CHECK_IMPLEMENT+ ") gr_token ANO,gr_qty WEIGHT,'GROSS' ACTION,gr_indno indno from VIB_GROSS where GR_BRIDG='"+GWControl.KANTA_COUNTERNO+"' order by gr_date_time desc";
+        //    DataTable dtLastwt = oracle.OracleDb.get_Table(Query, Constr.constr);
+        //    DataRow Lastwt = null;
+        //    foreach (DataRow item in dtLastwt.Rows)
+        //    {
+        //        string Wt = GWControl.PURCHASE_GROSS_CONSECUTIVE_WEIGHT_IN_KG.ToString();
+        //        Double diff = (Convert.ToDouble(GROSSWT) - Convert.ToDouble(item["WEIGHT"].ToString()) * 100);
+        //        Double DWT = Convert.ToDouble(Wt);
+        //        if (diff >= DWT || (diff + DWT) <= 0)
+        //        {
+        //        }
+        //        else
+        //        {
+        //            Lastwt = item;
+        //            break;
+        //        }
+        //    }       
+        //    if (Lastwt == null)
+        //    {
+        //        Action = "NotFound";
+        //        Anumber = "0";
+        //        RefIndent = "0";
+        //        return RETURNVAL;
+        //    }
+        //    else
+        //    {
+        //        Action = Lastwt["ACTION"].ToString();
+        //        Anumber = Lastwt["ANO"].ToString();
+        //        RETURNVAL = Lastwt["WEIGHT"].ToString();
+        //        RefIndent = Lastwt["indno"].ToString();
+        //    }
+        //    return RETURNVAL;
+        //}
+
+
 
         public string CheckGrossSlipNoValid(string CardNo)
         {
@@ -473,7 +504,20 @@ where gr_mode in(select md_code from VIB_MODES where md_group =" + ModeGroup + "
 
         public DataTable getGrossSlipnoDetails(string GrossSlipNo)
         {
+            return getGrossSlipnoDetails(GrossSlipNo, false);
+        }
+
+        public DataTable getGrossSlipnoDetailsForPurchaseTare(string GrossSlipNo)
+        {
+            return getGrossSlipnoDetails(GrossSlipNo, true);
+        }
+
+        private DataTable getGrossSlipnoDetails(string GrossSlipNo, bool purchaseTare)
+        {
             string wherecon = "VIB_GROSS.GR_NO = " + GrossSlipNo;
+            string tokenFields = purchaseTare
+                ? "GR_MANUAL_TK_NO, GR_YARD_LINE,"
+                : "GR_KACHA_NO,";
 
             string Query = @"SELECT 
 GR_NO, 
@@ -486,7 +530,7 @@ GR_INDNO,
 GR_CATEG,
 VARGROUP.NAME AS CATEGNAME,
 GR_VAR,
-VR_NAME,
+GlobalVariety.name VR_NAME,
 GR_MODE,
 MD_NAME,
 MD_GROUP,
@@ -507,8 +551,7 @@ GR_WB_NO,
 GR_TR_NO,   
 GR_TR_MAKE,
 GR_VAR_C_CODE,
-CL_NAME,
-GR_KACHA_NO,
+CL_NAME, " + tokenFields + @"
 GR_FACT_VEH_NO,
 GR_FIMG,
 GR_BIMG,
@@ -519,6 +562,8 @@ GR_DATE_TIME
 ,ISNULL(MD_WEIGHT,0) AS StSUPWT
 ,ISNULL(MD_MIN_TARE,0) AS md_min_tr
 ,ISNULL(MD_MAX_TARE_LIMIT,0) AS md_max_tr
+,ISNULL(MD_MIN_NT,0) AS md_min_nt
+,ISNULL(MD_MAX_NT,0) AS md_max_nt
 ,Gr_Token
 ,GR_QTY
 ,FORMAT(GR_DATE_TIME,'dd-MM-yyyy HH:mm')GROSSTM
@@ -532,7 +577,7 @@ LEFT OUTER JOIN VIB_VILLAGE ON V_CODE=GR_VILL
 LEFT OUTER JOIN VIB_GROWER ON G_VILL=GR_VILL AND G_CODE=VIB_Gross.GR_GROWR
 LEFT OUTER JOIN VIB_MODES ON VIB_MODES.MD_CODE=VIB_Gross.GR_MODE
 LEFT OUTER JOIN VARGROUP ON VARGROUP.CODE=GR_CATEG
-LEFT OUTER JOIN VIB_VARIETY ON VIB_VARIETY.VR_CODE=GR_VAR
+LEFT OUTER JOIN GlobalVariety ON GlobalVariety.code=GR_VAR
 LEFT OUTER JOIN CropCondition ON CropCondition.CODE=GR_QUALITY
 LEFT OUTER JOIN VIB_CLERK ON VIB_CLERK.CL_CODE=GR_VAR_C_CODE
 LEFT OUTER JOIN Cane_type ON Cane_type.CANE_TYPE_CD=VIB_Gross.GR_RP
@@ -543,7 +588,8 @@ WHERE " + wherecon;
         }
 
         public string InsertGross(string IndentNo, string Shift, string CounterNo, DateTime Date, string GRTIME, string TokenNo,
-            string VillCode, string GrowerCode, string GWeight, string FImagName, string BImagName, string IsallowSeq, string ModeGroup, string Guser, string CardNo, string _CategCode, string _VarietyCode, string _VarietyCheckerCode, string _KatchaToken, int KACHA_NO_UPDATE, string _Cane_Type, string _Cane_Quality, string _Factory_Vehicle, string _tractor_Make)
+            string VillCode, string GrowerCode, string GWeight, string FImagName, string BImagName, string IsallowSeq, string ModeGroup, string Guser, string CardNo, string _CategCode, string _VarietyCode, string _VarietyCheckerCode, string _KatchaToken, int KACHA_NO_UPDATE, string _Cane_Type, string _Cane_Quality, string _Factory_Vehicle, string _tractor_Make,
+            decimal? actualGrossWeight = null, decimal? grossDeductionPercent = null, decimal? deductionKg = null)
         {
             try
             {
@@ -584,6 +630,27 @@ WHERE " + wherecon;
                     cmd.Parameters.Add(new SqlParameter("Cane_Quality", _Cane_Quality));
                     cmd.Parameters.Add(new SqlParameter("Factory_Vehicle", _Factory_Vehicle));
                     cmd.Parameters.Add(new SqlParameter("tractor_Make", _tractor_Make));
+
+                    SqlParameter actualGrossWeightParameter = cmd.Parameters.Add("ActualGrossWeight", SqlDbType.Decimal);
+                    actualGrossWeightParameter.Precision = 9;
+                    actualGrossWeightParameter.Scale = 2;
+                    actualGrossWeightParameter.Value = actualGrossWeight.HasValue
+                        ? (object)actualGrossWeight.Value
+                        : DBNull.Value;
+
+                    SqlParameter grossDeductionPercentParameter = cmd.Parameters.Add("GrossDeductionPercent", SqlDbType.Decimal);
+                    grossDeductionPercentParameter.Precision = 5;
+                    grossDeductionPercentParameter.Scale = 2;
+                    grossDeductionPercentParameter.Value = grossDeductionPercent.HasValue
+                        ? (object)grossDeductionPercent.Value
+                        : DBNull.Value;
+
+                    SqlParameter deductionKgParameter = cmd.Parameters.Add("DeductionKg", SqlDbType.Decimal);
+                    deductionKgParameter.Precision = 9;
+                    deductionKgParameter.Scale = 2;
+                    deductionKgParameter.Value = deductionKg.HasValue
+                        ? (object)deductionKg.Value
+                        : DBNull.Value;
 
                     SqlParameter spResult = new SqlParameter("res", SqlDbType.VarChar, 100);
                     spResult.Direction = ParameterDirection.Output;

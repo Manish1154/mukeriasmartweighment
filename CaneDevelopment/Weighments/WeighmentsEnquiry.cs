@@ -2,6 +2,7 @@
 using sql_san;
 using System;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
@@ -80,6 +81,17 @@ namespace CaneDevelopment.Enquiry
             txtIndNo.Text = val;
             if (txtIndNo.Text.Trim() != "")
             {
+                if (LoadPreToken())
+                {
+                    lblGTGT.ForeColor = Color.Red;
+                    lblBdcd.ForeColor = Color.Red;
+                    lblGTGT.Text = "Pre-Token";
+                    lblWt.Text = "";
+                    lblWt.ForeColor = Color.Red;
+                    panel9.Visible = false;
+                    return;
+                }
+
                 DataTable dt = null;
                 #region  data in mill pur
                 string Query = "";
@@ -90,31 +102,34 @@ namespace CaneDevelopment.Enquiry
                 {
                     try
                     {
+                        ShowMillPurIdentityControls();
                         if (rbtnIndent.Checked)
                         {
                             Query = @" select M_NUMBER,    M_VILL,  V_NAME,M_GROW, G_NAME,
                                     G_FATHER,  M_SOC,   M_CENTRE,  c_name ,M_DATE,     M_MODE,  MD_NAME,
-                                    M_CATEG, VARGROUP.NAME AS CATEGNAME, M_VAR,  VR_NAME, M_IND_NO,    M_IND_DT,
+                                    M_CATEG, VARGROUP.NAME AS CATEGNAME, M_VAR,GlobalVariety.name  VR_NAME, M_IND_NO,    M_IND_DT,
                                     M_IND_CN,   M_GROSS,   M_TARE,    M_JOONA,  M_AMOUNT,   M_SMP_AMT,  M_PREMIUM, 
                                     M_O_GROSS,  M_O_TARE,  M_O_JOONA,  M_O_AMOUNT, M_O_SMPAMT,  M_BRIDG,  M_SHIFT,
                                     M_BAD_CANE,  M_TOK_NO,    M_TOK_OPR,   M_TOK_DT,  M_TOK_TM,    M_GROS_NO,
                                     M_GROS_OPR,    M_GROS_DT,   M_GROS_TM,  M_TARE_OPR,  M_TARE_DT,  M_TARE_TM,  
                                     M_TROLLEY,M_NAME,M_W_CLERK,  M_STAMP,    M_QUALITY, M_DRIVER,  M_RP,  M_REPRINT, 
                                     M_CARD_NO, M_GROSS_CATEG,  M_GROSS_BAD_CANE,    M_TOKEN_JOONA,   M_T_DATE_TIME,  M_GR_DATE_TIME,  M_TR_DATE_TIME, 
-                                    M_T_WB_NO,  M_GR_WB_NO,  M_TR_WB_NO,   M_TR_MAKE,   M_VAR_C_CODE,  M_KACHA_NO,  M_FACT_VEH_NO,   M_FIMG,  
+                                    M_T_WB_NO,  M_GR_WB_NO,  M_TR_WB_NO,   M_TR_MAKE,   M_VAR_C_CODE,  M_FACT_VEH_NO,   M_FIMG,  
                                     M_BIMG,M_GR_FIMG,M_GR_BIMG, M_TK_FIMG,M_TK_BIMG,
+                                    M_MANUAL_TK_NO, M_YARD_LINE, M_PTK_NO, M_PTK_DATE_TIME,
                                     CropCondition.NAME AS CONDITIONNAME,
                                     Cane_type.CANE_TYPE_NAME AS RPNAME
 ,Format(M_T_DATE_TIME, 'dd-MM-yyyy HH:mm')TOKTM
+,Format(M_PTK_DATE_TIME, 'dd-MM-yyyy HH:mm')PRETOKTM
 ,Format(M_GR_DATE_TIME, 'dd-MM-yyyy HH:mm')GRTM
 ,Format(M_TR_DATE_TIME, 'dd-MM-yyyy HH:mm')TRTM,
-(m_gross-m_tare-m_joona)M_finalwt,vr_name
+(m_gross-m_tare-m_joona)M_finalwt,GlobalVariety.name vr_name
 from VIB_Mill_pur
                                     LEFT OUTER JOIN VIB_VILLAGE ON V_CODE = M_VILL
                                     LEFT OUTER JOIN VIB_GROWER ON G_VILL = m_VILL AND G_CODE = m_GROW
                                     LEFT OUTER JOIN VIB_MODES ON VIB_MODES.MD_CODE = m_MODE
                                     LEFT OUTER JOIN VARGROUP ON VARGROUP.CODE = m_CATEG
-                                    LEFT OUTER JOIN VIB_VARIETY ON VIB_VARIETY.VR_CODE = m_VAR
+                                    LEFT OUTER JOIN GlobalVariety ON GlobalVariety.code = m_VAR
                                     LEFT OUTER JOIN CropCondition ON CropCondition.CODE = m_QUALITY
                                     LEFT OUTER JOIN VIB_CLERK ON VIB_CLERK.CL_CODE = m_VAR_C_CODE
                                     LEFT OUTER JOIN Cane_type ON Cane_type.CANE_TYPE_CD = m_RP
@@ -125,27 +140,29 @@ from VIB_Mill_pur
                         {
                             Query = @"select M_NUMBER,    M_VILL,  V_NAME,M_GROW, G_NAME,
                                     G_FATHER,  M_SOC,   M_CENTRE,  c_name ,M_DATE,     M_MODE,  MD_NAME,
-                                    M_CATEG, VARGROUP.NAME AS CATEGNAME, M_VAR,  VR_NAME, M_IND_NO,    M_IND_DT,
+                                    M_CATEG, VARGROUP.NAME AS CATEGNAME, M_VAR,GlobalVariety.name  VR_NAME, M_IND_NO,    M_IND_DT,
                                     M_IND_CN,   M_GROSS,   M_TARE,    M_JOONA,  M_AMOUNT,   M_SMP_AMT,  M_PREMIUM, 
                                     M_O_GROSS,  M_O_TARE,  M_O_JOONA,  M_O_AMOUNT, M_O_SMPAMT,  M_BRIDG,  M_SHIFT,
                                     M_BAD_CANE,  M_TOK_NO,    M_TOK_OPR,   M_TOK_DT,  M_TOK_TM,    M_GROS_NO,
                                     M_GROS_OPR,    M_GROS_DT,   M_GROS_TM,  M_TARE_OPR,  M_TARE_DT,  M_TARE_TM,  
                                     M_TROLLEY,M_NAME,M_W_CLERK,  M_STAMP,    M_QUALITY, M_DRIVER,  M_RP,  M_REPRINT, 
                                     M_CARD_NO, M_GROSS_CATEG,  M_GROSS_BAD_CANE,    M_TOKEN_JOONA,   M_T_DATE_TIME,  M_GR_DATE_TIME,  M_TR_DATE_TIME, 
-                                    M_T_WB_NO,  M_GR_WB_NO,  M_TR_WB_NO,   M_TR_MAKE,   M_VAR_C_CODE,  M_KACHA_NO,  M_FACT_VEH_NO,   M_FIMG,  
+                                    M_T_WB_NO,  M_GR_WB_NO,  M_TR_WB_NO,   M_TR_MAKE,   M_VAR_C_CODE,  M_FACT_VEH_NO,   M_FIMG,  
                                     M_BIMG,M_GR_FIMG,M_GR_BIMG, M_TK_FIMG,M_TK_BIMG,
+                                    M_MANUAL_TK_NO, M_YARD_LINE, M_PTK_NO, M_PTK_DATE_TIME,
                                     CropCondition.NAME AS CONDITIONNAME,
                                     Cane_type.CANE_TYPE_NAME AS RPNAME,
 ,Format(M_T_DATE_TIME, 'dd-MM-yyyy HH:mm')TOKTM
+,Format(M_PTK_DATE_TIME, 'dd-MM-yyyy HH:mm')PRETOKTM
 ,Format(M_GR_DATE_TIME, 'dd-MM-yyyy HH:mm')GRTM
 ,Format(M_TR_DATE_TIME, 'dd-MM-yyyy HH:mm')TRTM,
-(m_gross-m_tare-m_joona)M_finalwt,vr_name
+(m_gross-m_tare-m_joona)M_finalwt,GlobalVariety.name vr_name
 from VIB_Mill_pur
                                     LEFT OUTER JOIN VIB_VILLAGE ON V_CODE = M_VILL
                                     LEFT OUTER JOIN VIB_GROWER ON G_VILL = m_VILL AND G_CODE = m_GROW
                                     LEFT OUTER JOIN VIB_MODES ON VIB_MODES.MD_CODE = m_MODE
                                     LEFT OUTER JOIN VARGROUP ON VARGROUP.CODE = m_CATEG
-                                    LEFT OUTER JOIN VIB_VARIETY ON VIB_VARIETY.VR_CODE = m_VAR
+                                    LEFT OUTER JOIN GlobalVariety ON GlobalVariety.code = m_VAR
                                     LEFT OUTER JOIN CropCondition ON CropCondition.CODE = m_QUALITY
                                     LEFT OUTER JOIN VIB_CLERK ON VIB_CLERK.CL_CODE = m_VAR_C_CODE
                                     LEFT OUTER JOIN Cane_type ON Cane_type.CANE_TYPE_CD = m_RP
@@ -168,7 +185,27 @@ from VIB_Mill_pur
                             txtVarietyName.Text = dt.Rows[0]["vr_name"].ToString();
                             CmbCaneCategory.Text = dt.Rows[0]["CATEGNAME"].ToString();
                             txtBillNo.Text = dt.Rows[0]["M_CARD_NO"].ToString();
-                            txtHologramNo.Text = dt.Rows[0]["M_KACHA_NO"].ToString();
+                            txtHologramNo.Text = dt.Rows[0]["M_PTK_NO"].ToString();
+                            txtPurchaseMetalTokenNo.Text = dt.Rows[0]["M_MANUAL_TK_NO"].ToString();
+                            txtPurchaseYardLineNo.Text = dt.Rows[0]["M_YARD_LINE"].ToString();
+                            txtHologramNo.Visible = true;
+                            label16.Visible = true;
+                            txtPurchaseMetalTokenNo.Visible = true;
+                            labelPurchaseMetalToken.Visible = true;
+                            txtPurchaseYardLineNo.Visible = true;
+                            labelPurchaseYardLine.Visible = true;
+                            try
+                            {
+                                LoadMillPurPreTokenFallback(
+                                    dt.Rows[0]["M_GROS_NO"].ToString(),
+                                    dt.Rows[0]["M_TOK_NO"].ToString(),
+                                    dt.Rows[0]["M_IND_NO"].ToString());
+                            }
+                            catch (Exception ex)
+                            {
+                                System.Diagnostics.Debug.WriteLine(
+                                    "Mill-purchase pre-token fallback failed: " + ex.Message);
+                            }
                             txtTrollyNo.Text = dt.Rows[0]["M_TROLLEY"].ToString();
                             txtTokenNo.Text = dt.Rows[0]["M_TOK_NO"].ToString();
                             txtShift.Text = dt.Rows[0]["M_SHIFT"].ToString();
@@ -179,7 +216,8 @@ from VIB_Mill_pur
                             txtPlantID.Text = dt.Rows[0]["M_RP"].ToString();
                             txtPlantName.Text = dt.Rows[0]["RPNAME"].ToString();
 
-                            txtPTokenTime.Text ="TokTime: "+ dt.Rows[0]["TOKTM"].ToString();
+                            txtPreTokenTime.Text = "PreTokTime: " + dt.Rows[0]["PRETOKTM"].ToString();
+                            txtPTokenTime.Text = "TokTime: " + dt.Rows[0]["TOKTM"].ToString();
                             txtPGrossTime.Text = "GrossTm: " + dt.Rows[0]["GRTM"].ToString();
                             txtPTareTime.Text = "TareTime: " + dt.Rows[0]["TRTM"].ToString();
 
@@ -324,7 +362,7 @@ GR_INDNO,
 GR_CATEG,
 VARGROUP.NAME AS CATEGNAME,
 GR_VAR,
-VR_NAME,
+GlobalVariety.name VR_NAME,
 GR_MODE,
 MD_NAME,
 MD_GROUP,
@@ -347,6 +385,10 @@ GR_TR_MAKE,
 GR_VAR_C_CODE,
 CL_NAME,
 GR_KACHA_NO,
+GR_PTK_NO,
+GR_MANUAL_TK_NO,
+GR_YARD_LINE,
+GR_PTK_DATE_TIME,
 GR_FACT_VEH_NO,
 GR_FIMG,
 GR_BIMG,
@@ -359,6 +401,7 @@ GR_DATE_TIME
       , GR_QTY
       , Format(GR_DATE_TIME, 'dd-MM-yyyy HH:mm')GROSSTM
 ,Format(GR_T_DATE_TIME, 'dd-MM-yyyy HH:mm')TOKTM
+      ,Format(GR_PTK_DATE_TIME, 'dd-MM-yyyy HH:mm')PRETOKTM
 ,GR_DATE_TIME
 ,ISNULL(G_STATE, 0)G_STATE
 ,ISNULL(C_JOONA, 0)C_JOONA
@@ -373,7 +416,7 @@ LEFT OUTER JOIN VIB_VILLAGE ON V_CODE = GR_VILL
 LEFT OUTER JOIN VIB_GROWER ON G_VILL = GR_VILL AND G_CODE = VIB_GROSS.GR_GROWR
 LEFT OUTER JOIN VIB_MODES ON VIB_MODES.MD_CODE = VIB_GROSS.GR_MODE
 LEFT OUTER JOIN VARGROUP ON VARGROUP.CODE = GR_CATEG
-LEFT OUTER JOIN VIB_VARIETY ON VIB_VARIETY.VR_CODE = GR_VAR
+LEFT OUTER JOIN GlobalVariety ON GlobalVariety.code = GR_VAR
 LEFT OUTER JOIN CropCondition ON CropCondition.CODE = GR_QUALITY
 LEFT OUTER JOIN VIB_CLERK ON VIB_CLERK.CL_CODE = GR_VAR_C_CODE
 LEFT OUTER JOIN Cane_type ON Cane_type.CANE_TYPE_CD = VIB_GROSS.GR_RP
@@ -395,11 +438,16 @@ where gr_indno= " + txtIndNo.Text.Trim();
                         txtVarietyName.Text = dt.Rows[0]["vr_name"].ToString();
                         CmbCaneCategory.Text = dt.Rows[0]["CATEGNAME"].ToString();
                         txtBillNo.Text = dt.Rows[0]["GR_CARD_NO"].ToString();
-                        txtHologramNo.Text = dt.Rows[0]["gr_KACHA_NO"].ToString();
+                        txtHologramNo.Text = dt.Rows[0]["GR_PTK_NO"].ToString();
+                        if (txtHologramNo.Text.Trim().Length == 0)
+                            txtHologramNo.Text = dt.Rows[0]["gr_KACHA_NO"].ToString();
+                        txtPurchaseMetalTokenNo.Text = dt.Rows[0]["GR_MANUAL_TK_NO"].ToString();
+                        txtPurchaseYardLineNo.Text = dt.Rows[0]["GR_YARD_LINE"].ToString();
                         txtTrollyNo.Text = dt.Rows[0]["gr_TROLLEY"].ToString();
                         txtTokenNo.Text = dt.Rows[0]["gr_TOKen"].ToString();
                         txtShift.Text = dt.Rows[0]["gr_SHIFT"].ToString();
 
+                        txtPreTokenTime.Text = "PreTokTime: " + dt.Rows[0]["PRETOKTM"].ToString();
                         txtPTokenTime.Text = "TokTime: " + dt.Rows[0]["TOKTM"].ToString();
                         txtPGrossTime.Text = "GrossTm: " + dt.Rows[0]["GROSSTM"].ToString();
                         txtPTareTime.Text = "";
@@ -477,7 +525,7 @@ TK_INDNO,
 TK_CATEG,
 VARGROUP.NAME AS CATEGNAME,
 TK_VAR,
-VR_NAME,
+GlobalVariety.name VR_NAME,
 TK_MODE,
 MD_NAME,
 MD_GROUP,
@@ -499,7 +547,10 @@ TK_TR_NO,
 TK_TR_MAKE,
 TK_VAR_C_CODE,
 CL_NAME,
-TK_KACHA_NO,
+TK_PTK_NO,
+TK_MANUAL_TK_NO,
+TK_YARD_LINE,
+TK_PTK_DATE_TIME,
 TK_FACT_VEH_NO,
 TK_FIMG,
 TK_BIMG,
@@ -509,13 +560,14 @@ TK_DATE_TIME
 ,MD_MIN_GR AS md_min_Gr
 ,tk_cn_cd
 ,Format(TK_DATE_TIME, 'dd-MM-yyyy HH:mm')TOKTM
+,Format(TK_PTK_DATE_TIME, 'dd-MM-yyyy HH:mm')PRETOKTM
 ,c_name
 FROM   VIB_TOKEN
 LEFT OUTER JOIN VIB_VILLAGE ON V_CODE = TK_VILL
 LEFT OUTER JOIN VIB_GROWER ON G_VILL = TK_VILL AND G_CODE = VIB_TOKEN.TK_GROWER
 LEFT OUTER JOIN VIB_MODES ON VIB_MODES.MD_CODE = VIB_TOKEN.TK_MODE
 LEFT OUTER JOIN VARGROUP ON VARGROUP.CODE = TK_CATEG
-LEFT OUTER JOIN VIB_VARIETY ON VIB_VARIETY.VR_CODE = TK_VAR
+LEFT OUTER JOIN GlobalVariety ON GlobalVariety.code = TK_VAR
 LEFT OUTER JOIN CropCondition ON CropCondition.CODE = TK_QUALITY
 LEFT OUTER JOIN VIB_CLERK ON VIB_CLERK.CL_CODE = TK_VAR_C_CODE
 LEFT OUTER JOIN Cane_type ON Cane_type.CANE_TYPE_CD = VIB_TOKEN.TK_RP
@@ -537,8 +589,12 @@ WHERE VIB_TOKEN.TK_INDNO= " + txtIndNo.Text.Trim();
                         txtVarietyName.Text = dt.Rows[0]["vr_name"].ToString();
                         CmbCaneCategory.Text = dt.Rows[0]["CATEGNAME"].ToString();
                         txtBillNo.Text = dt.Rows[0]["TK_CARD_NO"].ToString();
-                        txtHologramNo.Text = dt.Rows[0]["TK_KACHA_NO"].ToString();
+                        txtHologramNo.Text = dt.Rows[0]["TK_PTK_NO"].ToString();
+                        //if (txtHologramNo.Text.Trim().Length == 0)
+                        txtPurchaseMetalTokenNo.Text = dt.Rows[0]["TK_MANUAL_TK_NO"].ToString();
+                        txtPurchaseYardLineNo.Text = dt.Rows[0]["TK_YARD_LINE"].ToString();
                         txtTrollyNo.Text = dt.Rows[0]["TK_TROLLEY"].ToString();
+                        txtPreTokenTime.Text = "PreTokTime: " + dt.Rows[0]["PRETOKTM"].ToString();
                         txtPTokenTime.Text = "TokTime: " + dt.Rows[0]["TOKTM"].ToString();
                         txtPGrossTime.Text = "";
                         txtPTareTime.Text = "";
@@ -607,7 +663,7 @@ TK_INDNO,
 TK_CATEG,
 VARGROUP.NAME AS CATEGNAME,
 TK_VAR,
-VR_NAME,
+GlobalVariety.name VR_NAME,
 TK_MODE,
 MD_NAME,
 MD_GROUP,
@@ -629,7 +685,6 @@ TK_TR_NO,
 TK_TR_MAKE,
 TK_VAR_C_CODE,
 CL_NAME,
-TK_KACHA_NO,
 TK_FACT_VEH_NO,
 TK_FIMG,
 TK_BIMG,
@@ -641,7 +696,7 @@ LEFT OUTER JOIN VIB_VILLAGE ON V_CODE=TK_VILL
 LEFT OUTER JOIN VIB_GROWER ON G_VILL=TK_VILL AND G_CODE= vib_overweight.TK_GROWER
 LEFT OUTER JOIN VIB_MODES ON VIB_MODES.MD_CODE=vib_overweight.TK_MODE
 LEFT OUTER JOIN VARGROUP ON VARGROUP.CODE=TK_CATEG
-LEFT OUTER JOIN VIB_VARIETY ON VIB_VARIETY.VR_CODE=TK_VAR
+LEFT OUTER JOIN GlobalVariety ON GlobalVariety.code=TK_VAR
 LEFT OUTER JOIN CropCondition ON CropCondition.CODE=TK_QUALITY
 LEFT OUTER JOIN VIB_CLERK ON VIB_CLERK.CL_CODE=TK_VAR_C_CODE
 LEFT OUTER JOIN Cane_type ON Cane_type.CANE_TYPE_CD=vib_overweight.TK_RP
@@ -663,7 +718,8 @@ WHERE vib_overweight.TK_INDNO= " + txtIndNo.Text.Trim();
                             txtVarietyName.Text = dt.Rows[0]["vr_name"].ToString();
                             CmbCaneCategory.Text = dt.Rows[0]["CATEGNAME"].ToString();
                             txtBillNo.Text = dt.Rows[0]["TK_CARD_NO"].ToString();
-                            txtHologramNo.Text = dt.Rows[0]["TK_KACHA_NO"].ToString();
+                            txtPurchaseMetalTokenNo.Text = dt.Rows[0]["TK_MANUAL_TK_NO"].ToString();
+                            txtPurchaseYardLineNo.Text = dt.Rows[0]["TK_YARD_LINE"].ToString();
                             txtTrollyNo.Text = dt.Rows[0]["TK_TROLLEY"].ToString();
                             if (GWControl.FACTORY_CODE == 50)
                             {
@@ -671,6 +727,7 @@ WHERE vib_overweight.TK_INDNO= " + txtIndNo.Text.Trim();
                                 txtBillNo.Text= dt.Rows[0]["TK_SLIPNO"].ToString(); 
                             }
                             txtPTokenTime.Text = "TokTime: " + dt.Rows[0]["TK_DATE_TIME"].ToString();
+                            txtPreTokenTime.Text = "";
                             txtPGrossTime.Text = "OWTime: " + dt.Rows[0]["TK_GRTIME"].ToString();
                             txtPTareTime.Text = "";
                             txtTokenNo.Text = dt.Rows[0]["TK_NO"].ToString();
@@ -740,6 +797,157 @@ WHERE vib_overweight.TK_INDNO= " + txtIndNo.Text.Trim();
         private void btn_cardpunch_Click(object sender, EventArgs e)
         {
             CardRead();
+        }
+
+        private void ShowMillPurIdentityControls()
+        {
+            label16.Text = "Temp Token No :";
+
+            txtHologramNo.Visible = true;
+            label16.Visible = true;
+            txtPurchaseMetalTokenNo.Visible = true;
+            labelPurchaseMetalToken.Visible = true;
+            txtPurchaseYardLineNo.Visible = true;
+            labelPurchaseYardLine.Visible = true;
+
+        }
+
+        private void LoadMillPurPreTokenFallback(string grossSlipNo, string tokenNo, string indentNo)
+        {
+            if (IsMillPurIdentityPopulated())
+                return;
+
+            string where = "";
+            if (!string.IsNullOrWhiteSpace(grossSlipNo))
+                where = "GR_NO = " + grossSlipNo;
+            else if (!string.IsNullOrWhiteSpace(indentNo))
+                where = "GR_INDNO = " + indentNo;
+
+            if (!string.IsNullOrWhiteSpace(where))
+            {
+                DataTable gross = OracleDb.get_Table(
+                    "SELECT TOP 1 GR_PTK_NO, GR_MANUAL_TK_NO, GR_YARD_LINE FROM dbo.GROSS WHERE " + where,
+                    Constr.constr);
+                if (gross.Rows.Count > 0)
+                    ApplyMillPurIdentity(gross.Rows[0], "GR_PTK_NO", "GR_MANUAL_TK_NO", "GR_YARD_LINE");
+            }
+
+            if (IsMillPurIdentityPopulated())
+                return;
+
+            if (!string.IsNullOrWhiteSpace(tokenNo))
+            {
+                DataTable token = OracleDb.get_Table(
+                    "SELECT TOP 1 TK_PTK_NO, TK_MANUAL_TK_NO, TK_YARD_LINE FROM dbo.TOKEN WHERE TK_NO = " + tokenNo,
+                    Constr.constr);
+                if (token.Rows.Count > 0)
+                    ApplyMillPurIdentity(token.Rows[0], "TK_PTK_NO", "TK_MANUAL_TK_NO", "TK_YARD_LINE");
+            }
+        }
+
+        private void ApplyMillPurIdentity(DataRow row, string preTokenColumn, string metalTokenColumn, string yardLineColumn)
+        {
+            string preTokenNo = row[preTokenColumn].ToString();
+            string metalTokenNo = row[metalTokenColumn].ToString();
+            string yardLineNo = row[yardLineColumn].ToString();
+
+            decimal value;
+            if (IsZeroOrBlank(txtHologramNo.Text) && decimal.TryParse(preTokenNo, out value) && value > 0)
+                txtHologramNo.Text = preTokenNo;
+            if (decimal.TryParse(txtPurchaseMetalTokenNo.Text, out value) && value <= 0
+                && decimal.TryParse(metalTokenNo, out value) && value > 0)
+                txtPurchaseMetalTokenNo.Text = metalTokenNo;
+            if (decimal.TryParse(txtPurchaseYardLineNo.Text, out value) && value <= 0
+                && decimal.TryParse(yardLineNo, out value) && value > 0)
+                txtPurchaseYardLineNo.Text = yardLineNo;
+        }
+
+        private bool IsMillPurIdentityPopulated()
+        {
+            decimal metalTokenNo;
+            decimal yardLineNo;
+            decimal.TryParse(txtPurchaseMetalTokenNo.Text, out metalTokenNo);
+            decimal.TryParse(txtPurchaseYardLineNo.Text, out yardLineNo);
+            return metalTokenNo > 0 && yardLineNo > 0 && !IsZeroOrBlank(txtHologramNo.Text);
+        }
+
+        private static bool IsZeroOrBlank(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                return true;
+
+            decimal number;
+            return decimal.TryParse(value, out number) && number <= 0;
+        }
+
+        private bool LoadPreToken()
+        {
+            decimal indentNo;
+            if (!decimal.TryParse(txtIndNo.Text.Trim(), out indentNo))
+                return false;
+
+            const string query = @"SELECT p.PTK_NO, p.PTK_VILL, v.V_NAME, p.PTK_GROWER,
+                g.G_NAME, g.G_FATHER, p.PTK_MODE, m.MD_NAME, p.PTK_VAR, vr.name VR_NAME,
+                vg.NAME AS CATEGNAME, p.PTK_TROLLEY, p.PTK_CN_CD, c.C_NAME,
+                cc.NAME AS CONDITIONNAME, p.PTK_RP, ct.CANE_TYPE_NAME AS RPNAME,
+                p.PTK_INDDT, p.PTK_DATE_TIME, p.PTK_MANUAL_TK_NO, p.PTK_YARD_LINE
+                FROM dbo.PreToken p
+                LEFT JOIN VIB_VILLAGE v ON v.V_CODE = p.PTK_VILL
+                LEFT JOIN VIB_GROWER g ON g.G_VILL = p.PTK_VILL AND g.G_CODE = p.PTK_GROWER
+                LEFT JOIN VIB_MODES m ON m.MD_CODE = p.PTK_MODE
+                LEFT JOIN VARGROUP vg ON vg.CODE = p.PTK_CATEG
+                LEFT JOIN GlobalVariety vr ON vr.code = p.PTK_VAR
+                LEFT JOIN CropCondition cc ON cc.CODE = p.PTK_QUALITY
+                LEFT JOIN Cane_type ct ON ct.CANE_TYPE_CD = p.PTK_RP
+                LEFT JOIN VIB_Centre c ON c.C_CODE = p.PTK_CN_CD
+                WHERE p.PTK_INDNO = @indentNo AND ISNULL(p.PTK_DELETE, 0) = 0";
+
+            DataTable data = new DataTable();
+            using (SqlConnection connection = new SqlConnection(Constr.constr))
+            using (SqlCommand command = new SqlCommand(query, connection))
+            using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+            {
+                SqlParameter indent = command.Parameters.Add("@indentNo", SqlDbType.Decimal);
+                indent.Precision = 13;
+                indent.Scale = 0;
+                indent.Value = indentNo;
+                adapter.Fill(data);
+            }
+
+            if (data.Rows.Count == 0)
+                return false;
+            if (data.Rows.Count != 1)
+                throw new InvalidOperationException("Multiple pre-tokens found for this indent.");
+
+            DataRow row = data.Rows[0];
+            txtIndent.Text = txtIndNo.Text.Trim();
+            txtVillCode.Text = row["PTK_VILL"].ToString();
+            txtVillName.Text = row["V_NAME"].ToString();
+            txtGrowerCode.Text = row["PTK_GROWER"].ToString();
+            txtGrowerName.Text = row["G_NAME"].ToString();
+            txtSoHo.Text = row["G_FATHER"].ToString();
+            txtModeOfSupp.Text = row["PTK_MODE"].ToString();
+            txtSuppName.Text = row["MD_NAME"].ToString();
+            txtVarietyCode.Text = row["PTK_VAR"].ToString();
+            txtVarietyName.Text = row["VR_NAME"].ToString();
+            CmbCaneCategory.Text = row["CATEGNAME"].ToString();
+            txtTrollyNo.Text = row["PTK_TROLLEY"].ToString();
+            txtTokenNo.Text = row["PTK_NO"].ToString();
+            txtHologramNo.Text = row["PTK_NO"].ToString();
+            txtPurchaseMetalTokenNo.Text = row["PTK_MANUAL_TK_NO"].ToString();
+            txtPurchaseYardLineNo.Text = row["PTK_YARD_LINE"].ToString();
+            txtCenterCode.Text = row["PTK_CN_CD"].ToString();
+            txtCenterName.Text = row["C_NAME"].ToString();
+            CmbCaneQuality.Text = row["CONDITIONNAME"].ToString();
+            txtPlantID.Text = row["PTK_RP"].ToString();
+            txtPlantName.Text = row["RPNAME"].ToString();
+            dtpD.Value = Convert.ToDateTime(row["PTK_INDDT"]);
+            txtPreTokenTime.Text = "PreTokTime: " + Convert.ToDateTime(row["PTK_DATE_TIME"]).ToString("dd-MM-yyyy HH:mm");
+            txtPTokenTime.Text = "";
+            txtPGrossTime.Text = "";
+            txtPTareTime.Text = "";
+            panel9.Visible = false;
+            return true;
         }
 
         void CardRead()

@@ -41,20 +41,32 @@ namespace VibrantLib.Classes
         #endregion
 
 
-        public bool UpdateMode(string MdCode,string MdName,string MinGrWt,string MaxGrWt,string MinTrWt,string MaxTrWt,string MinNetWt,string MaxNetWt)
+        public bool UpdateMode(string MdCode,string MdName,string MinGrWt,string MaxGrWt,string MinTrWt,string MaxTrWt,string MinNetWt,string MaxNetWt, decimal GrossDeductionPercent)
         {
-            bool flag = false;          
-            string query = "Update Vib_Modes Set Md_Name='"+ MdName + "',MD_MIN_GR='" + MinGrWt + "',MD_MAX_GROSS='" + MaxGrWt + "',MD_MIN_TARE='" + MinTrWt + "',MD_MAX_TARE_LIMIT='" + MaxTrWt + "',MD_MIN_NT='" + MinNetWt + "',MD_MAX_NT='"+MaxNetWt+"'  Where Md_Code='" + MdCode + "'";
-            int count = Convert.ToInt32(oracle.OracleDb.ExecuteNonQuery(query, Constr.constr));
-            if (count > 0)
+            const string query = @"UPDATE Vib_Modes SET Md_Name=@name, MD_MIN_GR=@minGross,
+                MD_MAX_GROSS=@maxGross, MD_MIN_TARE=@minTare, MD_MAX_TARE_LIMIT=@maxTare,
+                MD_MIN_NT=@minNet, MD_MAX_NT=@maxNet, MD_GR_DEDUCT_PER=@grossDeduction
+                WHERE Md_Code=@code";
+            using (SqlConnection connection = new SqlConnection(Constr.constr))
+            using (SqlCommand command = new SqlCommand(query, connection))
             {
-                flag = true;
+                command.Parameters.AddWithValue("@name", MdName);
+                command.Parameters.AddWithValue("@minGross", MinGrWt);
+                command.Parameters.AddWithValue("@maxGross", MaxGrWt);
+                command.Parameters.AddWithValue("@minTare", MinTrWt);
+                command.Parameters.AddWithValue("@maxTare", MaxTrWt);
+                command.Parameters.AddWithValue("@minNet", MinNetWt);
+                command.Parameters.AddWithValue("@maxNet", MaxNetWt);
+                command.Parameters.AddWithValue("@code", MdCode);
+                SqlParameter deduction = command.Parameters.Add("@grossDeduction", SqlDbType.Decimal);
+                deduction.Precision = 5;
+                deduction.Scale = 2;
+                deduction.Value = GrossDeductionPercent;
+                connection.Open();
+                if (GWControl.DBQUERY_LOG == 1)
+                    oracle.OracleDb.LogQuery("UpdateMode", "ModeMasterCla", query);
+                return command.ExecuteNonQuery() > 0;
             }
-            else
-            {
-                flag = false;
-            }
-            return flag;
         }
         public bool InsertVibLog(string L_CODE1, string L_CODE2, string L_TABLE, string L_Column, string L_OLD_VALUE, string L_NEW_VALUE, string AppBy = "0", string Remark = " ")
         {
@@ -73,7 +85,7 @@ namespace VibrantLib.Classes
         }
         public DataRow getModeName(string Code)
         {
-            string q = @"Select Md_Code,Md_Name,MD_MIN_GR,MD_MAX_GROSS,MD_MIN_TARE,MD_MAX_TARE_LIMIT,MD_MIN_NT,Md_Max_Nt from VIB_MODES where md_code=" + Code + "";
+            string q = @"Select Md_Code,Md_Name,MD_MIN_GR,MD_MAX_GROSS,MD_MIN_TARE,MD_MAX_TARE_LIMIT,MD_MIN_NT,Md_Max_Nt,MD_GR_DEDUCT_PER from VIB_MODES where md_code=" + Code + "";
             return oracle.OracleDb.get_DataRow(q, Constr.constr);
         }
         public DataTable getMode(string Code)

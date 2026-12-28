@@ -1,0 +1,45 @@
+
+
+
+            2026-2027    41                               2026-2027     41
+  100004206200           26/11/2026           100004206200            26/11/2026
+ 1105            RAGHUVIR SINGH                1105           RAGHUVIR SINGH
+    BODH RAJ                                     BODH RAJ
+ 1001 ABDULLAPUR           COPB92             1001 ABDULLAPUR          COPB92
+
+   20174632624                                   20174632624
+   STATE BANK OF INDIA                           STATE BANK OF INDIA 
+   NEFT NODAL BRANCH PG        1.78              NEFT NODAL BRANCH PG       1.78
+                               1.40                                         1.40
+  43                           0.38             43                          0.38
+  26-11-2026 19:16:59          0.00             26-11-2026 19:16:59         0.00
+  0                            0.38             0                           0.38
+
+
+
+   m_rate                    m_rate              m_rate                   m_rate
+
+   m_amount_m                m_amount_m          m_amount_m               m_amount_m
+
+   m_loan_ded                m_loan_ded          m_loan_ded               m_loan_ded
+
+   m_payble                  m_payble            m_payble                 m_payble
+
+  line1Str                                      line1Str
+  line2Str                                      line2Str
+  line3Str                                      line3Str
+  line4Str                                      line4Str   
+
+
+
+
+
+                                                
+
+
+
+
+
+
+
+

@@ -599,6 +599,18 @@ namespace VibrantLib.Classes.Weighment
 
         public DataTable GetTokenDetail1(string TokenNo)
         {
+            return GetTokenDetail1(TokenNo, false);
+        }
+
+        public DataTable GetTokenDetailForPurchaseGross(string TokenNo)
+        {
+            return GetTokenDetail1(TokenNo, true);
+        }
+
+        private DataTable GetTokenDetail1(string TokenNo, bool purchaseGross)
+        {
+            string tokenFields = "VIB_TOKEN.TK_MANUAL_TK_NO, VIB_TOKEN.TK_YARD_LINE, VIB_TOKEN.TK_PTK_NO,"
+                + " VIB_MODES.MD_GR_DEDUCT_PER,";
             string Query = @"SELECT 
             TK_NO, 
             TK_VILL,
@@ -610,7 +622,7 @@ namespace VibrantLib.Classes.Weighment
             TK_CATEG,
             VARGROUP.NAME AS CATEGNAME,
             TK_VAR,
-            VR_NAME,
+            GlobalVariety.name VR_NAME,
             TK_MODE,
             MD_NAME,
             MD_GROUP,
@@ -631,20 +643,19 @@ namespace VibrantLib.Classes.Weighment
             TK_TR_NO,   
             TK_TR_MAKE,
             TK_VAR_C_CODE,
-            CL_NAME,
-            TK_KACHA_NO,
+            CL_NAME, " + tokenFields + @"
             TK_FACT_VEH_NO,
             TK_FIMG,
             TK_BIMG,
             TK_DATE_TIME
             ,MD_MAX_GROSS AS md_maxqty
-            ,MD_MIN_GR AS md_min_Gr ,MD_SEQ_FREE,G_UNIQUE_CODE
+            ,MD_MIN_GR AS md_min_Gr ,MD_SEQ_FREE,G_UNIQUE_CODE,TK_PTK_DATE_TIME
             FROM   VIB_TOKEN
             LEFT OUTER JOIN VIB_VILLAGE ON V_CODE=TK_VILL
             LEFT OUTER JOIN VIB_GROWER ON G_VILL=TK_VILL AND G_CODE= VIB_TOKEN.TK_GROWER
             LEFT OUTER JOIN VIB_MODES ON VIB_MODES.MD_CODE=VIB_TOKEN.TK_MODE
             LEFT OUTER JOIN VARGROUP ON VARGROUP.CODE=TK_CATEG
-            LEFT OUTER JOIN VIB_VARIETY ON VIB_VARIETY.VR_CODE=TK_VAR
+            LEFT OUTER JOIN GlobalVariety ON GlobalVariety.code=TK_VAR
             LEFT OUTER JOIN CropCondition ON CropCondition.CODE=TK_QUALITY
             LEFT OUTER JOIN VIB_CLERK ON VIB_CLERK.CL_CODE=TK_VAR_C_CODE
             LEFT OUTER JOIN Cane_type ON Cane_type.CANE_TYPE_CD=VIB_TOKEN.TK_RP
@@ -687,7 +698,9 @@ namespace VibrantLib.Classes.Weighment
             TK_TR_MAKE,
             TK_VAR_C_CODE,
             CL_NAME,
-            TK_KACHA_NO,
+            TK_MANUAL_TK_NO,
+            TK_YARD_LINE,
+            TK_PTK_NO,
             TK_FACT_VEH_NO,
             TK_FIMG,
             TK_BIMG,
@@ -785,7 +798,7 @@ namespace VibrantLib.Classes.Weighment
 
         public int CheckManualTokenNoInTGT(string MToken)
         {
-            string Query = "SELECT  1 FROM VIB_TOKEN WHERE TK_KACHA_NO = " + MToken;
+            string Query = "SELECT  1 FROM VIB_TOKEN WHERE TK_MANUAL_TK_NO = " + MToken;
             string val = oracle.OracleDb.get_String(Query, Constr.constr);
             if (val == "1")
             {
@@ -833,7 +846,7 @@ namespace VibrantLib.Classes.Weighment
 
         public int CheckManualTokenNoInTGT_Gola(string MToken,string TokenNo)
         {
-            string Query = "SELECT  1 FROM VIB_TOKEN WHERE TK_KACHA_NO = " + MToken;
+            string Query = "SELECT  1 FROM VIB_TOKEN WHERE TK_MANUAL_TK_NO = " + MToken;
             string val = oracle.OracleDb.get_String(Query, Constr.constr);
             if (val == "1")
             {

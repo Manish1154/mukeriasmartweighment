@@ -4,17 +4,15 @@ using sql_san;
 using System;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.IO.Ports;
 using System.Text;
 using System.Threading;
-using System.Web;
 using System.Windows.Forms;
 using VibrantLib.Classes;
 using VibrantLib.Classes.oracle;
 using VibrantLib.Speech;
 using CaneDevelopment.Weighments.Other;
-using System.Collections.Generic;
-using AlarmCSharpDemo;
 
 namespace CaneDevelopment.Weighment
 {
@@ -24,6 +22,7 @@ namespace CaneDevelopment.Weighment
 
         #region Object Creation
         VibrantLib.Classes.Weighment.PurTokenCaneWt Token = new VibrantLib.Classes.Weighment.PurTokenCaneWt();
+        VibrantLib.Classes.Weighment.PreTokenData preToken = new VibrantLib.Classes.Weighment.PreTokenData();
         VibrantLib.Classes.Weighment.TGT tgt = new VibrantLib.Classes.Weighment.TGT();
         VibrantLib.Classes.Weighment.SetDate setd = new VibrantLib.Classes.Weighment.SetDate();
         VibrantLib.Classes.Payment.CashPayment.BorderRate Bo = new VibrantLib.Classes.Payment.CashPayment.BorderRate();
@@ -40,7 +39,6 @@ namespace CaneDevelopment.Weighment
         public static SerialPort Port1 = new SerialPort();
         Speaker speaker = new Speaker();
         public static SerialPort port = new SerialPort("COM1", 9600, Parity.None, 8, StopBits.One);
-        VibrantLib.Server.Command cmd = new VibrantLib.Server.Command();
         DigitizerType digitizer = new DigitizerType();
         #endregion
 
@@ -54,7 +52,9 @@ namespace CaneDevelopment.Weighment
         public static int ModeGroup = 0;
         public static int G_STATE = 0;
         string FImagName = " ", BImagName = " "; string InsKatta = ""; string SpkKatta = "";
-        int KACHA_NO_UPDATE = 0;
+        int loadedPreTokenNo = 0;
+        int? loadedGrowerCode;
+        byte[] loadedPreTokenVersion;
         int timer1willstart = 1, Retry = 0;
         string CardNo = "";
         bool card = false;
@@ -64,82 +64,16 @@ namespace CaneDevelopment.Weighment
         public static bool ReadWeightflg = false;
         #endregion
 
-        #region Camera Code
-        AlarmDemo anpr = new AlarmDemo();
-        List<string> Clist = new List<string>();
-        private Int32 m_lRealHandle1 = -1;
-        private Int32 m_lRealHandle2 = -1;
-        private uint iLastErr = 0;
-        private void RealPlayWnd_DoubleClick(object sender, EventArgs e)
-        {
-            PictureBox p = (PictureBox)sender;
-            //  MessageBox.Show(p.Tag.ToString());
-            CameraPopup pop = new CameraPopup(p.Tag.ToString());
-            pop.ShowDialog();
-        }
+        private VlcCamera.Connection frontCamera;
+        private VlcCamera.Connection backCamera;
 
-        void PlayCamera1(string AnprUser)
+        private void cameraStatusTimer_Tick(object sender, EventArgs e)
         {
-
-            CHCNetSDK.NET_DVR_PREVIEWINFO lpPreviewInfo = new CHCNetSDK.NET_DVR_PREVIEWINFO();
-            lpPreviewInfo.hPlayWnd = RealPlayWnd1.Handle;//Ô¤ÀÀ´°¿Ú
-            lpPreviewInfo.lChannel = 1;//Ô¤teÀÀµÄÉè±¸Í¨µÀ
-            lpPreviewInfo.dwStreamType = 0;//ÂëÁ÷ÀàÐÍ£º0-Ö÷ÂëÁ÷£¬1-×ÓÂëÁ÷£¬2-ÂëÁ÷3£¬3-ÂëÁ÷4£¬ÒÔ´ËÀàÍÆ
-            lpPreviewInfo.dwLinkMode = 0;//Á¬½Ó·½Ê½£º0- TCP·½Ê½£¬1- UDP·½Ê½£¬2- ¶à²¥·½Ê½£¬3- RTP·½Ê½£¬4-RTP/RTSP£¬5-RSTP/HTTP 
-            lpPreviewInfo.bBlocked = true; //0- ·Ç×èÈûÈ¡Á÷£¬1- ×èÈûÈ¡Á÷
-            lpPreviewInfo.dwDisplayBufNum = 1; //²¥·Å¿â²¥·Å»º³åÇø×î´ó»º³åÖ¡Êý
-            lpPreviewInfo.byProtoType = 0;
-            lpPreviewInfo.byPreviewMode = 0;
-            //if (RealData1 == null)
-            //{
-            //    RealData1 = new CHCNetSDK.REALDATACALLBACK(RealDataCallBack);//Ô¤ÀÀÊµÊ±Á÷»Øµ÷º¯Êý
-            //}
-            IntPtr pUser = new IntPtr();//ÓÃ»§Êý¾Ý           
-            m_lRealHandle1 = CHCNetSDK.NET_DVR_RealPlay_V40(Convert.ToInt32(AnprUser), ref lpPreviewInfo, null, pUser);
-            if (m_lRealHandle1 < 0)
-            {
-                iLastErr = CHCNetSDK.NET_DVR_GetLastError();
-                string str = "NET_DVR_RealPlay_V40 failed, error code= " + iLastErr; //Ô¤ÀÀÊ§°Ü£¬Êä³ö´íÎóºÅ
-                MessageBox.Show(str);
-                return;
-            }
-            else
-            {
-                //Ô¤ÀÀ³É¹¦
-                // btnPreview.Text = "Stop Live View";
-            }
+            if (frontCamera != null)
+                frontCamera.Update();
+            if (backCamera != null)
+                backCamera.Update();
         }
-        void PlayCamera2(string AnprUser)
-        {
-            CHCNetSDK.NET_DVR_PREVIEWINFO lpPreviewInfo = new CHCNetSDK.NET_DVR_PREVIEWINFO();
-            lpPreviewInfo.hPlayWnd = RealPlayWnd2.Handle;//Ô¤ÀÀ´°¿Ú
-            lpPreviewInfo.lChannel = 1;//Ô¤teÀÀµÄÉè±¸Í¨µÀ
-            lpPreviewInfo.dwStreamType = 0;//ÂëÁ÷ÀàÐÍ£º0-Ö÷ÂëÁ÷£¬1-×ÓÂëÁ÷£¬2-ÂëÁ÷3£¬3-ÂëÁ÷4£¬ÒÔ´ËÀàÍÆ
-            lpPreviewInfo.dwLinkMode = 0;//Á¬½Ó·½Ê½£º0- TCP·½Ê½£¬1- UDP·½Ê½£¬2- ¶à²¥·½Ê½£¬3- RTP·½Ê½£¬4-RTP/RTSP£¬5-RSTP/HTTP 
-            lpPreviewInfo.bBlocked = true; //0- ·Ç×èÈûÈ¡Á÷£¬1- ×èÈûÈ¡Á÷
-            lpPreviewInfo.dwDisplayBufNum = 1; //²¥·Å¿â²¥·Å»º³åÇø×î´ó»º³åÖ¡Êý
-            lpPreviewInfo.byProtoType = 0;
-            lpPreviewInfo.byPreviewMode = 0;
-            //if (RealData1 == null)
-            //{
-            //    RealData1 = new CHCNetSDK.REALDATACALLBACK(RealDataCallBack);//Ô¤ÀÀÊµÊ±Á÷»Øµ÷º¯Êý
-            //}
-            IntPtr pUser = new IntPtr();//ÓÃ»§Êý¾Ý           
-            m_lRealHandle2 = CHCNetSDK.NET_DVR_RealPlay_V40(Convert.ToInt32(AnprUser), ref lpPreviewInfo, null, pUser);
-            if (m_lRealHandle2 < 0)
-            {
-                iLastErr = CHCNetSDK.NET_DVR_GetLastError();
-                string str = "NET_DVR_RealPlay_V40 failed, error code= " + iLastErr; //Ô¤ÀÀÊ§°Ü£¬Êä³ö´íÎóºÅ
-                MessageBox.Show(str);
-                return;
-            }
-            else
-            {
-                //Ô¤ÀÀ³É¹¦
-                // btnPreview.Text = "Stop Live View";
-            }
-        }
-        #endregion
 
         #region Main Code
         private void PurchaseTokenCaneWeighment_Load(object sender, EventArgs e)
@@ -164,10 +98,7 @@ namespace CaneDevelopment.Weighment
             san_form1.start();
             panel6.Visible = true;
             // setLastToken();
-            if (GWControl.KACHA_TOKEN_IMPLEMENT == 0)
-            {
-                txtManualTokenNo.Enabled = false;
-            }
+            txtManualTokenNo.Enabled = true;
             if (GWControl.FACTORY_VEHCLE_NO_IMPLEMENT == 0)
             {
                 txtFactoryVehcleNo.Enabled = false;
@@ -241,38 +172,21 @@ namespace CaneDevelopment.Weighment
                     this.BeginInvoke(new MethodInvoker(Close));
                     return;
                 }
-                RealPlayWnd1.Visible = false;
-                RealPlayWnd2.Visible = false;
+                axVLCPlugin21.Visible = false;
+                axVLCPlugin22.Visible = false;
                 string CMode = GWControl.KANTA_CAMERA_MODE.ToString();
                 int.TryParse(CMode, out CameraMode);
-                string AnprUser = "";
                 if (CameraMode == 1 || CameraMode == 3)
                 {
-                    string userid = GWControl.KANTA_CameraI_User.ToString();
-                    string password = GWControl.KANTA_CameraI_Pass.ToString();
-                    string ip = GWControl.KANTA_CameraI_IP.ToString();
-                    string K_PORT = "8000";
-                    RealPlayWnd1.Visible = true;
-                    // GB1.Text = K_KANTA_NAME.ToUpper();
-                    AnprUser = anpr.btnLogin_Click(ip, K_PORT, userid, password);
-                    if (AnprUser.Trim().Length > 0) PlayCamera1(AnprUser);
-                    RealPlayWnd1.Tag = ip + "~" + K_PORT + "~" + userid + "~" + password;
-                    RealPlayWnd1.DoubleClick += new EventHandler(RealPlayWnd_DoubleClick);
-                    if (AnprUser.Trim().Length > 0) Clist.Add(AnprUser);
+                    frontCamera = new VlcCamera.Connection(axVLCPlugin21, lblFrontCameraStatus, "FRONT",
+                        GWControl.VLCFRONT, GWControl.KANTA_CameraI_User, GWControl.KANTA_CameraI_Pass, GWControl.KANTA_CameraI_IP);
+                    frontCamera.Update();
                 }
                 if (CameraMode == 2 || CameraMode == 3)
                 {
-                    string userid = GWControl.KANTA_CameraII_User.ToString();
-                    string password = GWControl.KANTA_CameraII_Pass.ToString();
-                    string ip = GWControl.KANTA_CameraII_IP.ToString();
-                    string K_PORT = "8000";
-                    RealPlayWnd2.Visible = true;
-                    // GB1.Text = K_KANTA_NAME.ToUpper();
-                    AnprUser = anpr.btnLogin_Click(ip, K_PORT, userid, password);
-                    if (AnprUser.Trim().Length > 0) PlayCamera2(AnprUser);
-                    RealPlayWnd2.Tag = ip + "~" + K_PORT + "~" + userid + "~" + password;
-                    RealPlayWnd2.DoubleClick += new EventHandler(RealPlayWnd_DoubleClick);
-                    if (AnprUser.Trim().Length > 0) Clist.Add(AnprUser);
+                    backCamera = new VlcCamera.Connection(axVLCPlugin22, lblBackCameraStatus, "BACK",
+                        GWControl.VLCBACK, GWControl.KANTA_CameraII_User, GWControl.KANTA_CameraII_Pass, GWControl.KANTA_CameraII_IP);
+                    backCamera.Update();
                 }
 
             }
@@ -321,7 +235,16 @@ namespace CaneDevelopment.Weighment
             string cardnumber = smCard.getCardNumber(out IsConnected);
             if (CameraMode > 0)
             {
+                if (GWControl.FACTORY_CODE == 51)
+                {
+                    axVLCPlugin21.Size = new Size(285, 260);
+                    axVLCPlugin22.Size = new Size(285, 260);
+                    axVLCPlugin21.Location = new Point(729, 22);
+                    axVLCPlugin22.Location = new Point(729, 290);
+                }
                 Thread.Sleep(200);
+                cameraStatusTimer.Start();
+                cameraStatusTimer_Tick(this, EventArgs.Empty);
             }
             if (GWControl.UGC_IMPLEMENT == 1)
             {
@@ -345,7 +268,9 @@ namespace CaneDevelopment.Weighment
 
         private void btnProceed_Click(object sender, EventArgs e)
         {
-        RetryInsert:
+            bool issued = false;
+            Retry = 0;
+            RetryInsert:
             string Cno = "";
             if (validate())
             {
@@ -518,6 +443,7 @@ namespace CaneDevelopment.Weighment
                 catch (Exception ex)
                 {
                     MessageBox.Show(ex.ToString());
+                    return;
                 }
                 //}
 
@@ -547,120 +473,36 @@ namespace CaneDevelopment.Weighment
                 try
                 {
                     #region Image Save
-                    FImagName = " "; BImagName = " ";
-                    string WriteStr = txtIndent.Text;
                     if (Retry == 0)
                     {
+                        FImagName = " "; BImagName = " ";
+                        string imageTime = DateTime.Now.ToString("yyyyMMdd_HHmmss_fff");
+                        string imageError;
                         if (CameraMode == 1 || CameraMode == 3)
                         {
-                            FImagName = txtIndent.Text + "-" + dtpDate.Value.ToString("yyyyMMdd_HHmmss") + "TF.bmp";
-                            string msgerror = "";
-                            anpr.SaveToPicturesHikvision(m_lRealHandle1, FImagName, out msgerror);
-                            if (msgerror.Length == 0)
+                            FImagName = "WB_" + GWControl.KANTA_COUNTERNO + "_" + txtIndent.Text + "-" + imageTime + "TF.bmp";
+                            if (!VlcCamera.Capture(axVLCPlugin21, FImagName, "front", out imageError))
                             {
-                                msgerror = "";
-                                if (!cmd.CopyImageToServer(FImagName, out msgerror))
-                                {
-                                    MessageBox.Show(msgerror + " Image Not Coppied to server");
-                                    return;
-                                }
-                                if (msgerror.Trim().Length > 0)
-                                {
-                                    MessageBox.Show(msgerror + " IMAGE NOT COPPIED TO SERVER");
-                                }
+                                MessageBox.Show("Front image not saved or copied to server: " + imageError + "\nPurchase token issuance stopped.");
+                                return;
                             }
-                            else
-                            {
-                                MessageBox.Show(msgerror + " IMAGE NOT SAVED");
-                            }
+                            if (!string.IsNullOrWhiteSpace(imageError))
+                                MessageBox.Show(imageError + " IMAGE NOT COPIED TO SERVER");
                         }
                         if (CameraMode == 2 || CameraMode == 3)
                         {
-                            BImagName = txtIndent.Text + "-" + dtpDate.Value.ToString("yyyyMMdd_HHmmss") + "TB.bmp";
-                            string msgerror = "";
-                            anpr.SaveToPicturesHikvision(m_lRealHandle2, BImagName, out msgerror);
-                            if (msgerror.Length == 0)
+                            BImagName = "WB_" + GWControl.KANTA_COUNTERNO + "_" + txtIndent.Text + "-" + imageTime + "TB.bmp";
+                            if (!VlcCamera.Capture(axVLCPlugin22, BImagName, "back", out imageError))
                             {
-                                if (!cmd.CopyImageToServer(BImagName, out msgerror))
-                                {
-                                    MessageBox.Show(msgerror + " Image Not Coppied to server");
-                                    return;
-                                }
-                                if (msgerror.Trim().Length > 0)
-                                {
-                                    MessageBox.Show(msgerror + " IMAGE NOT COPPIED TO SERVER");
-                                }
+                                MessageBox.Show("Back image not saved or copied to server: " + imageError + "\nPurchase token issuance stopped.");
+                                return;
                             }
-                            else
-                            {
-                                MessageBox.Show(msgerror + " IMAGE NOT SAVED");
-                            }
+                            if (!string.IsNullOrWhiteSpace(imageError))
+                                MessageBox.Show(imageError + " IMAGE NOT COPIED TO SERVER");
                         }
                     }
                     #endregion                  
 
-                    //string Bad = "0";
-                    //if (CmbCaneQuality.Text.ToString().ToLower() == "bad")
-                    //{
-                    //    Bad = "1";
-                    //}
-                    string Bad = "0";
-                    string BadFlgdb = OracleDb.get_String("select BAD_FLG from CropCondition  WHERE CODE='" + CmbCaneQuality.SelectedValue.ToString() + "'", Constr.constr);
-                    if (BadFlgdb.Trim() == "1")
-                    {
-                        Bad = "1";
-                    }
-                    string _FactoryVehcleNo = txtFactoryVehcleNo.Text.ToString();
-                    string _ManualTokenNo = txtManualTokenNo.Text.ToString();
-                    string _TrolleyMake = CBTrolleyMake.Text.ToString();
-                    string _BindingFlag = txtBindingFlag.Text.ToString();
-                    string _DriverName = txtDriverName.Text.ToString();
-                    string _TrollyNo = txtTrollyNo.Text.ToString();
-                    string _Plant = txtPlantID.Text.ToString();
-                    string _VarietyCheckerCode = txtVarietyCheckerCode.Text.ToString();
-                    string _SubDelMode = "0";
-                    string _VarietySLIP = txtVarietySlip.Text.Trim();
-                    if (_VarietySLIP.Trim() == "")
-                    {
-                        _VarietySLIP = "0";
-                    }
-                    if (_FactoryVehcleNo.Trim() == "")
-                    {
-                        _FactoryVehcleNo = "0";
-                    }
-                    if (_ManualTokenNo.Trim() == "")
-                    {
-                        _ManualTokenNo = "0";
-                    }
-                    if (_TrolleyMake.Trim() == "")
-                    {
-                        _TrolleyMake = "0";
-                    }
-
-                    if (_BindingFlag.Trim() == "")
-                    {
-                        _BindingFlag = "0";
-                    }
-                    if (_DriverName.Trim() == "")
-                    {
-                        _DriverName = "0";
-                    }
-                    if (_TrollyNo.Trim() == "")
-                    {
-                        _TrollyNo = "0";
-                    }
-                    if (_Plant.Trim() == "")
-                    {
-                        _Plant = "0";
-                    }
-                    if (_VarietyCheckerCode.Length == 0)
-                    {
-                        _VarietyCheckerCode = " ";
-                    }
-                    if (GWControl.SubDelMode == 1)
-                    {
-                        _SubDelMode = cbSubMode.SelectedValue.ToString();
-                    }
                     DateTime CDate = VibrantLib.Classes.Constr.getDateTime();
                     dtpDate.Value = CDate;
                     txtShift.Text = GWControl.GetShift(CDate).ToString();
@@ -695,59 +537,6 @@ namespace CaneDevelopment.Weighment
                     {
                         MessageBox.Show("THIS INDENT ALREADY WEIGHTED ");
                         return;
-                    }
-                    if (!Token.CheckIndent(txtIndent.Text))
-                    {
-                        MessageBox.Show("THIS INDENT NOT FOUND(" + txtIndent.Text + ")");
-                        return;
-                    }
-                    int _MToken;
-                    int.TryParse(txtManualTokenNo.Text.Trim(), out _MToken);
-                    if (_MToken > 0)
-                    {
-                        int Status = Token.CheckManualTokenNoInTGT(txtManualTokenNo.Text.Trim());
-                        if (Status > 0)
-                        {
-                            string mgs = "";
-                            switch (Status)
-                            {
-                                case 1:
-                                    mgs = "MANUAL TOKEN NO IN TOKEN"; break;
-                                case 2:
-                                    mgs = "MANUAL TOKEN NO IN GROSS"; break;
-                                case 3:
-                                    mgs = "MANUAL TOKEN NO IN TARE"; break;
-                            }
-                            MessageBox.Show(mgs);
-                            return;
-                        }
-                        string Categ = "";
-                        if (txtct.Text == "0")
-                        {
-                            string _Categ = OracleDb.get_String("select VR_CATG from VIB_VARIETY where vr_code='" + txtVarietyCode.Text + "'", Constr.constr);
-                            Categ = _Categ;
-                            if (Categ.Length < 2)
-                            {
-                                Categ = Categ + "0";
-                            }
-                        }
-                        else
-                        {
-                            Categ = txtct.Text;
-                        }
-                        //Check in Token Master
-                        if (!Token.CheckManualTokenNo(txtManualTokenNo.Text.Trim(), txtModeOfSupp.Text.Trim(), Categ, ModeGroup))
-                        {
-                            MessageBox.Show("Manual Token NOT FOUND");
-                            return;
-                        }
-                    }
-                    if (GWControl.KACHA_TOKEN_IMPLEMENT == 6)
-                    {
-                        if (!CheckYardToken())
-                        {
-                            return;
-                        }
                     }
                     int _FnO;
                     int.TryParse(txtFactoryVehcleNo.Text.Trim(), out _FnO);
@@ -788,40 +577,11 @@ namespace CaneDevelopment.Weighment
                             return;
                         }
                     }
-                    if ( GWControl.VARIETY_SLIP_IMPLEMENT != 0)
-                    {
-                        if (txtVarietySlip.Text.Trim().Length == 0)
-                        {
-                            MessageBox.Show("Variety Slip Not Found");
-                            return;
-                        }
-                        int Status = Token.CheckVarietySlipinTGT(txtVarietySlip.Text.Trim());
-                        if (Status > 0)
-                        {
-                            string mgs = "";
-                            switch (Status)
-                            {
-                                case 1:
-                                    mgs = "Variety Slip NO IN TOKEN"; break;
-                                case 2:
-                                    mgs = "Variety Slip NO IN GROSS"; break;
-                                case 3:
-                                    mgs = "Variety Slip NO IN TARE"; break;
-                            }
-                            MessageBox.Show(mgs);                           
-                            txtVarietySlip.Focus();
-                            return;
-                        }
-                    }
-
-
-
-
                     #endregion                    
 
-                    string Result = Token.InsertToken(txtIndent.Text, GWControl.MILL_GATE_CODE.ToString(), txtCounterNo.Text, txtShift.Text, txtVillCode.Text, txtGrowerCode.Text,
-                                                    txtct.Text.Trim(), CmbCaneQuality.Text.Trim(), txtVarietyCode.Text, _TrollyNo, Cno, FImagName, BImagName,
-                                                     _Plant, Bad, dtpDate.Value, Constr.currentuser, txtModeOfSupp.Text, ModeGroup.ToString(), _DriverName, _BindingFlag, _TrolleyMake, _VarietyCheckerCode, _ManualTokenNo, _FactoryVehcleNo, TKTIME, txtGrowerName.Text, KACHA_NO_UPDATE, _SubDelMode, _VarietySLIP);
+                    string Result = preToken.IssuePurchaseToken(loadedPreTokenNo, loadedPreTokenVersion, Cno,
+                        Convert.ToInt32(txtCounterNo.Text), txtShift.Text, dtpDate.Value,
+                        Convert.ToInt32(TKTIME), Constr.currentuser, FImagName, BImagName);
                     if (Result.Length > 0)
                     {
                         int temp;
@@ -830,9 +590,9 @@ namespace CaneDevelopment.Weighment
                             MessageBox.Show("ERROR:" + Result.ToString());
                             return;
                         }
+                        issued = true;
                         txtTokenNo.Text = Result;
                         Retry = 0;
-                        KACHA_NO_UPDATE = 0;
                         speaker.Speak(@"WAV\token issued.wav");
                         //  setLastToken();
                         UpdateLastData();
@@ -853,8 +613,9 @@ namespace CaneDevelopment.Weighment
                         }
                         MessageBox.Show("This Token Successfully Issued  Token No is " + txtTokenNo.Text + " \n And Card Number is " + Cno);
                         txtIndent.Text = "";
+                        txtPreTokenNo.Text = "";
                         AllReset();
-                        txtIndent.Focus();
+                        txtPreTokenNo.Focus();
                         if (GWControl.ALLOW_PRINT_TOKEN == 1)
                         {
                             string Query = "SELECT * FROM VIEW_TOKEN_PRINT where tk_no=" + Result;
@@ -882,12 +643,27 @@ namespace CaneDevelopment.Weighment
                 catch (Exception ex)
                 {
                     string data = ex.Message;
-                    if (data.ToLower().Contains("unique") && Retry < 13)
+                    System.Data.SqlClient.SqlException sqlException = ex as System.Data.SqlClient.SqlException;
+                    if (!issued && sqlException != null && sqlException.Number == 50001)
+                    {
+                        loadedPreTokenNo = 0;
+                        loadedPreTokenVersion = null;
+                        txtIndent.Text = "";
+                        AllReset();
+                        txtPreTokenNo.Focus();
+                    }
+                    if (!issued && data.ToLower().Contains("unique") && Retry < 13)
                     {
                         Retry = Retry + 1;
                         goto RetryInsert;
                     }
-                    MessageBox.Show(ex.ToString());
+                    if (issued)
+                    {
+                        txtPreTokenNo.Text = "";
+                        AllReset();
+                        txtPreTokenNo.Focus();
+                    }
+                    MessageBox.Show((issued ? "Token was issued, but a subsequent operation failed: " : "") + ex.ToString());
                 }
             }
         }
@@ -902,518 +678,122 @@ namespace CaneDevelopment.Weighment
             lblLastGrowerName.Text = txtGrowerName.Text.ToString().ToUpper();
         }
 
-        private void txtIndent_Leave(object sender, EventArgs e)
+        private void txtPreTokenNo_TextChanged(object sender, EventArgs e)
         {
-            if (txtIndent.Text.Trim() == "")
-            {
-                return;
-            }
+            loadedPreTokenNo = 0;
+            loadedPreTokenVersion = null;
+            txtIndent.Text = "";
             AllReset();
-            if (!Token.CheckExistIndent(txtIndent.Text.Trim(), 1))
+            txtYardLineNo.Text = "";
+        }
+
+        private void txtPreTokenNo_Leave(object sender, EventArgs e)
+        {
+            if (txtPreTokenNo.Text.Trim().Length == 0)
+                return;
+
+            int number;
+            if (!int.TryParse(txtPreTokenNo.Text.Trim(), out number) || number < 1)
             {
-                MessageBox.Show("THIS INDENT ALREADY WEIGHTED ");
-                txtIndent.Text = "";
-                txtIndent.Focus();
+                MessageBox.Show("Invalid pre-token number");
+                txtPreTokenNo.Focus();
                 return;
             }
-            else
+            if (number == loadedPreTokenNo)
+                return;
+
+            try
             {
-
-                DataRow dt = Token.GetIssuedDetails(txtIndent.Text.Trim());
-                if (dt != null)
+                DataRow row = preToken.GetPreTokenForPurchase(number);
+                if (row == null)
                 {
-
-                    #region free purchy checking
-                    if (dt["IS_VILL"].ToString() == "0" || dt["IS_GROW"].ToString() == "0")
-                    {
-                        if (GWControl.FREE_PURCHY_IMPLEMENT == 1)
-                        {
-                            bool IsFreeDateValid = false;
-                            DateTime DtFree = Token.getFreeDate(dt["is_alt_cn"].ToString());
-                            if (GWControl.SEASONSTARTDATE.Date > DtFree.Date)
-                            {
-                                MessageBox.Show("Free Purchy Start Date {" + DtFree.Date.ToString("dd/MM/yyyy") + "} Should Be Greater Than Season Start Date {" + GWControl.SEASONSTARTDATE.ToString("dd/MM/yyyy") + "}");
-                                txtIndent.Text = "";
-                                txtIndent.Focus();
-                                return;
-                            }
-                            if (Convert.ToDateTime(dt["CruDate"].ToString()).Date >= DtFree.Date)
-                            { IsFreeDateValid = true; }
-                            if (!IsFreeDateValid)
-                            {
-                                MessageBox.Show("Free Purchy Start Date {" + DtFree.Date.ToString("dd/MM/yyyy") + "} Not Allow");
-                                txtIndent.Text = "";
-                                txtIndent.Focus();
-                                return;
-                            }
-                            txtVillCode.Enabled = true;
-                            if (GWControl.FREE_PURCHY_MODE_UPDATE == 1)
-                            {
-                                txtModeOfSupp.Enabled = true;
-                            }
-                            else
-                            {
-                                txtModeOfSupp.Enabled = false;
-                            }
-                            FreePur = 1;
-                        }
-                        else
-                        {
-                            MessageBox.Show("Free Purchy Not Allow");
-                            txtIndent.Text = "";
-                            txtIndent.Focus();
-                            return;
-                        }
-                    }
-                    else
-                    {
-                        FreePur = 0;
-                        txtVillCode.Enabled = false;
-                        txtModeOfSupp.Enabled = false;
-                    }
-                    #endregion
-
-                    label16.Visible = true;
-                    txtManualTokenNo.Visible = true;
-                    txtManualTokenNo.Text = "";
-                    if (dt["C_WMNT_GATE"].ToString() != "1")
-                    {
-                        //GWControl.SetData(33);
-                        //if (txtIndent.Text.Trim() != GWControl.ALLOW_INDENNO_GATE_WEIGHTMENT.ToString())
-                        if (!GWControl.getTRANS_BYPASS(2, txtIndent.Text.Trim()))
-                        {
-                            MessageBox.Show("Purchy Centre(" + dt["is_alt_cn"].ToString() + ") Not Allow For Gate");
-                            txtIndent.Text = "";
-                            txtIndent.Focus();
-                            return;
-                        }
-                    }
-                    if (!gro.CheckVillage(dt["IS_VILL"].ToString()))
-                    {
-                        if (FreePur == 0)
-                        {
-                            MessageBox.Show("Purchy Village Code(" + dt["IS_VILL"].ToString() + ") Not Found ");
-                            txtIndent.Text = "";
-                            txtIndent.Focus();
-                            return;
-                        }
-                    }
-                    if (!gro.CheckGrower(dt["IS_VILL"].ToString(), dt["IS_GROW"].ToString()))
-                    {
-                        if (FreePur == 0)
-                        {
-                            MessageBox.Show("Purchy Grower Code Not Found " + dt["IS_VILL"].ToString() + "/" + dt["IS_GROW"].ToString());
-                            txtIndent.Text = "";
-                            txtIndent.Focus();
-                            return;
-                        }
-                    }
-
-                    if (!gro.CheckLockWeighment(dt["IS_VILL"].ToString(), dt["IS_GROW"].ToString()))
-                    {
-                        if (FreePur == 0)
-                        {
-                            MessageBox.Show("This Grower is Locked");
-                            txtIndent.Text = "";
-                            txtIndent.Focus();
-                            return;
-                        }
-                    }
-
-                    if (dt["IS_CATEG"].ToString() == "0")
-                    {
-                        istype = "BURNT";
-                        CmbCaneQuality.SelectedIndex = 6;
-                        CmbCaneQuality.Enabled = false;
-                    }
-                    else
-                    {
-                        CmbCaneQuality.SelectedIndex = 3;
-                        CmbCaneQuality.Enabled = true;
-                        istype = "";
-                    }
-                    //if (istype.ToUpper() != "BURNT")
-                    //{
-                    //    if (!Token.CheckSupMod(dt["IS_VILL"].ToString(), dt["IS_GROW"].ToString(), dt["IS_MODE"].ToString()))
-                    //    {
-                    //        MessageBox.Show("This Mode Not Valid");
-                    //        txtIndent.Text = "";
-                    //        txtIndent.Focus();
-                    //        return;
-                    //    }
-                    //}
-                    if (FreePur == 0)
-                    {
-                        groCode = dt["IS_GROW"].ToString();
-                        Unicode = dt["G_UNIQUE_CODE"].ToString();
-                    }
-                    else { groCode = ""; Unicode = ""; }
-
-                    string MG = dt["md_group"].ToString();
-                    int.TryParse(MG, out ModeGroup);
-                    if (ModeGroup < 1 || ModeGroup > 8)
-                    {
-                        MessageBox.Show("Mode Group Not Found");
-                        txtIndent.Text = "";
-                        txtIndent.Focus();
-                        return;
-                    }
-                    if (GWControl.SEASONSTARTDATE <= DateTime.Parse(dt["IS_DS_DT"].ToString()))
-                    {
-                    }
-                    else
-                    {
-                        MessageBox.Show("PURCHY DATE SHOULD BE GREATER THAN OR EQUAL SEASON START DATE");
-                        txtIndent.Text = "";
-                        txtIndent.Focus();
-                        return;
-                    }
-
-                    #region Shift Check
-                    if (GWControl.SHIFT_TIMING_IMPLEMENT == 1 && istype != "BURNT" && GWControl.TOKEN_MODE_CHANGE == 0)
-                    {
-                        int VillageShiftStart, VillageShiftEnd, ModeShiftFree, GrowerShiftFree, IS_SHIFT_FREE;
-                        int.TryParse(dt["V_TIME_FR"].ToString(), out VillageShiftStart);
-                        int.TryParse(dt["V_TIME_TO"].ToString(), out VillageShiftEnd);
-                        int.TryParse(dt["MD_FREE_SHIFT"].ToString(), out ModeShiftFree);
-                        int.TryParse(dt["G_FREE_SHIFT"].ToString(), out GrowerShiftFree);
-                        int.TryParse(dt["IS_SHIFT_FREE"].ToString(), out IS_SHIFT_FREE);
-                        string DSMS = "";
-                        bool IsValidShift = Token.ShiftCheck(ModeShiftFree, VillageShiftStart, VillageShiftEnd, GrowerShiftFree, txtIndent.Text.Trim(), IS_SHIFT_FREE, dt["IS_VILL"].ToString(), groCode, out DSMS);
-                        if (!IsValidShift)
-                        {
-                            if (DSMS.Trim().Length > 0) { MessageBox.Show(DSMS); }
-                            txtIndent.Text = "";
-                            txtIndent.Focus();
-                            return;
-                        }
-                    }
-                    #endregion
-
-
-                    string GateCode = GWControl.MILL_GATE_CODE.ToString();
-                    //DataTable Gt =gro.getCentreAltCentre(dt["IS_VILL"].ToString(), dt["IS_GROW"].ToString());
-                    //if (Gt.Rows[0]["g_cnt_cd"].ToString() != GateCode)
-                    //{
-                    //    string Gate = cent.get_CentreName(dt["is_alt_cn"].ToString());
-                    //    if (Gate.Contains("GATE"))
-                    //    {                            
-                    //    }
-                    //    else
-                    //    {
-                    //        MessageBox.Show("This Token Not Weight Mill GATE");
-                    //        txtIndent.Text = "";
-                    //        txtIndent.Focus();
-                    //        return;
-                    //    }
-                    //}
-                    //dt["IS_CENTRE"] = Gt.Rows[0]["g_cnt_cd"].ToString();
-                    int ChageHours = GWControl.CheDateTime.Hours;
-                    int.TryParse(dt["G_state"].ToString(), out G_STATE);
-                    TimeSpan day;
-
-                    if (GWControl.CANE_BRINGING_DATE_CHECK == 3)
-                    {
-                        day = Convert.ToDateTime(dt["CruDate"].ToString()) - (Convert.ToDateTime(dt["IS_DS_DT"].ToString()).AddHours(ChageHours));
-                    }
-                    else
-                    {
-                        day = Convert.ToDateTime(dt["CruDate"].ToString()) - Convert.ToDateTime(dt["IS_DS_DT"].ToString());
-                    }
-
-                    if (day.TotalHours < 0)
-                    {
-                        int AdvanceDay = (GWControl.PURCHY_ADVANCE_DAYS * 24);
-
-                        decimal REM = (decimal)AdvanceDay + (decimal)day.TotalHours;
-                        if (REM < 0)
-                        {
-                            MessageBox.Show("Advance Purchy Not Allowed. Purchy Dispatch Date '" + DateTime.Parse(dt["IS_DS_DT"].ToString()).ToString("dd/MM/yyyy") + "'");
-                            txtIndent.Text = "";
-                            txtIndent.Focus();
-                            return;
-                        }
-                    }
-                    int IndentExpireAllow = 0;
-                    if (GWControl.INDENT_EXPIRE_ALLOW_HOURS > 0)
-                    {
-                        if (GWControl.getTRANS_BYPASS(7, txtIndent.Text.Trim()))
-                        {
-                            DateTime AllowDateTime = GWControl.getTRANS_BYPASSEntDt(7, txtIndent.Text.Trim());
-                            TimeSpan dayDiffAllow = Convert.ToDateTime(dt["CruDate"].ToString()) - AllowDateTime;
-                            if (dayDiffAllow.TotalHours > GWControl.INDENT_EXPIRE_ALLOW_HOURS)
-                            {
-                                IndentExpireAllow = 0;
-                            }
-                            else
-                            {
-                                IndentExpireAllow = 1;
-                            }
-                        }
-                    }
-                    bool CheckBRINGING_DATE = true;
-                    if (GWControl.CANE_BRINGING_DATE_CHECK == 0 || (GWControl.FREE_PURCHY_CANE_BRINGING_DATE == 0 && FreePur == 1) || IndentExpireAllow == 1 || GWControl.KACHA_TOKEN_IMPLEMENT == 6)
-                    {
-                        CheckBRINGING_DATE = false;
-                    }
-                    else
-                    {
-                        CheckBRINGING_DATE = true;
-                    }
-                    string S_SetTokValidDay = "0";
-                    if (GWControl.CANE_BRINGING_DATE_CHECK == 1 || GWControl.CANE_BRINGING_DATE_CHECK == 3)
-                    {
-                        S_SetTokValidDay = ((GWControl.PURCHY_VALID_DAYS + 1) * 24).ToString();
-                    }
-                    else if (GWControl.CANE_BRINGING_DATE_CHECK == 2)
-                    {
-                        S_SetTokValidDay = (((GWControl.PURCHY_VALID_DAYS + 1) * 24) + ChageHours).ToString();
-                    }
-
-                    if (day.TotalHours <= Convert.ToInt32(S_SetTokValidDay) || (!CheckBRINGING_DATE))
-                    {
-                        if (GWControl.UPDATE_PLANT_TYPE_BY_USER == 1 && istype != "BURNT")
-                        {
-                            txtPlantID.Enabled = true;
-                        }
-                        else
-                        {
-                            txtPlantID.Enabled = false;
-                        }
-                        txtVillCode.Text = dt["IS_VILL"].ToString();
-                        txtModeOfSupp.Text = dt["IS_MODE"].ToString();
-                        txtCenterCode.Text = dt["is_alt_cn"].ToString();
-                        AltCen = dt["IS_CENTRE"].ToString();
-                        string _Categ = dt["IS_CATEG"].ToString();
-                        if (GWControl.KACHA_TOKEN_IMPLEMENT == 6)
-                        {
-                            string Sql1 = @"select TK_CATEG_HHT from TOKEN_HHT where TK_INDNO_HHT=" + txtIndent.Text.Trim();
-                            string NewCateg = OracleDb.get_String(Sql1, Constr.constr);
-                            if (NewCateg.Trim().Length > 0)
-                            {
-                                _Categ = NewCateg;
-                            }
-                        }
-                        if (_Categ.Length < 1)
-                        {
-                            MessageBox.Show("Purchy Categ Not Found");
-                            txtIndent.Text = "";
-                            AllReset();
-                            txtIndent.Focus();
-                            return;
-                        }
-                        if (_Categ.Length > 1)
-                        {
-                            string pt = _Categ.Substring(1, 1);
-                            if (pt.Length == 1)
-                            {
-                                txtPlantID.Text = pt;
-                            }
-                        }
-                        if (istype != "BURNT")
-                            _Categ = _Categ.Substring(0, 1) + "0";
-                        txtct.Text = _Categ;
-                        dtpD.Text = dt["IS_DS_DT"].ToString();
-                        CmbCaneCategory.Enabled = false;
-                        string CCode = txtct.Text;
-                        if (Convert.ToInt32(CCode) != 0)
-                        {
-                            DataRow dr = Token.getValidCateg(CCode);
-                            if (dr != null)
-                            {
-                                CmbCaneCategory.Items.Clear();
-
-                                if (dr["ERLY_ALLOWED"].ToString() == "1")
-                                {
-                                    CmbCaneCategory.Items.Add("EARLY");
-                                    CmbCaneCategory.Enabled = true;
-                                }
-                                if (dr["GEN_ALLOWED"].ToString() == "1")
-                                {
-                                    CmbCaneCategory.Items.Add("GENERAL");
-                                    CmbCaneCategory.Enabled = true;
-                                }
-                                if (dr["REJ_ALLOWED"].ToString() == "1")
-                                {
-                                    CmbCaneCategory.Items.Add("REJECTED");
-                                    CmbCaneCategory.Enabled = true;
-                                }
-                            }
-                            if (CmbCaneCategory.Items.Count > 0)
-                            {
-                                CmbCaneCategory.SelectedIndex = 0;
-                            }
-                        }
-                        else if (Convert.ToInt32(CCode) == 0)
-                        {
-                            CmbCaneCategory.Items.Clear();
-                            CmbCaneCategory.Items.Add("BURNT");
-                            CmbCaneCategory.SelectedIndex = 0;
-                            CmbCaneCategory.Enabled = false;
-                        }
-
-                        if (GWControl.UPDATE_VARIETY_GROUP_BY_USER == 1 && istype != "BURNT")
-                        {
-                            CmbCaneCategory.Enabled = true;
-                        }
-                        else
-                        {
-                            CmbCaneCategory.Enabled = false;
-                        }
-                        if (GWControl.TOKEN_MODE_CHANGE == 0 && GWControl.TOKEN_MODE_WEBRIDGE_GROUP == 1 && FreePur == 0)
-                        {
-                            if (!Token.CheckModeforCounter(GWControl.KANTA_COUNTERNO, txtModeOfSupp.Text, txtVillCode.Text))
-                            {
-                                MessageBox.Show("Invalid Counter{" + GWControl.KANTA_COUNTERNO + "} For This Mode{" + txtModeOfSupp.Text + "}");
-                                txtIndent.Text = "";
-                                txtIndent.Focus();
-                                return;
-                            }
-                        }
-                        if (GWControl.BAD_CANE_LIMIT_IMPLEMENT == 1 && FreePur == 0)
-                        {
-                            if (!Token.CheckBadCaneSupp(txtVillCode.Text.Trim(), groCode))
-                            {
-                                //GWControl.SetData(11);
-                                //string indentno = GWControl.ALLOW_BAD_CANE_INDENT_NUMBER.ToString();
-                                //if (indentno != txtIndent.Text.Trim())
-                                if (!GWControl.getTRANS_BYPASS(3, txtIndent.Text.Trim()))
-                                {
-                                    MessageBox.Show("Bad cane Supply Limit Over");
-                                    txtIndent.Text = "";
-                                    txtIndent.Focus();
-                                    return;
-                                }
-                            }
-                        }
-
-                        if (GWControl.TOKEN_MODE_CHANGE == 1)
-                        {
-                            DataSet dtmode = CropCon.getModeForChange(dt["IS_MODE"].ToString());
-                            if (dtmode != null && dtmode.Tables[0].Rows.Count > 0)
-                            {
-                                cbModeChange.SelectedIndexChanged -= cbModeChange_SelectedIndexChanged;
-                                cbModeChange.DataSource = dtmode.Tables[0];
-                                cbModeChange.DisplayMember = "md_Name";
-                                cbModeChange.ValueMember = "md_code";
-                                cbModeChange.SelectedValue = dt["IS_MODE"].ToString();
-                                cbModeChange.SelectedIndexChanged += cbModeChange_SelectedIndexChanged;
-                            }
-                            else
-                            {
-                                cbModeChange.DataSource = null;
-                            }
-                        }
-                        if (FreePur == 1)
-                        {
-                            txtVillCode.Text = "";
-                            txtVillCode.Focus();
-                        }
-                        if (GWControl.KACHA_TOKEN_IMPLEMENT == 6)
-                        {
-                            CmbCaneCategory.Enabled = false;
-                            CmbCaneQuality.Enabled = false;
-                            txtPlantID.Enabled = false;
-                            txtVarietyCode.Enabled = false;
-                            txtVarietyCheckerCode.Enabled = false;
-                            txtManualTokenNo.Enabled = false;
-                            txtDriverName.Enabled = false;
-                            txtTrollyNo.Enabled = false;
-                            string Sql = @"SELECT TK_NO_HHT,TK_VAR_HHT,vr_name,TK_VAR_CHKR_HHT,CL_NAME,TK_CANEQUALITY,TK_RP_FLAG,CANE_TYPE_NAME,TK_DRIVER,TK_TROLLEY,TK_STATUS FROM TOKEN_HHT
-left outer join VIB_VARIETY on vr_code = TK_VAR_HHT
-left outer join CLERK  on CL_CODE = TK_VAR_CHKR_HHT
-left outer join CANE_TYPE on CANE_TYPE_CD = TK_RP_FLAG
-where TK_INDNO_HHT =" + txtIndent.Text.Trim();
-                            DataRow dr = OracleDb.get_DataRow(Sql, Constr.constr);
-                            if (dr != null)
-                            {
-                                txtVarietyCode.Text = dr["TK_VAR_HHT"].ToString();
-                                txtVarietyName.Text = dr["vr_name"].ToString();
-                                txtPlantID.Text = dr["TK_RP_FLAG"].ToString();
-                                txtPlantName.Text = dr["CANE_TYPE_NAME"].ToString();
-                                txtVarietyCheckerCode.Text = dr["TK_VAR_CHKR_HHT"].ToString();
-                                txtVarietyCheckerName.Text = dr["CL_NAME"].ToString();
-                                CmbCaneQuality.SelectedValue = dr["TK_CANEQUALITY"].ToString();
-                                txtManualTokenNo.Text = dr["TK_NO_HHT"].ToString();
-                                txtDriverName.Text = dr["TK_DRIVER"].ToString();
-                                txtTrollyNo.Text = dr["TK_TROLLEY"].ToString();
-                                if (dr["TK_STATUS"].ToString() == "5")
-                                {
-                                    MessageBox.Show("Yard Token Status Already Weighted");
-                                    txtIndent.Text = "";
-                                    txtIndent.Focus();
-                                    return;
-                                }
-                                if (dr["TK_STATUS"].ToString() == "6")
-                                {
-                                    MessageBox.Show("Yard Token Cancelled");
-                                    txtIndent.Text = "";
-                                    txtIndent.Focus();
-                                    return;
-                                }
-                                if (!CheckYardToken())
-                                {
-                                    txtIndent.Text = "";
-                                    txtIndent.Focus();
-                                    return;
-                                }
-                            }
-                            else
-                            {
-                                MessageBox.Show("Yard Token Not Found");
-                                txtIndent.Text = "";
-                                txtIndent.Focus();
-                                return;
-                            }
-                        }
-
-                    }
-                    else
-                    {
-                        MessageBox.Show("This Indent has been Expired. Purchy Dispatch Date '" + DateTime.Parse(dt["IS_DS_DT"].ToString()).ToString("dd/MM/yyyy") + "'");
-                        txtIndent.Text = "";
-                        txtIndent.Focus();
-                        return;
-                    }
-                }
-                else
-                {
-                    MessageBox.Show("InValid Indent No ");
-                    txtIndent.Text = "";
-                    txtIndent.Focus();
+                    MessageBox.Show("Pre-token not found or already used");
+                    txtPreTokenNo.Focus();
                     return;
                 }
 
+                int category = Convert.ToInt32(row["PTK_CATEG"]);
+                string categoryName;
+                switch (category)
+                {
+                    case 0: categoryName = "BURNT"; break;
+                    case 10: categoryName = "EARLY"; break;
+                    case 20: categoryName = "GENERAL"; break;
+                    case 30: categoryName = "REJECTED"; break;
+                    default: throw new InvalidOperationException("Invalid pre-token cane category");
+                }
+
+                txtIndent.Text = row["PTK_INDNO"].ToString();
+                txtCenterCode.Text = row["PTK_INDCN"].ToString();
+                groCode = row["PTK_GROWER"].ToString();
+                FreePur = Convert.ToInt32(row["ISSUED_VILL"]) == 0 || Convert.ToInt32(row["ISSUED_GROW"]) == 0 ? 1 : 0;
+                txtVillCode.Text = row["PTK_VILL"].ToString();
+                txtModeOfSupp.Text = row["PTK_MODE"].ToString();
+                int.TryParse(mod.GetModGroup(txtModeOfSupp.Text.Trim()), out ModeGroup);
+                if (ModeGroup < 1 || ModeGroup > 8)
+                    throw new InvalidOperationException("Mode group not found");
+
+                istype = category == 0 ? "BURNT" : "";
+                CmbCaneCategory.Items.Clear();
+                CmbCaneCategory.Items.Add(categoryName);
+                CmbCaneCategory.SelectedIndex = 0;
+                txtct.Text = category.ToString();
+                DataTable qualities = (DataTable)CmbCaneQuality.DataSource;
+                CmbCaneQuality.SelectedValue = Convert.ChangeType(row["PTK_QUALITY"], qualities.Columns["cc_code"].DataType);
+                if (CmbCaneQuality.SelectedIndex < 0)
+                    throw new InvalidOperationException("Pre-token cane quality not found");
+                txtPlantID.Text = row["PTK_RP"].ToString();
+                txtVarietyCode.Text = row["PTK_VAR"].ToString();
+                txtVarietyCheckerCode.Text = row["PTK_VAR_C_CODE"].ToString().Trim();
+                txtDriverName.Text = row["PTK_DRIVER"].ToString();
+                txtTrollyNo.Text = row["PTK_TROLLEY"].ToString();
+                txtBindingFlag.Text = row["T_TOKEN_JOONA"].ToString();
+                CBTrolleyMake.DataSource = null;
+                CBTrolleyMake.Items.Clear();
+                CBTrolleyMake.Items.Add(row["PTK_TR_MAKE"].ToString());
+                CBTrolleyMake.SelectedIndex = 0;
+                txtFactoryVehcleNo.Text = row["PTK_FACT_VEH_NO"].ToString();
+                txtManualTokenNo.Text = row["PTK_MANUAL_TK_NO"].ToString();
+                txtYardLineNo.Text = row["PTK_YARD_LINE"].ToString();
+                dtpD.Value = Convert.ToDateTime(row["PTK_INDDT"]);
+                txtCounterNo.Text = GWControl.KANTA_COUNTERNO.ToString();
+                DateTime current = Constr.getDateTime();
+                dtpDate.Value = current;
+                txtShift.Text = GWControl.GetShift(current).ToString();
+
+                txtVillCode.Enabled = false;
+                txtGrowerCode.Enabled = true;
+                txtGrowerCode.TabStop = true;
+                txtUnicode.Enabled = false;
+                txtModeOfSupp.Enabled = false;
+                cbModeChange.Enabled = false;
+                CmbCaneCategory.Enabled = false;
+                CmbCaneQuality.Enabled = false;
+                txtPlantID.Enabled = false;
+                txtVarietyCode.Enabled = false;
+                txtVarietyCheckerCode.Enabled = false;
+                txtDriverName.Enabled = false;
+                txtTrollyNo.Enabled = false;
+                txtBindingFlag.Enabled = false;
+                CBTrolleyMake.Enabled = false;
+                txtFactoryVehcleNo.Enabled = false;
+                cbSubMode.Enabled = false;
+                loadedPreTokenVersion = (byte[])row["PTK_ROW_VERSION"];
+                loadedGrowerCode = Convert.ToInt32(row["PTK_GROWER"]);
+                loadedPreTokenNo = number;
             }
-            txtCounterNo.Text = GWControl.KANTA_COUNTERNO.ToString();
-            DateTime CDate = VibrantLib.Classes.Constr.getDateTime();
-            dtpDate.Value = CDate;
-            txtShift.Text = GWControl.GetShift(CDate).ToString();
-            if (FreePur == 0)
+            catch (Exception ex)
             {
-                if (GWControl.UGC_IMPLEMENT == 1)
-                {
-                    //if (Unicode.Trim().Length < 5)
-                    //{
-                    //    MessageBox.Show("Grower UGC Not Found");
-                    //    txtIndent.Text = "";
-                    //    txtIndent.Focus();
-                    //    return;
-                    //}
-                    //Unicode=Unicode.Insert(Unicode.Trim().Length-5, " ");
-                    if (Unicode.Trim().Length >= 5 && GWControl.UGC_DSPLAY == 1)
-                    {
-                        lblGrowUnicode.Text = "UGC : " + Unicode.Insert(Unicode.Trim().Length - 5, " ");
-                    }
-                    txtUnicode.Focus();
-                }
-                else
-                {
-                    lblGrowUnicode.Text = "";
-                    txtGrowerCode.Focus();
-                }
+                loadedPreTokenNo = 0;
+                loadedPreTokenVersion = null;
+                txtIndent.Text = "";
+                AllReset();
+                txtYardLineNo.Text = "";
+                MessageBox.Show("Unable to load pre-token: " + ex.Message);
+                txtPreTokenNo.Focus();
             }
         }
+
         #endregion
 
         #region Besic
@@ -1435,79 +815,23 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
         }
 
 
-        bool CheckYardToken()
-        {
-            KACHA_NO_UPDATE = 1;
-            //Check in Token Gross and Tare
-            int Status = Token.CheckManualTokenNoInTGT(txtManualTokenNo.Text.Trim());
-            if (Status > 0)
-            {
-                string mgs = "";
-                switch (Status)
-                {
-                    case 1:
-                        mgs = "MANUAL TOKEN NO IN TOKEN"; break;
-                    case 2:
-                        mgs = "MANUAL TOKEN NO IN GROSS"; break;
-                    case 3:
-                        mgs = "MANUAL TOKEN NO IN TARE"; break;
-                }
-                MessageBox.Show(mgs);
-                return false;
-            }
-            string MG = mod.GetModGroup(txtModeOfSupp.Text.Trim());
-            int.TryParse(MG, out ModeGroup);
-            if (ModeGroup < 1)
-            {
-                MessageBox.Show("Mode Group Not Found");
-                return false;
-            }
-            //Check in Token Master
-            if (!Token.CheckManualTokenNo(txtManualTokenNo.Text.Trim(), txtModeOfSupp.Text.Trim(), "0", ModeGroup))
-            {
-                MessageBox.Show("MANUAL TOKEN NOT FOUND OR STATUS NOT VALID");
-                return false;
-            }
-            //Check in SEQUANCE
-            string _TK_RUN_THROUGH = "0";
-            if (GWControl.KACHA_TOKEN_IMPLEMENT == 6)
-            {
-                _TK_RUN_THROUGH = OracleDb.get_String("select TK_RUN_THROUGH from TOKEN_HHT where TK_INDNO_HHT='" + txtIndent.Text + "'", Constr.constr);
-            }
-            if (GWControl.KACHA_TOKEN_SEQUANCE == 1 && _TK_RUN_THROUGH == "0")
-            {
-                KACHA_NO_UPDATE = 0;
-                bool ISAllow = GWControl.getTRANS_BYPASS(8, txtIndent.Text.Trim());
-                if (GWControl.KACHA_TOKEN_JUMP > 0 || GWControl.KACHA_TOKEN_IMPLEMENT == 6)
-                {
-                    if (ISAllow)
-                    {
-                        KACHA_NO_UPDATE = 1;
-                    }
-                    else
-                    {
-                        if (!Token.CheckManualTokenJump(txtManualTokenNo.Text.Trim(), txtModeOfSupp.Text.Trim(), GWControl.KACHA_TOKEN_JUMP, "0", ModeGroup))
-                        {
-                            MessageBox.Show("MANUAL TOKEN  OUT OF SEQUANCE");
-                            return false;
-
-                        }
-                    }
-                }
-                else
-                {
-                    MessageBox.Show("Manual Token INVALID JUMP VALUES" + GWControl.KACHA_TOKEN_JUMP);
-                    return false;
-                }
-            }
-            return true;
-        }
-
-
         public bool validate()
         {
             errorProvider1.Clear();
             bool isvalidate = true;
+            int number;
+            if (!int.TryParse(txtPreTokenNo.Text.Trim(), out number) || number != loadedPreTokenNo || number < 1 || loadedPreTokenVersion == null)
+            {
+                errorProvider1.SetError(txtPreTokenNo, "Load a valid pre-token");
+                isvalidate = false;
+            }
+            else if (!GrowerCodeMatches(txtGrowerCode.Text, loadedGrowerCode))
+            {
+                const string message = "Enter the grower code matching the temporary token.";
+                errorProvider1.SetError(txtGrowerCode, message);
+                txtGrowerCode.Focus();
+                return false;
+            }
             if (txtCenterCode.Text == "")
             {
                 errorProvider1.SetError(txtCenterCode, "Cannot Be Blank");
@@ -1600,81 +924,28 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
                 isvalidate = false;
             }
 
-            if (GWControl.KACHA_TOKEN_IMPLEMENT != 0)
+            if (string.IsNullOrWhiteSpace(txtVarietyCheckerCode.Text))
             {
-                if (txtManualTokenNo.Text == "")
-                {
-                    errorProvider1.SetError(txtManualTokenNo, "Cannot Be Blank");
-                    isvalidate = false;
-                }
+                errorProvider1.SetError(txtVarietyCheckerCode, "Variety checker cannot be blank");
+                isvalidate = false;
             }
-            if (GWControl.VARIETY_SLIP_IMPLEMENT == 1)
+            else if (GWControl.VARIETY_CHECKER_IMPLEMENT == 1 && string.IsNullOrWhiteSpace(txtVarietyCheckerName.Text))
             {
-                if (txtVarietySlip.Text.Trim() == "")
-                {
-                    errorProvider1.SetError(txtVarietySlip, "Cannot Be Blank");
-                    isvalidate = false;
-                }
-            }
-            if (GWControl.VARIETY_CHECKER_IMPLEMENT == 1)
-            {
-                if (txtVarietyCheckerCode.Text == "")
-                {
-                    errorProvider1.SetError(txtVarietyCheckerCode, "Cannot Be Blank");
-                    isvalidate = false;
-                }
-                if (txtVarietyCheckerName.Text == "")
-                {
-                    errorProvider1.SetError(txtVarietyCheckerCode, "Cannot Be Blank");
-                    isvalidate = false;
-                }
-            }
-
-            if (GWControl.FACTORY_VEHCLE_NO_IMPLEMENT == 1)
-            {
-                if (ModeGroup.ToString() != "1")
-                {
-                    if (txtFactoryVehcleNo.Text == "")
-                    {
-                        errorProvider1.SetError(txtFactoryVehcleNo, "Cannot Be Blank");
-                        isvalidate = false;
-                    }
-                    else
-                    {
-                        if (Convert.ToInt32(txtFactoryVehcleNo.Text) == 0)
-                        {
-                            errorProvider1.SetError(txtFactoryVehcleNo, "VALUE SHOULD BE GREATER THAN ZERO");
-                            isvalidate = false;
-                        }
-                    }
-                }
-
-            }
-            if (GWControl.TRUCK_NO_REQUIRED == 1 && txtModeOfSupp.Text.Length > 0 && txtTrollyNo.Enabled == true)
-            {
-                string Count = VibrantLib.Classes.oracle.OracleDb.get_String(" SELECT count(*) FROM CENTRE_MODES_MAP  where CMD_MODECODE=" + txtModeOfSupp.Text + "", Constr.constr);
-                int _count;
-                int.TryParse(Count, out _count);
-                if (_count > 0)
-                {
-                    if (txtTrollyNo.Text.Trim() == "")
-                    {
-                        errorProvider1.SetError(txtTrollyNo, "Cannot Be Blank");
-                        isvalidate = false;
-                    }
-                }
-            }
-            if (GWControl.SubDelMode == 1)
-            {
-                if (cbSubMode.SelectedIndex < 0)
-                {
-                    errorProvider1.SetError(cbSubMode, "Cannot Be Blank");
-                    isvalidate = false;
-                }
+                errorProvider1.SetError(txtVarietyCheckerCode, "Cannot Be Blank");
+                isvalidate = false;
             }
 
             return isvalidate;
         }
+
+        private static bool GrowerCodeMatches(string enteredCode, int? expectedCode)
+        {
+            int code;
+            return expectedCode.HasValue && enteredCode != null
+                && int.TryParse(enteredCode.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out code)
+                && code == expectedCode.Value;
+        }
+
         private void txtBindingFlag_Leave(object sender, EventArgs e)
         {
             if (txtBindingFlag.Text.Trim() == "")
@@ -1690,6 +961,9 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
         }
         public void AllReset()
         {
+            loadedPreTokenNo = 0;
+            loadedPreTokenVersion = null;
+            loadedGrowerCode = null;
             txtVillCode.Text = "";
             txtUnicode.Text = "";
             lblGrowUnicode.Text = "";
@@ -1701,6 +975,7 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
             txtDriverName.Text = "";
             txtManualTokenNo.Text = "";
             txtTokenNo.Text = "";
+            txtYardLineNo.Text = "";
             txtTrollyNo.Text = "";
             CardNo = "";
             AltCen = "";
@@ -1708,7 +983,6 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
             txtPlantID.Text = "";
             txtIndent.TabStop = true;
             txtCenterCode.Text = "";
-            KACHA_NO_UPDATE = 0;
             txtDriverName.Text = "";
             txtBindingFlag.Text = "0";
             //txtVarietyCheckerCode.Text = "";
@@ -1738,15 +1012,20 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
         }
         private void txtGrowerCode_TextChanged(object sender, EventArgs e)
         {
-            if (txtVillName.Text.Length > 0 && (groCode == txtGrowerCode.Text || FreePur == 1))
+            if (txtVillName.Text.Length > 0 && GrowerCodeMatches(txtGrowerCode.Text, loadedGrowerCode))
             {
-                txtGrowerName.Text = new Grower().get_Grower_name(txtGrowerCode.Text, txtVillCode.Text.Trim());
-                txtSoHo.Text = new Grower().get_Grower_Fname(txtGrowerCode.Text, txtVillCode.Text.Trim());
+                errorProvider1.SetError(txtGrowerCode, "");
+                txtGrowerName.Text = new Grower().get_Grower_name(groCode, txtVillCode.Text.Trim());
+                txtSoHo.Text = new Grower().get_Grower_Fname(groCode, txtVillCode.Text.Trim());
             }
             else
             {
                 txtGrowerName.Text = "";
                 txtSoHo.Text = "";
+                if (loadedGrowerCode.HasValue && txtGrowerCode.Text.Trim().Length > 0)
+                    errorProvider1.SetError(txtGrowerCode, "Enter the grower code matching the temporary token.");
+                else
+                    errorProvider1.SetError(txtGrowerCode, "");
             }
         }
         private void txtModeOfSupp_TextChanged(object sender, EventArgs e)
@@ -1757,22 +1036,6 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
             {
                 MinTokenWeight = Convert.ToInt32(mod.getTokenFlg(txtModeOfSupp.Text.Trim()));
                 txtManualTokenNo.Text = "";
-                if (GWControl.SubDelMode == 1)
-                {
-                    cbSubMode.Enabled = true;
-                    DataTable dtsub = Acti.GetSubDelMode(txtModeOfSupp.Text.Trim());
-                    if (dtsub.Rows.Count > 0)
-                    {
-                        cbSubMode.DataSource = dtsub;
-                        cbSubMode.DisplayMember = "MD_NAME";
-                        cbSubMode.ValueMember = "MD_CODE";
-                    }
-
-                }
-                else
-                {
-                    cbSubMode.Enabled = false;
-                }
             }
         }
         private void txtVarietyCode_TextChanged(object sender, EventArgs e)
@@ -1789,18 +1052,10 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
         }
         private void txtGrowerCode_Leave(object sender, EventArgs e)
         {
-            if (txtGrowerCode.Text.Length == 0)
-            {
-            }
-            else if ((groCode != txtGrowerCode.Text) && txtIndent.Text.Trim() != "")
-            {
-                if (FreePur == 0)
-                {
-                    MessageBox.Show("InValid Grower Code ");
-                    txtGrowerCode.Text = "";
-                    txtGrowerCode.Focus();
-                }
-            }
+            if (loadedGrowerCode.HasValue && !GrowerCodeMatches(txtGrowerCode.Text, loadedGrowerCode))
+                errorProvider1.SetError(txtGrowerCode, "Enter the grower code matching the temporary token.");
+            else
+                errorProvider1.SetError(txtGrowerCode, "");
         }
         private void txtVarietyCode_Leave(object sender, EventArgs e)
         {
@@ -1819,7 +1074,7 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
         {
             if (txtIndent.Text.Trim() == "")
             {
-                txtIndent.Focus();
+                txtPreTokenNo.Focus();
             }
         }
         private void CmbCaneQuality_Enter(object sender, EventArgs e)
@@ -1867,10 +1122,10 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
             if (txtct.Text.Length > 0)
             {
                 string Cate = txtct.Text.Substring(0, 1);
-                string Query = "select cast(vr_code as VARCHAR(10))vr_code,cast(vr_name as VARCHAR(100))vr_name from vib_Variety where vr_catg = '" + Cate + "' order by cast(vr_code as int)";
+                string Query = "select cast(code as VARCHAR(10))vr_code,cast(name as VARCHAR(100))vr_name from GlobalVariety where SucroseType = '" + Cate + "' order by cast(code as int)";
                 if (Cate == "0")
                 {
-                    Query = "select cast(vr_code as VARCHAR(10))vr_code,cast(vr_name as VARCHAR(100))vr_name from vib_Variety order by cast(vr_code as int)";
+                    Query = "select cast(code as VARCHAR(10))vr_code,cast(name as VARCHAR(100))vr_name from GlobalVariety order by cast(code as int)";
                 }
                 DataTable dt = VibrantLib.Classes.oracle.OracleDb.get_Table(Query, Constr.constr);
                 helpdialog hvr = new helpdialog(dt, txtVarietyCode, 1);
@@ -1998,7 +1253,7 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
                             card = true;
                             if (txtIndent.Text.Trim().Length == 0 && CountSWt < 25)
                             {
-                                txtIndent.Focus();
+                                txtPreTokenNo.Focus();
                             }
                         }
                     }
@@ -2044,6 +1299,7 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
         }
         private void PurchaseTokenCaneWeighment_FormClosing(object sender, FormClosingEventArgs e)
         {
+            cameraStatusTimer.Stop();
             txtIndent.Text = "";
             txtManualTokenNo.Text = "";
 
@@ -2056,22 +1312,17 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
                 timer2.Stop();
             }
             Port1.Close();
-            System.Threading.Tasks.Task.Run(() =>
+            try
             {
-                try
-                {
-                    foreach (string cuser in Clist)
-                    {
-                        bool tuser = CHCNetSDK.NET_DVR_StopRealPlay(Convert.ToInt32(cuser));
-                        tuser = CHCNetSDK.NET_DVR_Logout(Convert.ToInt32(cuser));
-                    }
-                    CHCNetSDK.NET_DVR_Cleanup();
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine("Error disconnecting: " + ex.Message);
-                }
-            });
+                if (frontCamera != null && frontCamera.HasPlaylistItem)
+                    axVLCPlugin21.playlist.stop();
+                if (backCamera != null && backCamera.HasPlaylistItem)
+                    axVLCPlugin22.playlist.stop();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Unable to stop VLC cameras: " + ex.Message);
+            }
 
         }
         private void PurchaseTokenCaneWeighment_FormClosed(object sender, FormClosedEventArgs e)
@@ -2393,111 +1644,13 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
         private void CmbCaneCategory_SelectedIndexChanged(object sender, EventArgs e)
         {
             txtVarietyCode.Text = "";
+            if (CmbCaneCategory.SelectedItem == null)
+                return;
             string Data = CmbCaneCategory.SelectedItem.ToString();
             if (Data.Length > 0)
             {
                 txtct.Text = cane.GetCaneTypeCode(Data);
                 txtManualTokenNo.Text = "";
-            }
-        }
-        private void txtManualTokenNo_Leave(object sender, EventArgs e)
-        {
-
-            if (txtManualTokenNo.Text.Trim().Length > 0 && GWControl.KACHA_TOKEN_IMPLEMENT != 0 && txtModeOfSupp.Text.Trim().Length > 0 && txtct.Text.Trim().Length > 0)
-            {
-                KACHA_NO_UPDATE = 1;
-
-                //Check in Token Gross and Tare
-                int Status = Token.CheckManualTokenNoInTGT(txtManualTokenNo.Text.Trim());
-                if (Status > 0)
-                {
-                    string mgs = "";
-                    switch (Status)
-                    {
-                        case 1:
-                            mgs = "MANUAL TOKEN NO IN TOKEN"; break;
-                        case 2:
-                            mgs = "MANUAL TOKEN NO IN GROSS"; break;
-                        case 3:
-                            mgs = "MANUAL TOKEN NO IN TARE"; break;
-                    }
-                    MessageBox.Show(mgs);
-                    txtManualTokenNo.Text = "";
-                    txtManualTokenNo.Focus();
-                    return;
-                }
-
-                string Categ = "";
-                if (txtct.Text == "0")
-                {
-                    string _Categ = OracleDb.get_String("select VR_CATG from VIB_VARIETY where vr_code='" + txtVarietyCode.Text + "'", Constr.constr);
-                    Categ = _Categ;
-                    if (Categ.Length < 2)
-                    {
-                        Categ = Categ + "0";
-                    }
-                }
-                else
-                {
-                    Categ = txtct.Text;
-                }
-                string MG = mod.GetModGroup(txtModeOfSupp.Text.Trim());
-                int.TryParse(MG, out ModeGroup);
-                if (ModeGroup < 1 || ModeGroup > 3)
-                {
-                    MessageBox.Show("Mode Group Not Found");
-                    txtManualTokenNo.Text = "";
-                    txtManualTokenNo.Focus();
-                    return;
-                }
-                //Check in Token Master
-                if (!Token.CheckManualTokenNo(txtManualTokenNo.Text.Trim(), txtModeOfSupp.Text.Trim(), Categ, ModeGroup))
-                {
-                    MessageBox.Show("Manual Token NOT FOUND");
-                    txtManualTokenNo.Text = "";
-                    txtManualTokenNo.Focus();
-                    return;
-                }
-                //Check in SEQUANCE
-                string _TK_RUN_THROUGH = "0";
-                if (GWControl.KACHA_TOKEN_IMPLEMENT == 6)
-                {
-                    _TK_RUN_THROUGH = OracleDb.get_String("select TK_RUN_THROUGH from TOKEN_HHT where TK_INDNO_HHT='" + txtIndent.Text + "'", Constr.constr);
-                }
-                if (GWControl.KACHA_TOKEN_SEQUANCE == 1 && _TK_RUN_THROUGH == "0")
-                {
-
-                    KACHA_NO_UPDATE = 0;
-                    bool ISAllow = GWControl.getTRANS_BYPASS(8, txtIndent.Text.Trim());
-
-                    if (GWControl.KACHA_TOKEN_JUMP > 0 || GWControl.KACHA_TOKEN_IMPLEMENT == 6)
-                    {
-                        if (ISAllow)
-                        {
-                            KACHA_NO_UPDATE = 1;
-                        }
-                        else
-                        {
-                            if (!Token.CheckManualTokenJump(txtManualTokenNo.Text.Trim(), txtModeOfSupp.Text.Trim(), GWControl.KACHA_TOKEN_JUMP, Categ, ModeGroup))
-                            {
-
-                                MessageBox.Show("MANUAL TOKEN  OUT OF SEQUANCE");
-                                txtManualTokenNo.Text = "";
-                                txtManualTokenNo.Focus();
-                                KACHA_NO_UPDATE = 0;
-                                return;
-                            }
-                        }
-                    }
-                    else
-                    {
-                        MessageBox.Show("Manual Token INVALID JUMP VALUES" + GWControl.KACHA_TOKEN_JUMP);
-                        txtManualTokenNo.Text = "";
-                        txtManualTokenNo.Focus();
-                        return;
-                    }
-                }
-
             }
         }
         private void txtFactoryVehcleNo_Leave(object sender, EventArgs e)
@@ -2845,14 +1998,14 @@ where TK_INDNO_HHT =" + txtIndent.Text.Trim();
         {
             if (txtIndent.Text.Trim() == "")
             {
-                txtIndent.Focus();
+                txtPreTokenNo.Focus();
             }
         }
 
         private void txtVarietySlip_Leave(object sender, EventArgs e)
         {
             if (txtVarietySlip.Text.Trim().Length > 0 && GWControl.VARIETY_SLIP_IMPLEMENT != 0)
-            {             
+            {
                 int Status = Token.CheckVarietySlipinTGT(txtVarietySlip.Text.Trim());
                 if (Status > 0)
                 {

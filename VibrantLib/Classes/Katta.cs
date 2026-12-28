@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 
@@ -25,11 +26,11 @@ namespace VibrantLib.Classes
             data.Add("K_Cr_by", Constr.currentuser);
             data.Add("K_Cr_Date", true);
         }
-        public bool Insertkanta(string K_ID,string K_KANTA_Name,string K_IP,string K_COMPUTERID, string K_CAMERAI_IP, string K_CAMERAI_USER, string K_CAMERAI_PASS, string K_CAMERAII_IP, string K_CAMERAII_USER, string K_CAMERAII_PASS, string K_CAMERA_MODE, int PToken, int PGross, int PTare, int PExitCounter, int CToken, int CGross, int CTare, int CExitCounter, string K_WeightPortName, string K_ButtonPortName, string K_LptPurchase, string K_LptCentre,string K_BAUDRATE,string K_DIGITIZERTYPE,int K_TOKWB,int K_SEQ_FREE,int K_VOICE,int K_TRAFFICLIGHT,string K_TRAFFICLIGHTPORT)
+        public bool Insertkanta(string K_ID,string K_KANTA_Name,string K_IP,string K_COMPUTERID, string K_CAMERAI_IP, string K_CAMERAI_USER, string K_CAMERAI_PASS, string K_CAMERAII_IP, string K_CAMERAII_USER, string K_CAMERAII_PASS, string K_CAMERA_MODE, int PToken, int PGross, int PTare, int PExitCounter, int CToken, int CGross, int CTare, int CExitCounter, string K_WeightPortName, string K_ButtonPortName, string K_LptPurchase, string K_LptCentre,string K_BAUDRATE,string K_DIGITIZERTYPE,int K_TOKWB,int K_SEQ_FREE,int K_VOICE,int K_TRAFFICLIGHT,string K_TRAFFICLIGHTPORT, string aiUrl, bool aiImplement)
         {
             bool flag = false;
-            string query = "insert into kanta(K_ID,K_KANTA_Name,K_IP,K_COMPUTERID,K_CAMERAI_IP,K_CAMERAI_USER,K_CAMERAI_PASS,K_CAMERAII_IP,K_CAMERAII_USER,K_CAMERAII_PASS,K_CAMERA_MODE,K_STATUS, K_PToken,K_PGross,K_PTare,K_PExitCounter,K_CToken,K_CGross,K_CTare,K_CExitCounter, K_WeightPortName , K_ButtonPortName , K_LptPurchase , K_LptCentre,K_BAUDRATE,K_DIGITIZERTYPE,K_TOKWB,K_SEQ_FREE,K_VOICE,K_TRAFFIC_lIGHT,K_TRAFFICLIGHTPORT ) values('" + K_ID+"','" + K_KANTA_Name + "','"+K_IP+"','"+K_COMPUTERID+"', '" + K_CAMERAI_IP + "', '" + K_CAMERAI_USER + "','" + K_CAMERAI_PASS + "','" + K_CAMERAII_IP + "','" + K_CAMERAII_USER + "','" + K_CAMERAII_PASS + "','" + K_CAMERA_MODE + "','1', '"+ PToken + "','"+ PGross + "','"+PTare+ "','"+PExitCounter + "','" + CToken + "','" + CGross + "','" + CTare + "','" + CExitCounter + "','" + K_WeightPortName + "','" + K_ButtonPortName + "','" + K_LptPurchase + "','" + K_LptCentre+ "','"+ K_BAUDRATE + "','"+ K_DIGITIZERTYPE + "','"+ K_TOKWB + "','"+ K_SEQ_FREE + "','"+K_VOICE+ "','"+K_TRAFFICLIGHT+"','" + K_TRAFFICLIGHTPORT + "')";
-            int count = Convert.ToInt32(oracle.OracleDb.ExecuteNonQuery(query, Constr.constr));
+            string query = "insert into kanta(K_ID,K_KANTA_Name,K_IP,K_COMPUTERID,K_CAMERAI_IP,K_CAMERAI_USER,K_CAMERAI_PASS,K_CAMERAII_IP,K_CAMERAII_USER,K_CAMERAII_PASS,K_CAMERA_MODE,K_STATUS, K_PToken,K_PGross,K_PTare,K_PExitCounter,K_CToken,K_CGross,K_CTare,K_CExitCounter, K_WeightPortName , K_ButtonPortName , K_LptPurchase , K_LptCentre,K_BAUDRATE,K_DIGITIZERTYPE,K_TOKWB,K_SEQ_FREE,K_VOICE,K_TRAFFIC_lIGHT,K_TRAFFICLIGHTPORT,K_AI_API_URL,K_AI ) values('" + K_ID+"','" + K_KANTA_Name + "','"+K_IP+"','"+K_COMPUTERID+"', '" + K_CAMERAI_IP + "', '" + K_CAMERAI_USER + "','" + K_CAMERAI_PASS + "','" + K_CAMERAII_IP + "','" + K_CAMERAII_USER + "','" + K_CAMERAII_PASS + "','" + K_CAMERA_MODE + "','1', '"+ PToken + "','"+ PGross + "','"+PTare+ "','"+PExitCounter + "','" + CToken + "','" + CGross + "','" + CTare + "','" + CExitCounter + "','" + K_WeightPortName + "','" + K_ButtonPortName + "','" + K_LptPurchase + "','" + K_LptCentre+ "','"+ K_BAUDRATE + "','"+ K_DIGITIZERTYPE + "','"+ K_TOKWB + "','"+ K_SEQ_FREE + "','"+K_VOICE+ "','"+K_TRAFFICLIGHT+"','" + K_TRAFFICLIGHTPORT + "',@aiUrl,@aiImplement)";
+            int count = ExecuteKantaWrite(query, aiUrl, aiImplement);
             if (count > 0)
             {
                 flag = true;
@@ -40,11 +41,11 @@ namespace VibrantLib.Classes
             }
             return flag;
         }
-        public bool Updatekanta(string K_ID,string K_KANTA_Name, string K_IP, string K_COMPUTERID, string K_CAMERAI_IP, string K_CAMERAI_USER, string K_CAMERAI_PASS, string K_CAMERAII_IP, string K_CAMERAII_USER, string K_CAMERAII_PASS, string K_CAMERA_MODE, int PToken, int PGross, int PTare, int PExitCounter, int CToken, int CGross, int CTare, int CExitCounter, string K_WeightPortName, string K_ButtonPortName, string K_LptPurchase, string K_LptCentre, string K_BAUDRATE, string K_DIGITIZERTYPE, int K_TOKWB, int K_SEQ_FREE, int K_VOICE, int K_TRAFFICLIGHT,string K_TrafficLightPort,int K_SENSOR,int K_SENSOR_DIRECTION)
+        public bool Updatekanta(string K_ID,string K_KANTA_Name, string K_IP, string K_COMPUTERID, string K_CAMERAI_IP, string K_CAMERAI_USER, string K_CAMERAI_PASS, string K_CAMERAII_IP, string K_CAMERAII_USER, string K_CAMERAII_PASS, string K_CAMERA_MODE, int PToken, int PGross, int PTare, int PExitCounter, int CToken, int CGross, int CTare, int CExitCounter, string K_WeightPortName, string K_ButtonPortName, string K_LptPurchase, string K_LptCentre, string K_BAUDRATE, string K_DIGITIZERTYPE, int K_TOKWB, int K_SEQ_FREE, int K_VOICE, int K_TRAFFICLIGHT,string K_TrafficLightPort,int K_SENSOR,int K_SENSOR_DIRECTION, string aiUrl, bool aiImplement)
         {
             bool flag = false;
-            string query = "update kanta set K_IP='"+ K_IP + "',K_COMPUTERID='"+ K_COMPUTERID + "',K_CAMERAI_IP='" + K_CAMERAI_IP + "', K_CAMERAI_USER='" + K_CAMERAI_USER + "',K_CAMERAI_PASS='" + K_CAMERAI_PASS + "',K_CAMERAII_IP='" + K_CAMERAII_IP + "',K_CAMERAII_USER='" + K_CAMERAII_USER + "',K_CAMERAII_PASS='" + K_CAMERAII_PASS + "',K_CAMERA_MODE='" + K_CAMERA_MODE + "',K_PToken='"+ PToken + "',K_PGross='"+ PGross + "',K_PTare='"+ PTare + "',K_PExitCounter='"+ PExitCounter + "',K_CToken='"+ CToken + "',K_CGross='"+ CGross + "',K_CTare='"+ CTare + "',K_CExitCounter='"+ CExitCounter + "', K_WeightPortName='" + K_WeightPortName + "',  K_ButtonPortName='" + K_ButtonPortName + "',  K_LptPurchase='" + K_LptPurchase + "',  K_LptCentre='" + K_LptCentre + "',K_BAUDRATE='"+ K_BAUDRATE + "',  K_DIGITIZERTYPE='"+ K_DIGITIZERTYPE + "',  K_TOKWB='" + K_TOKWB + "',  K_SEQ_FREE='" + K_SEQ_FREE + "',  K_VOICE='" + K_VOICE + "',K_TRAFFIC_lIGHT='"+K_TRAFFICLIGHT+ "',K_TRAFFICLIGHTPORT='"+ K_TrafficLightPort + "',K_SENSOR='"+K_SENSOR+"', K_SENSOR_DIRECTION='"+K_SENSOR_DIRECTION+"' where K_ID='" + K_ID + "'";
-            int count = Convert.ToInt32(oracle.OracleDb.ExecuteNonQuery(query, Constr.constr));
+            string query = "update kanta set K_IP='"+ K_IP + "',K_COMPUTERID='"+ K_COMPUTERID + "',K_CAMERAI_IP='" + K_CAMERAI_IP + "', K_CAMERAI_USER='" + K_CAMERAI_USER + "',K_CAMERAI_PASS='" + K_CAMERAI_PASS + "',K_CAMERAII_IP='" + K_CAMERAII_IP + "',K_CAMERAII_USER='" + K_CAMERAII_USER + "',K_CAMERAII_PASS='" + K_CAMERAII_PASS + "',K_CAMERA_MODE='" + K_CAMERA_MODE + "',K_PToken='"+ PToken + "',K_PGross='"+ PGross + "',K_PTare='"+ PTare + "',K_PExitCounter='"+ PExitCounter + "',K_CToken='"+ CToken + "',K_CGross='"+ CGross + "',K_CTare='"+ CTare + "',K_CExitCounter='"+ CExitCounter + "', K_WeightPortName='" + K_WeightPortName + "',  K_ButtonPortName='" + K_ButtonPortName + "',  K_LptPurchase='" + K_LptPurchase + "',  K_LptCentre='" + K_LptCentre + "',K_BAUDRATE='"+ K_BAUDRATE + "',  K_DIGITIZERTYPE='"+ K_DIGITIZERTYPE + "',  K_TOKWB='" + K_TOKWB + "',  K_SEQ_FREE='" + K_SEQ_FREE + "',  K_VOICE='" + K_VOICE + "',K_TRAFFIC_lIGHT='"+K_TRAFFICLIGHT+ "',K_TRAFFICLIGHTPORT='"+ K_TrafficLightPort + "',K_SENSOR='"+K_SENSOR+"', K_SENSOR_DIRECTION='"+K_SENSOR_DIRECTION+"',K_AI_API_URL=@aiUrl,K_AI=@aiImplement where K_ID='" + K_ID + "'";
+            int count = ExecuteKantaWrite(query, aiUrl, aiImplement);
             if (count > 0)
             {
                 flag = true;
@@ -54,6 +55,17 @@ namespace VibrantLib.Classes
                 flag = false;
             }
             return flag;
+        }
+        private static int ExecuteKantaWrite(string query, string aiUrl, bool aiImplement)
+        {
+            using (var connection = new SqlConnection(Constr.constr))
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.Add("@aiUrl", SqlDbType.VarChar, 200).Value = aiUrl;
+                command.Parameters.Add("@aiImplement", SqlDbType.Bit).Value = aiImplement;
+                connection.Open();
+                return command.ExecuteNonQuery();
+            }
         }
         public void UpdateLogData(string Factory, DataTable dtold, DataTable dtNew, string TableName, string Opration, string Users, string PKeycols)
         {

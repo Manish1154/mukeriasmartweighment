@@ -1,6 +1,7 @@
 ﻿using sql_san;
 using System;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.IO;
 using System.IO.Ports;
@@ -72,6 +73,7 @@ namespace CaneDevelopment.Weighment
         public static bool ReadWeightflg = false;
         public static bool F10KeyPress = false;
         public static int F10KeyPressCounter = 0;
+        public static int trfCnt = 0;
         #endregion
 
         #region Camera Code     
@@ -500,7 +502,7 @@ namespace CaneDevelopment.Weighment
                     }
 
 
-                    if (GWControl.CENTRE_TARE_HADA_WEIGHT_CHECK_IMPLEMENT == 1)
+                    if (GWControl.CENTRE_TARE_HADA_WEIGHT_CHECK_IMPLEMENT == 1 && trfCnt==0)
                     {
                         if (GWControl.CheckAbnormalStatus("2", txtGatePass.Text.Trim(), "18"))
                         {
@@ -546,7 +548,7 @@ namespace CaneDevelopment.Weighment
                             }
                         }
                     }
-                    if (GWControl.CENTRE_STANDARD_TARE_WEIGHT_IMPLEMENT == 1)
+                    if (GWControl.CENTRE_STANDARD_TARE_WEIGHT_IMPLEMENT == 1 && trfCnt==0)
                     {
                         if (GWControl.CheckAbnormalStatus("2", txtGatePass.Text.Trim(), "2"))
                         {
@@ -789,6 +791,7 @@ namespace CaneDevelopment.Weighment
                         btnSave.Enabled = false;
                         lblError.ForeColor = Color.Green;
                         lblError.Text = "TARE DONE TARE SLIP NO IS " + Result;
+                        bool tarePrintStarted = false;
                         if (GWControl.CENTRE_PRINT_ON_TARE >= 1)
                         {
                             int Reprint = 0;
@@ -810,6 +813,7 @@ namespace CaneDevelopment.Weighment
                                 }
                                 GWControl Ctrl = new GWControl();
                                 Ctrl.GetPurchyData(6, PurchyData);
+                                tarePrintStarted = true;
                                 Reprint++;
                             }
                             else
@@ -824,6 +828,18 @@ namespace CaneDevelopment.Weighment
                                     GWControl.SetData(265);
                                     goto RePrint;
                                 }
+                            }
+                        }
+                        if (trfCnt>0)
+                        {
+                            try
+                            {
+                                CopyTruckdatToSecondary(txtChalanNo.Text.Trim(), txtGatePass.Text.Trim());
+                            }
+                            catch (Exception ex)
+                            {
+                                GWControl.ExceptionLog("Secondary truckdat copy failed for challan " + txtChalanNo.Text.Trim() + ": " + ex);
+                                MessageBox.Show("The tare was printed, but copying its truckdat record to ISLDB_2627_B failed. The source record was not deleted. " + ex.Message);
                             }
                         }
 
@@ -862,6 +878,152 @@ namespace CaneDevelopment.Weighment
             }
 
         }
+
+        private static bool IsThirteenDigitChallan(string challanNo)
+        {
+            if (challanNo == null || challanNo.Length != 13)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < challanNo.Length; i++)
+            {
+                if (challanNo[i] < '0' || challanNo[i] > '9')
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private static void CopyTruckdatToSecondary(string challanNo, string grossSlipNo)
+        {
+            decimal challanValue = decimal.Parse(challanNo, System.Globalization.CultureInfo.InvariantCulture);
+            decimal grossSlipValue = decimal.Parse(grossSlipNo, System.Globalization.CultureInfo.InvariantCulture);
+
+            using (SqlConnection sourceConnection = new SqlConnection(Constr.constr))
+            {
+                sourceConnection.Open();
+                using (SqlTransaction sourceTransaction = sourceConnection.BeginTransaction(IsolationLevel.Serializable))
+                {
+                    DataTable truckData = new DataTable();
+                    using (SqlCommand selectCommand = new SqlCommand(
+                        "SELECT * FROM dbo.truckdat WITH (UPDLOCK, HOLDLOCK) WHERE T_GETPASS = @GrossSlipNo AND T_CHALLAN = @ChallanNo",
+                        sourceConnection, sourceTransaction))
+                    {
+                        selectCommand.Parameters.Add("@GrossSlipNo", SqlDbType.Decimal).Value = grossSlipValue;
+                        selectCommand.Parameters["@GrossSlipNo"].Precision = 9;
+                        selectCommand.Parameters["@GrossSlipNo"].Scale = 0;
+                        selectCommand.Parameters.Add("@ChallanNo", SqlDbType.Decimal).Value = challanValue;
+                        selectCommand.Parameters["@ChallanNo"].Precision = 13;
+                        selectCommand.Parameters["@ChallanNo"].Scale = 0;
+
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(selectCommand))
+                        {
+                            adapter.Fill(truckData);
+                        }
+                    }
+
+                    if (truckData.Rows.Count != 1)
+                    {
+                        throw new InvalidOperationException("Expected exactly one source truckdat row, but found " + truckData.Rows.Count + ".");
+                    }
+
+                    using (SqlConnection destinationConnection = new SqlConnection(Constr.consec))
+                    {
+                        destinationConnection.Open();
+                        using (SqlTransaction destinationTransaction = destinationConnection.BeginTransaction(IsolationLevel.Serializable))
+                        {
+                            using (SqlCommand existingCommand = new SqlCommand(
+                                "SELECT COUNT(*) FROM dbo.truckdat WITH (UPDLOCK, HOLDLOCK) WHERE T_GETPASS = @GrossSlipNo AND T_CHALLAN = @ChallanNo",
+                                destinationConnection, destinationTransaction))
+                            {
+                                existingCommand.Parameters.Add("@GrossSlipNo", SqlDbType.Decimal).Value = grossSlipValue;
+                                existingCommand.Parameters["@GrossSlipNo"].Precision = 9;
+                                existingCommand.Parameters["@GrossSlipNo"].Scale = 0;
+                                existingCommand.Parameters.Add("@ChallanNo", SqlDbType.Decimal).Value = challanValue;
+                                existingCommand.Parameters["@ChallanNo"].Precision = 13;
+                                existingCommand.Parameters["@ChallanNo"].Scale = 0;
+
+                                if (Convert.ToInt32(existingCommand.ExecuteScalar()) != 0)
+                                {
+                                    throw new InvalidOperationException("A truckdat row for this challan and gross slip already exists in ISLDB_2627_B; the source row was kept.");
+                                }
+                            }
+
+                            DataTable sourceColumns = new DataTable();
+                            using (SqlCommand columnsCommand = new SqlCommand(
+                                "SELECT c.name FROM sys.columns c INNER JOIN sys.types t ON c.user_type_id = t.user_type_id WHERE c.object_id = OBJECT_ID(N'dbo.truckdat') AND c.is_computed = 0 AND t.name NOT IN (N'timestamp', N'rowversion') ORDER BY c.column_id",
+                                sourceConnection, sourceTransaction))
+                            using (SqlDataAdapter adapter = new SqlDataAdapter(columnsCommand))
+                            {
+                                adapter.Fill(sourceColumns);
+                            }
+
+                            using (SqlBulkCopy bulkCopy = new SqlBulkCopy(
+                                destinationConnection,
+                                SqlBulkCopyOptions.KeepIdentity | SqlBulkCopyOptions.CheckConstraints | SqlBulkCopyOptions.FireTriggers,
+                                destinationTransaction))
+                            {
+                                bulkCopy.DestinationTableName = "dbo.truckdat";
+                                foreach (DataRow column in sourceColumns.Rows)
+                                {
+                                    string columnName = column["name"].ToString();
+                                    if (truckData.Columns.Contains(columnName))
+                                    {
+                                        bulkCopy.ColumnMappings.Add(columnName, columnName);
+                                    }
+                                }
+                                bulkCopy.WriteToServer(truckData);
+                            }
+
+                            using (SqlCommand rateCommand = new SqlCommand(
+                                "dbo.GW_B_UPDATE_TK_RATE",
+                                destinationConnection,
+                                destinationTransaction))
+                            {
+                                rateCommand.CommandType = CommandType.StoredProcedure;
+
+                                SqlParameter grossSlipParameter = rateCommand.Parameters.Add("@GrossSlipNo", SqlDbType.Decimal);
+                                grossSlipParameter.Precision = 8;
+                                grossSlipParameter.Scale = 0;
+                                grossSlipParameter.Value = grossSlipValue;
+
+                                SqlParameter challanParameter = rateCommand.Parameters.Add("@ChallanNo", SqlDbType.Decimal);
+                                challanParameter.Precision = 13;
+                                challanParameter.Scale = 0;
+                                challanParameter.Value = challanValue;
+
+                                rateCommand.ExecuteNonQuery();
+                            }
+
+                            using (SqlCommand verifyCommand = new SqlCommand(
+                                "SELECT COUNT(*) FROM dbo.truckdat WHERE T_GETPASS = @GrossSlipNo AND T_CHALLAN = @ChallanNo",
+                                destinationConnection, destinationTransaction))
+                            {
+                                verifyCommand.Parameters.Add("@GrossSlipNo", SqlDbType.Decimal).Value = grossSlipValue;
+                                verifyCommand.Parameters["@GrossSlipNo"].Precision = 9;
+                                verifyCommand.Parameters["@GrossSlipNo"].Scale = 0;
+                                verifyCommand.Parameters.Add("@ChallanNo", SqlDbType.Decimal).Value = challanValue;
+                                verifyCommand.Parameters["@ChallanNo"].Precision = 13;
+                                verifyCommand.Parameters["@ChallanNo"].Scale = 0;
+
+                                if (Convert.ToInt32(verifyCommand.ExecuteScalar()) != 1)
+                                {
+                                    throw new InvalidOperationException("The secondary truckdat row could not be verified; the source row was kept.");
+                                }
+                            }
+
+                            destinationTransaction.Commit();
+                        }
+                    }
+
+                    sourceTransaction.Commit();
+                }
+            }
+        }
+
         private void CardFirst()
         {
             #region timer code
@@ -1082,6 +1244,7 @@ namespace CaneDevelopment.Weighment
             GroDatetime = Convert.ToDateTime(dt.Rows[0]["T_GR_DATE_TIME"].ToString());
             txtGrossTime.Text = dt.Rows[0]["GROSSTM"].ToString();
             STANDARD_TARE_WEIGHT = Convert.ToDouble(dt.Rows[0]["STTARE"].ToString());
+            trfCnt = Convert.ToInt32(dt.Rows[0]["T_TRF_CNT"].ToString());
             if (GWControl.FACTORY_CODE == 55)
             {
                 LBLSTareWeight.Text = "STARE WEIGHT:" + STANDARD_TARE_WEIGHT.ToString("0.00");

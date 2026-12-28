@@ -259,7 +259,8 @@ TT_NO,   TT_CHLN,  TT_CNT,  TT_TRUCK, c_name ,TT_TP_CD,  TT_LD_CD, TT_A_CDT,TT_A
         string PLOTNILL,
         string KACHA_NO_UPDATE,
         string FactoryVehcleNo,
-        string ModeGroup
+        string ModeGroup,
+        string TT_TRF_CNT = "0"
             )
         {
             try
@@ -315,6 +316,7 @@ TT_NO,   TT_CHLN,  TT_CNT,  TT_TRUCK, c_name ,TT_TP_CD,  TT_LD_CD, TT_A_CDT,TT_A
                     cmd.Parameters.Add(new SqlParameter("FACTORYVEHCLENO", FactoryVehcleNo));
                     cmd.Parameters.Add(new SqlParameter("KACHA_NO_UPDATE", KACHA_NO_UPDATE));
                     cmd.Parameters.Add(new SqlParameter("MODEGRP", ModeGroup));
+                    cmd.Parameters.Add(new SqlParameter("TT_TRF_CNT", TT_TRF_CNT));
                     SqlParameter spResult = new SqlParameter("res", SqlDbType.VarChar, 100);
                     spResult.Direction = ParameterDirection.Output;
                     cmd.Parameters.Add(spResult);

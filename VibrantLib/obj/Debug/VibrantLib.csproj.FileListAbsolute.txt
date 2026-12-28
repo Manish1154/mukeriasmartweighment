@@ -23,3 +23,45 @@ D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\VibrantLib\obj\Debug
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\VibrantLib\obj\Debug\VibrantLib.csproj.CopyComplete
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\VibrantLib\obj\Debug\VibrantLib.dll
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\VibrantLib\obj\Debug\VibrantLib.pdb
+D:\YaduManual\BirlaGate2627\VibrantLib\obj\Debug\VibrantLib.csproj.AssemblyReference.cache
+D:\YaduManual\BirlaGate2627\VibrantLib\obj\Debug\VibrantLib.dll
+D:\YaduManual\BirlaGate2627\VibrantLib\obj\Debug\VibrantLib.pdb
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\Debug\VibrantLib.dll.config
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\Debug\VibrantLib.dll
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\Debug\VibrantLib.pdb
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\Debug\AxInterop.AXVLC.dll
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\Debug\EntityFramework.dll
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\Debug\EntityFramework.SqlServer.dll
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\Debug\sql_san.dll
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\Debug\Vibrantdblib.dll
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\Debug\Vibrantdblib.pdb
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\Debug\EntityFramework.xml
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\Debug\EntityFramework.SqlServer.xml
+D:\YaduManual\BirlaGate2627\VibrantLib\bin\Debug\sql_san.pdb
+D:\YaduManual\BirlaGate2627\VibrantLib\obj\Debug\Interop.AXVLC.dll
+D:\YaduManual\BirlaGate2627\VibrantLib\obj\Debug\VibrantLib.csproj.ResolveComReference.cache
+D:\YaduManual\BirlaGate2627\VibrantLib\obj\Debug\VibrantLib.Controls.headinglabel.resources
+D:\YaduManual\BirlaGate2627\VibrantLib\obj\Debug\VibrantLib.csproj.GenerateResource.cache
+D:\YaduManual\BirlaGate2627\VibrantLib\obj\Debug\VibrantLib.csproj.CoreCompileInputs.cache
+D:\YaduManual\BirlaGate2627\VibrantLib\obj\Debug\VibrantLib.csproj.Up2Date
+C:\Users\VIB\AppData\Local\Temp\WeightB-verify\VibrantLib.dll.config
+C:\Users\VIB\AppData\Local\Temp\WeightB-verify\VibrantLib.dll
+C:\Users\VIB\AppData\Local\Temp\WeightB-verify\VibrantLib.pdb
+C:\Users\VIB\AppData\Local\Temp\WeightB-payment-update-framework\VibrantLib.dll.config
+C:\Users\VIB\AppData\Local\Temp\WeightB-payment-update-framework\VibrantLib.dll
+C:\Users\VIB\AppData\Local\Temp\WeightB-payment-update-framework\VibrantLib.pdb
+C:\Users\VIB\AppData\Local\Temp\WeightB-mdipayment-framework\VibrantLib.dll.config
+C:\Users\VIB\AppData\Local\Temp\WeightB-mdipayment-framework\VibrantLib.dll
+C:\Users\VIB\AppData\Local\Temp\WeightB-mdipayment-framework\VibrantLib.pdb
+C:\Users\VIB\AppData\Local\Temp\WeightB-checklist-payments\VibrantLib.dll.config
+C:\Users\VIB\AppData\Local\Temp\WeightB-checklist-payments\VibrantLib.dll
+C:\Users\VIB\AppData\Local\Temp\WeightB-checklist-payments\VibrantLib.pdb
+C:\Users\VIB\AppData\Local\Temp\WeightB-checklist-payments-final\VibrantLib.dll.config
+C:\Users\VIB\AppData\Local\Temp\WeightB-checklist-payments-final\VibrantLib.dll
+C:\Users\VIB\AppData\Local\Temp\WeightB-checklist-payments-final\VibrantLib.pdb
+C:\Users\VIB\AppData\Local\Temp\WeightB-pdf-export-fix\VibrantLib.dll.config
+C:\Users\VIB\AppData\Local\Temp\WeightB-pdf-export-fix\VibrantLib.dll
+C:\Users\VIB\AppData\Local\Temp\WeightB-pdf-export-fix\VibrantLib.pdb
+C:\Users\VIB\AppData\Local\Temp\WeightB-mdi-maximize\VibrantLib.dll.config
+C:\Users\VIB\AppData\Local\Temp\WeightB-mdi-maximize\VibrantLib.dll
+C:\Users\VIB\AppData\Local\Temp\WeightB-mdi-maximize\VibrantLib.pdb

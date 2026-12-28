@@ -484,7 +484,7 @@ namespace CaneDevelopment.Weighment
             txtBindingFlag.Text = dt.Rows[0]["T_TOKEN_JOONA"].ToString();
             txtVarietyCheckerCode.Text = dt.Rows[0]["TK_VAR_C_CODE"].ToString();
             txtVarietyCheckerName.Text = dt.Rows[0]["CL_NAME"].ToString();
-            txtManualTokenNo.Text = dt.Rows[0]["TK_KACHA_NO"].ToString();
+            txtManualTokenNo.Text = dt.Rows[0]["TK_MANUAL_TK_NO"].ToString();
             //txtTrolleyMake.Text = dt.Rows[0]["TK_TR_MAKE"].ToString();
             // CBTrolleyMake.Text = dt.Rows[0]["TK_TR_MAKE"].ToString();
             //if (GWControl.PURCHASE_GROSS_TROLLEY_MAKE_UPDATE == 1)

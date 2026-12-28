@@ -142,8 +142,8 @@ namespace CaneDevelopment.Weighments.Enquiry
             {
                 try
                 {
-                    string WtString = EncryptData.Decrypt(Ds.Tables[0].Rows[CurVal - 1]["M_str1"].ToString(), "we2020pi", "we2020sk");
-                    lblEncrptedGross.Text = WtString;
+                    //string WtString = EncryptData.Decrypt(Ds.Tables[0].Rows[CurVal - 1]["M_str1"].ToString(), "we2020pi", "we2020sk");
+                    //lblEncrptedGross.Text = WtString;
                 }
                 catch (Exception EX)
                 {
@@ -155,8 +155,8 @@ namespace CaneDevelopment.Weighments.Enquiry
             {
                 try
                 {
-                    string WtString = EncryptData.Decrypt(Ds.Tables[0].Rows[CurVal - 1]["M_str2"].ToString(), "we2020pi", "we2020sk");
-                    lblEncrptedTare.Text = WtString;
+                    //string WtString = EncryptData.Decrypt(Ds.Tables[0].Rows[CurVal - 1]["M_str2"].ToString(), "we2020pi", "we2020sk");
+                    //lblEncrptedTare.Text = WtString;
                 }
                 catch (Exception EX)
                 {

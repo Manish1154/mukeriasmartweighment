@@ -492,6 +492,20 @@ namespace CaneDevelopment.Tool
                 frmTextReportView frm = new frmTextReportView();
                 frm.ShowDialog();
             }
+            else if (MFileName.Length > 0 && MFileName.Contains("VIEW_PRE_TOKEN_PRINT.purformat"))
+            {
+                string Query = "SELECT top(1) * FROM VIEW_PRE_TOKEN_PRINT";
+                DataTable PurchyData = OracleDb.get_Table(Query, Constr.constr);
+                if (PurchyData == null || PurchyData.Rows.Count == 0)
+                {
+                    MessageBox.Show("Data Not Found");
+                    return;
+                }
+                GWControl Ctrl = new GWControl();
+                Ctrl.GetPurchyData(10, PurchyData, true);
+                frmTextReportView frm = new frmTextReportView();
+                frm.ShowDialog();
+            }
             else
             {
                 MessageBox.Show("Invalid File");

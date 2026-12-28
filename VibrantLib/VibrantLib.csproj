@@ -87,9 +87,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\EntityFramework.6.1.3\lib\net40\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
-    <Reference Include="sql_san">
-      <HintPath>..\sql_san\sql_san\bin\Debug\sql_san.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.configuration" />
@@ -339,6 +336,7 @@
     <Compile Include="Classes\Weighment\PurGross.cs" />
     <Compile Include="Classes\Weighment\PurTare.cs" />
     <Compile Include="Classes\Weighment\PurTokenCaneWt.cs" />
+    <Compile Include="Classes\Weighment\PreTokenData.cs" />
     <Compile Include="Classes\Weighment\SetDate.cs" />
     <Compile Include="Classes\Weighment\Tare.cs" />
     <Compile Include="Classes\Weighment\TGT.cs" />
@@ -1130,6 +1128,11 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\sql_san\sql_san\sql_san.csproj">
+      <Project>{91E901C0-6FD0-4CF8-9E5C-AF16CAC15A82}</Project>
+      <Name>sql_san</Name>
+      <SetPlatform>Platform=x86</SetPlatform>
+    </ProjectReference>
     <ProjectReference Include="..\Vibrantdblib\Vibrantdblib.csproj">
       <Project>{2363cac9-b53f-47d1-8f54-85b3c8c5f4c7}</Project>
       <Name>Vibrantdblib</Name>

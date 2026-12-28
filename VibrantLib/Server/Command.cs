@@ -91,6 +91,49 @@ namespace VibrantLib.Server
             #endregion
         }
 
+        public bool CopyTokenImageToServer(string filename, out string message)
+        {
+            message = "";
+            if (GWControl.CHECK_IMAGE_TRANSFER_BEFORE_SAVE_TRAN == 2)
+                return true;
+
+            try
+            {
+                if (string.IsNullOrWhiteSpace(filename) || Path.GetFileName(filename) != filename)
+                    throw new ArgumentException("Invalid image filename.");
+                if (string.IsNullOrWhiteSpace(GWControl.FTPIP))
+                    throw new ArgumentException("Image FTP server is not configured.");
+
+                string path = Path.Combine(GWControl.IMAGE_FOLDER_PATH, filename);
+                Uri uri;
+                string address = "ftp://" + GWControl.FTPIP.TrimEnd('/') + "/" + Uri.EscapeDataString(filename);
+                if (!Uri.TryCreate(address, UriKind.Absolute, out uri) || uri.Scheme != Uri.UriSchemeFtp)
+                    throw new ArgumentException("Invalid image FTP server address.");
+
+                FtpWebRequest request = (FtpWebRequest)WebRequest.Create(uri);
+                request.Credentials = new NetworkCredential(GWControl.FTPUSER, GWControl.FTPPASSWORD);
+                request.Method = WebRequestMethods.Ftp.UploadFile;
+                request.Timeout = 15000;
+                request.ReadWriteTimeout = 15000;
+                using (FileStream image = File.OpenRead(path))
+                using (Stream destination = request.GetRequestStream())
+                    image.CopyTo(destination);
+                using (FtpWebResponse response = (FtpWebResponse)request.GetResponse())
+                {
+                    if ((int)response.StatusCode < 200 || (int)response.StatusCode >= 300)
+                        throw new WebException("Image FTP server did not confirm the upload.");
+                }
+                return true;
+            }
+            catch (Exception ex) when (ex is IOException || ex is WebException ||
+                ex is UnauthorizedAccessException || ex is ArgumentException ||
+                ex is NotSupportedException || ex is System.Security.SecurityException)
+            {
+                message = ex.Message;
+                return GWControl.CHECK_IMAGE_TRANSFER_BEFORE_SAVE_TRAN != 1;
+            }
+        }
+
         public Stream CopyServerToLocal(string fileName)
         {
             //string command = @"net use /delete " + downloadserverpath;

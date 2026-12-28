@@ -27,6 +27,11 @@ namespace VibrantLib.Classes
             get;
             set;
         }
+        public static string consec
+        {
+            get;
+            set;
+        }
         public static SqlConnection TransCon { get; set; }
         public static string currentuser { get; set; }
         public static string UserName { get; set; }

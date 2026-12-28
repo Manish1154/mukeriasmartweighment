@@ -479,7 +479,7 @@ namespace CaneDevelopment.Weighment
             txtBindingFlag.Text = dt.Rows[0]["T_TOKEN_JOONA"].ToString();
             txtVarietyCheckerCode.Text = dt.Rows[0]["TK_VAR_C_CODE"].ToString();
             txtVarietyCheckerName.Text = dt.Rows[0]["CL_NAME"].ToString();
-            txtManualTokenNo.Text = dt.Rows[0]["TK_KACHA_NO"].ToString();
+            txtManualTokenNo.Text = dt.Rows[0]["TK_MANUAL_TK_NO"].ToString();
             //txtTrolleyMake.Text = dt.Rows[0]["TK_TR_MAKE"].ToString();
             CBTrolleyMake.Text = dt.Rows[0]["TK_TR_MAKE"].ToString();
             if (GWControl.PURCHASE_GROSS_TROLLEY_MAKE_UPDATE == 1)
@@ -1233,7 +1233,7 @@ namespace CaneDevelopment.Weighment
                             return;
                         }
                         string Action = "", Anumber = "", RefIndent = "0";
-                        string PrToken = Gross.getLastGrossWt(ModeGroup, out Action, out Anumber, out RefIndent);
+                        string PrToken = Gross.getLastGrossWtByCounter( out Action, out Anumber, out RefIndent);
                         if (PrToken != "")
                         {
                             string Wt = GWControl.PURCHASE_GROSS_CONSECUTIVE_WEIGHT_IN_KG.ToString();
@@ -1244,7 +1244,7 @@ namespace CaneDevelopment.Weighment
                             }
                             else
                             {
-                                GWControl.InsertAbnormal("1", txtTokenNo.Text.Trim(), Anumber, "99", "0", txtCounterNo.Text, "2", "21", "0", "0", "Purchase Gross(KG):" + _TempWeight + " Cons.Wt.Diff.(KG):" + Wt + "");
+                                GWControl.InsertAbnormal("1", txtTokenNo.Text.Trim(), Anumber, "99", "0", txtCounterNo.Text, "2", "21", "0", "0", "Purchase Gross(KG):" + _TempWeight + "Previous Gross(KG) Cons.Wt.Diff.(KG):" + Wt + "");
                                 //if (GWControl.SetData(61).ToString() != txtTokenNo.Text.Trim())
                                 if (!GWControl.CheckAbnormalAllow("1", txtTokenNo.Text.Trim(), "21"))
                                 {

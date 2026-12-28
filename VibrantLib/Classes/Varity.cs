@@ -172,16 +172,17 @@ namespace VibrantLib.Classes
 
         public string get_Variety_name(string code)
         {
-            return "";
-            //return get_text_data("select vr_name from variety where vr_code=@code ", new SqlParameter("code", code));
+            string Query  = "select name vr_name from GlobalVariety where code='" + code + "'";
+           
+            return oracle.OracleDb.get_String(Query, Constr.constr);
         }
 
         public string GetVarityName(string code,string CaneType)
         {
-            string Query = "select vr_name from VIB_VARIETY where vr_code='" + code + "' and vr_catg='" + CaneType + "'";
+            string Query = "select name vr_name from GlobalVariety where code='" + code + "' and SucroseType='" + CaneType + "'";
             if (CaneType == "0")
             {
-                Query = "select vr_name from VIB_VARIETY where vr_code='" + code + "'";
+                Query = "select name vr_name from GlobalVariety where code='" + code + "'";
             }
             return oracle.OracleDb.get_String(Query, Constr.constr);
         }

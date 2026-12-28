@@ -335,3 +335,21 @@ D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\sql_san\sql_san\obj\
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\sql_san\sql_san\obj\x86\Debug\sql_san.csproj.CoreCompileInputs.cache
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\sql_san\sql_san\obj\x86\Debug\sql_san.dll
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\sql_san\sql_san\obj\x86\Debug\sql_san.pdb
+D:\Mukeria\Mukeria\sql_san\sql_san\bin\Debug\sql_san.dll
+D:\Mukeria\Mukeria\sql_san\sql_san\bin\Debug\sql_san.pdb
+D:\Mukeria\Mukeria\sql_san\sql_san\obj\x86\Debug\sql_san.csprojAssemblyReference.cache
+D:\Mukeria\Mukeria\sql_san\sql_san\obj\x86\Debug\sql_san.helpdialog.resources
+D:\Mukeria\Mukeria\sql_san\sql_san\obj\x86\Debug\sql_san.SForm.resources
+D:\Mukeria\Mukeria\sql_san\sql_san\obj\x86\Debug\sql_san.san_grid.resources
+D:\Mukeria\Mukeria\sql_san\sql_san\obj\x86\Debug\sql_san.san_required.resources
+D:\Mukeria\Mukeria\sql_san\sql_san\obj\x86\Debug\sql_san.splace.resources
+D:\Mukeria\Mukeria\sql_san\sql_san\obj\x86\Debug\sql_san.information_panel.resources
+D:\Mukeria\Mukeria\sql_san\sql_san\obj\x86\Debug\sql_san.Lbl_panel.resources
+D:\Mukeria\Mukeria\sql_san\sql_san\obj\x86\Debug\sql_san.listboxhelp.resources
+D:\Mukeria\Mukeria\sql_san\sql_san\obj\x86\Debug\sql_san.sql_san.s_panel.resources
+D:\Mukeria\Mukeria\sql_san\sql_san\obj\x86\Debug\sql_san.reportgrid.resources
+D:\Mukeria\Mukeria\sql_san\sql_san\obj\x86\Debug\sql_san.Resource.resources
+D:\Mukeria\Mukeria\sql_san\sql_san\obj\x86\Debug\sql_san.csproj.GenerateResource.cache
+D:\Mukeria\Mukeria\sql_san\sql_san\obj\x86\Debug\sql_san.csproj.CoreCompileInputs.cache
+D:\Mukeria\Mukeria\sql_san\sql_san\obj\x86\Debug\sql_san.dll
+D:\Mukeria\Mukeria\sql_san\sql_san\obj\x86\Debug\sql_san.pdb

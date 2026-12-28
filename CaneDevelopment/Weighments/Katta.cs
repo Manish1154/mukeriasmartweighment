@@ -276,7 +276,7 @@ namespace CaneDevelopment.Master
                     int _num = num + 1;
                     if (KattaNumber == null && userActions1.IsSaveAllowed())
                     {
-                        if (objKatta.Insertkanta(_num.ToString(), txtKattaNumber.Text.Trim(), txtmachineip.Text.Trim(), txtmachineid.Text.Trim(), txt_IP_I.Text.Trim(), txt_User_I.Text.Trim(), txt_Pass_I.Text.Trim(), txt_IP_II.Text.Trim(), txt_User_II.Text.Trim(), txt_Pass_II.Text.Trim(), ddlcameramode.SelectedIndex.ToString(), PToken, PGross, PTare, PExitCounter, CToken, CGross, CTare, CExitCounter, K_WeightPortName, K_ButtonPortName, K_LptPurchase, K_LptCentre, _BAUDRATE.ToString(), _DIGITIZERTYPE.ToString(), K_TOKWB, K_SEQ_FREE, k_voice, k_trafficlight, K_TrafficLightPort))
+                        if (objKatta.Insertkanta(_num.ToString(), txtKattaNumber.Text.Trim(), txtmachineip.Text.Trim(), txtmachineid.Text.Trim(), txt_IP_I.Text.Trim(), txt_User_I.Text.Trim(), txt_Pass_I.Text.Trim(), txt_IP_II.Text.Trim(), txt_User_II.Text.Trim(), txt_Pass_II.Text.Trim(), ddlcameramode.SelectedIndex.ToString(), PToken, PGross, PTare, PExitCounter, CToken, CGross, CTare, CExitCounter, K_WeightPortName, K_ButtonPortName, K_LptPurchase, K_LptCentre, _BAUDRATE.ToString(), _DIGITIZERTYPE.ToString(), K_TOKWB, K_SEQ_FREE, k_voice, k_trafficlight, K_TrafficLightPort, txtAIUrl.Text.Trim(), cbAIImplement.Checked))
                         {
                             MessageBox.Show("Added Successfully");
                             Reset();
@@ -286,7 +286,7 @@ namespace CaneDevelopment.Master
                     }
                     else if (userActions1.IsUpdateAllowed())
                     {
-                        if (objKatta.Updatekanta(KattaNumber, txtKattaNumber.Text.Trim(), txtmachineip.Text.Trim(), txtmachineid.Text.Trim(), txt_IP_I.Text.Trim(), txt_User_I.Text.Trim(), txt_Pass_I.Text.Trim(), txt_IP_II.Text.Trim(), txt_User_II.Text.Trim(), txt_Pass_II.Text.Trim(), ddlcameramode.SelectedIndex.ToString(), PToken, PGross, PTare, PExitCounter, CToken, CGross, CTare, CExitCounter, K_WeightPortName, K_ButtonPortName, K_LptPurchase, K_LptCentre, _BAUDRATE.ToString(), _DIGITIZERTYPE.ToString(), K_TOKWB, K_SEQ_FREE, k_voice, k_trafficlight, K_TrafficLightPort, K_SENSOR, K_SENSOR_DIRECTION))
+                        if (objKatta.Updatekanta(KattaNumber, txtKattaNumber.Text.Trim(), txtmachineip.Text.Trim(), txtmachineid.Text.Trim(), txt_IP_I.Text.Trim(), txt_User_I.Text.Trim(), txt_Pass_I.Text.Trim(), txt_IP_II.Text.Trim(), txt_User_II.Text.Trim(), txt_Pass_II.Text.Trim(), ddlcameramode.SelectedIndex.ToString(), PToken, PGross, PTare, PExitCounter, CToken, CGross, CTare, CExitCounter, K_WeightPortName, K_ButtonPortName, K_LptPurchase, K_LptCentre, _BAUDRATE.ToString(), _DIGITIZERTYPE.ToString(), K_TOKWB, K_SEQ_FREE, k_voice, k_trafficlight, K_TrafficLightPort, K_SENSOR, K_SENSOR_DIRECTION, txtAIUrl.Text.Trim(), cbAIImplement.Checked))
                         {
                             //new objKatta.UpdateLogData(Session["Factory"].ToString(), dtOld, dtNew, "Centre", "update", Session["WID"].ToString(), "c_code");
                             if (OLDVareitySlip != txtVarietySlip.Text.Trim())
@@ -533,6 +533,7 @@ namespace CaneDevelopment.Master
             CbToeknweb.Checked = false;
             CbSeqFree.Checked = false;
             CbVoice.Checked = false;
+            cbAIImplement.Checked = false;
             chktrafficlight.Checked = false;
             cbSensorDirection.Checked = false;
             cbSensorImplement.Checked = false;
@@ -543,6 +544,7 @@ namespace CaneDevelopment.Master
             cmbTrafficLight.SelectedIndex = -1;
             txtDIGITIZERTYPE.Text = "";
             txtBAUDRATE.Text = "";
+            txtAIUrl.Text = "";
             if (GWControl.FACTORY_CODE == 50)
             {
                 txtVarietySlip.Text = "";
@@ -618,6 +620,8 @@ namespace CaneDevelopment.Master
                 if (dr != null)
                 {
                     txtKattaNumber.Text = dr["K_KANTA_Name"].ToString();
+                    txtAIUrl.Text = dr["K_AI_API_URL"].ToString();
+                    cbAIImplement.Checked = Convert.ToInt32(dr["K_AI"]) == 1;
                     txt_IP_I.Text = dr["K_CameraI_IP"].ToString();
                     OldIP1 = dr["K_CameraI_IP"].ToString();
                     txt_User_I.Text = dr["K_CameraI_User"].ToString();
@@ -700,7 +704,7 @@ namespace CaneDevelopment.Master
                     }
                 }
             }
-            catch (Exception ex) { }
+            catch (Exception ex) { MessageBox.Show("Unable to load Kanta details: " + ex.Message); }
         }
 
         //private void setcheckedlistdataFromCode(string modecodes)

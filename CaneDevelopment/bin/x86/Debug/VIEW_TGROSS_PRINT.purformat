@@ -29,7 +29,7 @@
       </ViewElement>
       <ViewElement xsi:type="ValueElement" Name="" ViewType="txtValue" PointX="20" PointY="40">
         <Value>TRUCK GROSS SLIP</Value>
-        <Row>2</Row>
+        <Row>1</Row>
         <Column>1</Column>
       </ViewElement>
       <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="220" PointY="40">
@@ -173,7 +173,7 @@
         <Column>15</Column>
       </ViewElement>
       <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="20" PointY="220">
-        <Value>Challan Date</Value>
+        <Value>CATEG</Value>
         <Row>11</Row>
         <Column>1</Column>
       </ViewElement>
@@ -183,7 +183,7 @@
         <Column>13</Column>
       </ViewElement>
       <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="134" PointY="220">
-        <Value>T_D_CNDT</Value>
+        <Value>T_CATEG_NAME</Value>
         <Row>11</Row>
         <Column>15</Column>
       </ViewElement>
@@ -200,7 +200,7 @@
       <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="374" PointY="220">
         <Value>T_GROSS</Value>
         <Row>17</Row>
-        <Column>18</Column>
+        <Column>15</Column>
       </ViewElement>
       <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="20" PointY="180">
         <Value>Centre Code</Value>
@@ -285,7 +285,7 @@
       <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="374" PointY="200">
         <Value>T_TRUCK</Value>
         <Row>16</Row>
-        <Column>18</Column>
+        <Column>15</Column>
       </ViewElement>
       <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="40" PointY="300">
         <Value />
@@ -318,7 +318,7 @@
         <Column>15</Column>
       </ViewElement>
       <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="190" PointY="240">
-        <Value>Tr_NAME</Value>
+        <Value>TP_NAME</Value>
         <Row>12</Row>
         <Column>18</Column>
       </ViewElement>
@@ -343,7 +343,7 @@
         <Column>18</Column>
       </ViewElement>
       <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="20" PointY="280">
-        <Value>Clerk Name</Value>
+        <Value>SHIFT</Value>
         <Row>14</Row>
         <Column>1</Column>
       </ViewElement>
@@ -378,7 +378,7 @@
         <Column>77</Column>
       </ViewElement>
       <ViewElement xsi:type="ValueElement" Name="" ViewType="TXTVALUE" PointX="513" PointY="80">
-        <Value>2024-25</Value>
+        <Value>2026-27</Value>
         <Row>4</Row>
         <Column>30</Column>
       </ViewElement>
@@ -398,9 +398,9 @@
         <Column>1</Column>
       </ViewElement>
       <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="134" PointY="280">
-        <Value>T_CCLERK</Value>
+        <Value>T_SHIFT</Value>
         <Row>14</Row>
-        <Column>18</Column>
+        <Column>15</Column>
       </ViewElement>
       <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="440" PointY="220">
         <Value>(Qtls.)</Value>
@@ -423,14 +423,19 @@
         <Column>13</Column>
       </ViewElement>
       <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="134" PointY="300">
-        <Value>T_G_CLERK</Value>
+        <Value>Opr</Value>
         <Row>15</Row>
-        <Column>18</Column>
+        <Column>15</Column>
       </ViewElement>
       <ViewElement xsi:type="ValueElement" Name="" ViewType="TXTVALUE" PointX="247" PointY="43">
-        <Value>BINDALS PAERS MILLS LTD,UNIT-SUGAR &amp; DISTILLERY</Value>
+        <Value />
         <Row>1</Row>
         <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="171" PointY="43">
+        <Value>T_REPRINT</Value>
+        <Row>1</Row>
+        <Column>15</Column>
       </ViewElement>
     </page>
   </report>

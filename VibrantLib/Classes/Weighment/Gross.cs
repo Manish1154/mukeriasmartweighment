@@ -153,7 +153,7 @@ namespace VibrantLib.Classes.Weighment
                             , ISNULL(MD_MIN_TARE, 0) AS md_min_tr
                             , ISNULL(MD_MAX_TARE_LIMIT, 0) AS md_max_tr,
                             FORMAT(T_GR_DATE_TIME, 'dd-MM-yyyy HH:mm')GROSSTM
-                            ,T_GR_FIMG ,  T_GR_BIMG,C_JOONA,VIB_TRUCKS.TR_TARE AS STTARE,ISNULL(C_TP_RATE,0)C_TP_RATE,TR_NoVoice
+                            ,T_GR_FIMG ,  T_GR_BIMG,C_JOONA,isnull(VIB_TRUCKS.TR_TARE,0) AS STTARE,ISNULL(C_TP_RATE,0)C_TP_RATE,TR_NoVoice,T_TRF_CNT
                             from VIB_TRUCKDAT
                             left outer join VIB_TRANS t on t.tp_code = T_TP_CD
                             left outer join VIB_LOADER l on l.ld_code = T_LD_CD
@@ -168,7 +168,7 @@ namespace VibrantLib.Classes.Weighment
         public string getLastGrossWt(out string Action, out string Anumber, out string RefCentre, out string RefChallan)
         {
             string Query = "", RETURNVAL = "";           
-            Query = "select TOP(1) T_TOKEN ANO, T_GROSS WEIGHT,'GROSS' ACTION,t_challan,t_centre from VIB_TRUCKDAT ORDER BY T_GR_DATE_TIME desc ";
+            Query = "select TOP(1) T_TOKEN ANO, T_GROSS WEIGHT,'GROSS' ACTION,t_challan,t_centre from VIB_TRUCKDAT where T_GR_WB_NO='"+ GWControl.KANTA_COUNTERNO + "' ORDER BY T_GR_DATE_TIME desc ";
             DataRow Lastwt = oracle.OracleDb.get_DataRow(Query, Constr.constr);         
             if (Lastwt == null)
             {

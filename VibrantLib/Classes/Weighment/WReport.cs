@@ -36,7 +36,7 @@ namespace VibrantLib.Classes.Weighment
         }
         public DataTable GetondateCrushData(string getdt)
         {
-            return OracleDb.get_Dataset(@"select md_code_grp as M_mode,count(*) as Nof, ISNULL(sum(m_gross-m_tare-m_joona),0) as Net_wt from vib_mill_pur left join vib_modes on md_code=m_mode where CAST(m_date AS DATE)='" + getdt + "' and m_centre in (100,98)   Group by md_code_grp  Order by m_mode", Constr.constr).Tables[0];
+            return OracleDb.get_Dataset(@"select md_code_grp as M_mode,count(*) as Nof, ISNULL(sum(m_gross-m_tare-m_joona),0) as Net_wt from vib_mill_pur left join vib_modes on md_code=m_mode where CAST(m_date AS DATE)='" + getdt + "' and m_centre in (1)   Group by md_code_grp  Order by m_mode", Constr.constr).Tables[0];
         }
         //public DataTable GetondateCrushDataupdatedup(string getdt)
         //{
@@ -45,24 +45,24 @@ namespace VibrantLib.Classes.Weighment
         //}
         public DataTable GetondateCrushDataupdatedup(string getdt)
         {
-            string q = "select md_code_grp as M_mode,count(*) as Nof, ISNULL(sum(m_gross-m_tare-m_joona),0) as Net_wt from vib_mill_pur left join vib_modes on md_code=m_mode where CAST(m_date AS DATE)='" + getdt + "' and m_centre in (100,98) and m_soc<50   Group by md_code_grp  Order by m_mode ";
+            string q = "select md_code_grp as M_mode,count(*) as Nof, ISNULL(sum(m_gross-m_tare-m_joona),0) as Net_wt from vib_mill_pur left join vib_modes on md_code=m_mode where CAST(m_date AS DATE)='" + getdt + "' and m_centre in (1) and m_soc<50   Group by md_code_grp  Order by m_mode ";
             return oracle.OracleDb.get_Table(q, Constr.constr);
         }
 
         public DataTable GetCrush(string getdt)
         {
-            string Query = @"select MD_CODE as tk_mode,MD_NAME, count(tk_mode) as Nof,cast(count(tk_mode)*dbo.getAvgp(MD_CODE,'" + getdt + "') as numeric(18,2))Wt,"+
+            string Query = @"select MD_CODE as tk_mode,MD_NAME, count(PTK_MODE) as Nof,cast(count(PTK_MODE)*dbo.getAvgp(MD_CODE,'" + getdt + "') as numeric(18,2))Wt,"+
 "(select count(*) from vib_Gross where gr_mode = md_code)gross,"+
 "cast((select count(*) from vib_Gross where gr_mode = md_code) * dbo.getAvgp(MD_CODE, '" + getdt + "') as numeric(18, 2))gWt,"+
-"(select count(*)  from vib_mill_pur where md_code = m_mode and CAST(m_date AS DATE)= '" + getdt + "' and m_centre in (100, 98))ondatecount,"+
-"(select ISNULL(sum(m_gross - m_tare - m_joona), 0)   from vib_mill_pur where md_code = m_mode and CAST(m_date AS DATE)= '" + getdt + "' and m_centre in (100, 98))ondateNet_wt,"+
-"(select cast(ISNULL(avg(m_gross - m_tare - m_joona), 0) as numeric(18, 2))   from vib_mill_pur where md_code = m_mode and CAST(m_date AS DATE)= '" + getdt + "' and m_centre in (100, 98))ondateavg,"+
-"(select count(*)  from vib_mill_pur where md_code = m_mode and CAST(m_date AS DATE)<= '" + getdt + "' and m_centre in (100, 98))todatecount,"+
-"(select ISNULL(sum(m_gross - m_tare - m_joona), 0)   from vib_mill_pur where md_code = m_mode and CAST(m_date AS DATE)<= '" + getdt + "' and m_centre in (100, 98))todateNet_wt,"+
-"(select cast(ISNULL(avg(m_gross - m_tare - m_joona), 0) as numeric(18, 2))   from vib_mill_pur where md_code = m_mode and CAST(m_date AS DATE)<= '" + getdt + "' and m_centre in (100, 98))todateavg"+
+"(select count(*)  from vib_mill_pur where md_code = m_mode and CAST(m_date AS DATE)= '" + getdt + "' and m_centre in (1))ondatecount,"+
+"(select ISNULL(sum(m_gross - m_tare - m_joona), 0)   from vib_mill_pur where md_code = m_mode and CAST(m_date AS DATE)= '" + getdt + "' and m_centre in (1))ondateNet_wt,"+
+"(select cast(ISNULL(avg(m_gross - m_tare - m_joona), 0) as numeric(18, 2))   from vib_mill_pur where md_code = m_mode and CAST(m_date AS DATE)= '" + getdt + "' and m_centre in (1))ondateavg,"+
+"(select count(*)  from vib_mill_pur where md_code = m_mode and CAST(m_date AS DATE)<= '" + getdt + "' and m_centre in (1))todatecount,"+
+"(select ISNULL(sum(m_gross - m_tare - m_joona), 0)   from vib_mill_pur where md_code = m_mode and CAST(m_date AS DATE)<= '" + getdt + "' and m_centre in (1))todateNet_wt,"+
+"(select cast(ISNULL(avg(m_gross - m_tare - m_joona), 0) as numeric(18, 2))   from vib_mill_pur where md_code = m_mode and CAST(m_date AS DATE)<= '" + getdt + "' and m_centre in (1))todateavg"+
 "           from vib_modes"+
 "           left outer join "+
-"vib_token on md_code = tk_mode "+
+"dbo.PreToken on md_code = PTK_MODE and PTK_DELETE = 0 and PTK_DATE = '" + getdt + "' "+
 "group by MD_CODE,MD_NAME "+
 "union all "+
 "select 99, 'Centre', (select count(*) from vib_t_token) as Nof,cast((select count(*) from vib_t_token) * dbo.getAvgc('" + getdt + "') as numeric(18, 2)),"+
@@ -80,25 +80,25 @@ namespace VibrantLib.Classes.Weighment
 
         public DataTable GetondateCrushDataupdatedbihar(string getdt)
         {
-            return OracleDb.get_Dataset(@"select md_code_grp as M_mode,count(*) as Nof, ISNULL(sum(m_gross-m_tare-m_joona),0) as Net_wt from vib_mill_pur left join vib_modes on md_code=m_mode where CAST(m_date AS DATE)='" + getdt + "' and m_centre in (100,98) and m_soc>50   Group by md_code_grp  Order by m_mode", Constr.constr).Tables[0];
+            return OracleDb.get_Dataset(@"select md_code_grp as M_mode,count(*) as Nof, ISNULL(sum(m_gross-m_tare-m_joona),0) as Net_wt from vib_mill_pur left join vib_modes on md_code=m_mode where CAST(m_date AS DATE)='" + getdt + "' and m_centre in (1) and m_soc>50   Group by md_code_grp  Order by m_mode", Constr.constr).Tables[0];
         }
         public DataTable GetondateCrushDataWD()
         {
-            return OracleDb.get_Dataset(@"select md_code_grp as M_mode,count(*) as Nof, ISNULL(sum(m_gross-m_tare-m_joona),0) as Net_wt from vib_mill_pur left join vib_modes on md_code=m_mode where  m_centre in (100,98)   Group by md_code_grp  Order by m_mode", Constr.constr).Tables[0];
+            return OracleDb.get_Dataset(@"select md_code_grp as M_mode,count(*) as Nof, ISNULL(sum(m_gross-m_tare-m_joona),0) as Net_wt from vib_mill_pur left join vib_modes on md_code=m_mode where  m_centre in (1)   Group by md_code_grp  Order by m_mode", Constr.constr).Tables[0];
         }
 
         public DataTable GettodayCrushData(string getdt)
         {
-            return OracleDb.get_Dataset(@"select md_code_grp as M_mode,count(*) as Nof, ISNULL(sum(m_gross-m_tare-m_joona),0) as Net_wt from vib_mill_pur left join vib_modes on md_code=m_mode where CAST(m_date AS DATE)<='" + getdt + "' and m_centre in (100,98)   Group by md_code_grp Order by m_mode", Constr.constr).Tables[0];
+            return OracleDb.get_Dataset(@"select md_code_grp as M_mode,count(*) as Nof, ISNULL(sum(m_gross-m_tare-m_joona),0) as Net_wt from vib_mill_pur left join vib_modes on md_code=m_mode where CAST(m_date AS DATE)<='" + getdt + "' and m_centre in (1)   Group by md_code_grp Order by m_mode", Constr.constr).Tables[0];
         }
         public DataTable GettodayCrushDataupdatedup(string getdt)
         {
-            string q = "select md_code_grp as M_mode,count(*) as Nof, ISNULL(sum(m_gross-m_tare-m_joona),0) as Net_wt from vib_mill_pur left join vib_modes on md_code=m_mode where CAST(m_date AS DATE)<='" + getdt + "' and m_centre in (100,98) and m_soc<50   Group by md_code_grp  Order by m_mode ";
+            string q = "select md_code_grp as M_mode,count(*) as Nof, ISNULL(sum(m_gross-m_tare-m_joona),0) as Net_wt from vib_mill_pur left join vib_modes on md_code=m_mode where CAST(m_date AS DATE)<='" + getdt + "' and m_centre in (1) and m_soc<50   Group by md_code_grp  Order by m_mode ";
             return oracle.OracleDb.get_Table(q, Constr.constr);
         }
         public DataTable GettodayCrushDataupdatedbihar(string getdt)
         {
-            return OracleDb.get_Dataset(@"select md_code_grp as M_mode,count(*) as Nof, ISNULL(sum(m_gross-m_tare-m_joona),0) as Net_wt from vib_mill_pur left join vib_modes on md_code=m_mode where CAST(m_date AS DATE)<='" + getdt + "' and m_centre in (100,98) and m_soc>50   Group by md_code_grp  Order by m_mode", Constr.constr).Tables[0];
+            return OracleDb.get_Dataset(@"select md_code_grp as M_mode,count(*) as Nof, ISNULL(sum(m_gross-m_tare-m_joona),0) as Net_wt from vib_mill_pur left join vib_modes on md_code=m_mode where CAST(m_date AS DATE)<='" + getdt + "' and m_centre in (1) and m_soc>50   Group by md_code_grp  Order by m_mode", Constr.constr).Tables[0];
         }
     }
 }

@@ -69,6 +69,8 @@
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.txtFactoryVehcleNo = new System.Windows.Forms.TextBox();
             this.txtManualTokenNo = new System.Windows.Forms.TextBox();
+            this.txtYardLineNo = new System.Windows.Forms.TextBox();
+            this.lblYardLineNo = new System.Windows.Forms.Label();
             this.label16 = new System.Windows.Forms.Label();
             this.txtTrolleyMake = new System.Windows.Forms.TextBox();
             this.label8 = new System.Windows.Forms.Label();
@@ -110,9 +112,12 @@
             this.label18 = new System.Windows.Forms.Label();
             this.san_form1 = new sql_san.san_form(this.components);
             this.panel4 = new System.Windows.Forms.Panel();
+            this.lblFrontCameraStatus = new System.Windows.Forms.Label();
+            this.lblBackCameraStatus = new System.Windows.Forms.Label();
+            this.cameraStatusTimer = new System.Windows.Forms.Timer(this.components);
             this.lblstatusError = new System.Windows.Forms.Label();
-            this.RealPlayWnd2 = new System.Windows.Forms.PictureBox();
-            this.RealPlayWnd1 = new System.Windows.Forms.PictureBox();
+            this.axVLCPlugin22 = new AxAXVLC.AxVLCPlugin2();
+            this.axVLCPlugin21 = new AxAXVLC.AxVLCPlugin2();
             this.lblError = new System.Windows.Forms.Label();
             this.groupBox4 = new System.Windows.Forms.GroupBox();
             this.btnRefresh = new System.Windows.Forms.Button();
@@ -160,8 +165,8 @@
             this.panel3.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel4.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.RealPlayWnd2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.RealPlayWnd1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.axVLCPlugin22)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.axVLCPlugin21)).BeginInit();
             this.groupBox4.SuspendLayout();
             this.groupBox5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PBTF)).BeginInit();
@@ -341,6 +346,8 @@
             // 
             // groupBox3
             // 
+            this.groupBox3.Controls.Add(this.txtYardLineNo);
+            this.groupBox3.Controls.Add(this.lblYardLineNo);
             this.groupBox3.Controls.Add(this.btnExit);
             this.groupBox3.Controls.Add(this.groupBox1);
             this.groupBox3.Controls.Add(this.savebtn1);
@@ -354,6 +361,29 @@
             this.groupBox3.Size = new System.Drawing.Size(656, 482);
             this.groupBox3.TabIndex = 0;
             this.groupBox3.TabStop = false;
+            //
+            // txtYardLineNo
+            //
+            this.txtYardLineNo.BackColor = System.Drawing.Color.White;
+            this.txtYardLineNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtYardLineNo.Enabled = false;
+            this.txtYardLineNo.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold);
+            this.txtYardLineNo.Location = new System.Drawing.Point(475, 442);
+            this.txtYardLineNo.Name = "txtYardLineNo";
+            this.san_form1.Setrequiered(this.txtYardLineNo, false);
+            this.san_form1.Setserial(this.txtYardLineNo, 0);
+            this.txtYardLineNo.Size = new System.Drawing.Size(80, 27);
+            this.txtYardLineNo.TabStop = false;
+            //
+            // lblYardLineNo
+            //
+            this.lblYardLineNo.AutoSize = true;
+            this.lblYardLineNo.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold);
+            this.lblYardLineNo.Location = new System.Drawing.Point(375, 446);
+            this.lblYardLineNo.Name = "lblYardLineNo";
+            this.san_form1.Setrequiered(this.lblYardLineNo, false);
+            this.san_form1.Setserial(this.lblYardLineNo, 0);
+            this.lblYardLineNo.Text = "Yard Line :";
             // 
             // btnExit
             // 
@@ -557,6 +587,7 @@
             this.san_form1.Setserial(this.txtFactoryVehcleNo, 0);
             this.txtFactoryVehcleNo.Size = new System.Drawing.Size(120, 27);
             this.txtFactoryVehcleNo.TabIndex = 18;
+            this.txtFactoryVehcleNo.Visible = false;
             // 
             // txtManualTokenNo
             // 
@@ -578,9 +609,9 @@
             this.label16.Name = "label16";
             this.san_form1.Setrequiered(this.label16, false);
             this.san_form1.Setserial(this.label16, 0);
-            this.label16.Size = new System.Drawing.Size(110, 19);
+            this.label16.Size = new System.Drawing.Size(102, 19);
             this.label16.TabIndex = 59;
-            this.label16.Text = "ManualToken :";
+            this.label16.Text = "Metal Token :";
             // 
             // txtTrolleyMake
             // 
@@ -595,6 +626,7 @@
             this.san_form1.Setserial(this.txtTrolleyMake, 0);
             this.txtTrolleyMake.Size = new System.Drawing.Size(164, 27);
             this.txtTrolleyMake.TabIndex = 17;
+            this.txtTrolleyMake.Visible = false;
             // 
             // label8
             // 
@@ -606,6 +638,7 @@
             this.label8.Size = new System.Drawing.Size(69, 19);
             this.label8.TabIndex = 57;
             this.label8.Text = "Sub Del :";
+            this.label8.Visible = false;
             // 
             // label24
             // 
@@ -617,6 +650,7 @@
             this.label24.Size = new System.Drawing.Size(107, 19);
             this.label24.TabIndex = 57;
             this.label24.Text = "Vechile Make :";
+            this.label24.Visible = false;
             // 
             // txtVarietyCheckerCode
             // 
@@ -857,6 +891,7 @@
             this.san_form1.Setserial(this.txtBindingFlag, 0);
             this.txtBindingFlag.Size = new System.Drawing.Size(71, 27);
             this.txtBindingFlag.TabIndex = 12;
+            this.txtBindingFlag.Visible = false;
             // 
             // label13
             // 
@@ -868,6 +903,7 @@
             this.label13.Size = new System.Drawing.Size(100, 19);
             this.label13.TabIndex = 38;
             this.label13.Text = "Binding Flag :";
+            this.label13.Visible = false;
             // 
             // label12
             // 
@@ -891,6 +927,7 @@
             this.san_form1.Setserial(this.txtSubmode, 0);
             this.txtSubmode.Size = new System.Drawing.Size(257, 27);
             this.txtSubmode.TabIndex = 10;
+            this.txtSubmode.Visible = false;
             // 
             // txtSuppName
             // 
@@ -1005,6 +1042,7 @@
             this.label25.Size = new System.Drawing.Size(103, 19);
             this.label25.TabIndex = 58;
             this.label25.Text = "FactryVehcle :";
+            this.label25.Visible = false;
             // 
             // panel2
             // 
@@ -1088,9 +1126,11 @@
             // 
             // panel4
             // 
+            this.panel4.Controls.Add(this.lblFrontCameraStatus);
+            this.panel4.Controls.Add(this.lblBackCameraStatus);
             this.panel4.Controls.Add(this.lblstatusError);
-            this.panel4.Controls.Add(this.RealPlayWnd2);
-            this.panel4.Controls.Add(this.RealPlayWnd1);
+            this.panel4.Controls.Add(this.axVLCPlugin22);
+            this.panel4.Controls.Add(this.axVLCPlugin21);
             this.panel4.Controls.Add(this.lblError);
             this.panel4.Controls.Add(this.panel2);
             this.panel4.Controls.Add(this.groupBox4);
@@ -1106,6 +1146,14 @@
             this.san_form1.Setserial(this.panel4, 0);
             this.panel4.Size = new System.Drawing.Size(1220, 717);
             this.panel4.TabIndex = 8;
+            this.lblFrontCameraStatus.AutoSize = true;
+            this.lblFrontCameraStatus.Location = new System.Drawing.Point(1008, 480);
+            this.lblFrontCameraStatus.Name = "lblFrontCameraStatus";
+            this.lblBackCameraStatus.AutoSize = true;
+            this.lblBackCameraStatus.Location = new System.Drawing.Point(1008, 500);
+            this.lblBackCameraStatus.Name = "lblBackCameraStatus";
+            this.cameraStatusTimer.Interval = 2000;
+            this.cameraStatusTimer.Tick += new System.EventHandler(this.cameraStatusTimer_Tick);
             // 
             // lblstatusError
             // 
@@ -1119,31 +1167,27 @@
             this.lblstatusError.Size = new System.Drawing.Size(0, 18);
             this.lblstatusError.TabIndex = 169;
             // 
-            // RealPlayWnd2
-            // 
-            this.RealPlayWnd2.BackColor = System.Drawing.Color.Black;
-            this.RealPlayWnd2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.RealPlayWnd2.Location = new System.Drawing.Point(953, 19);
-            this.RealPlayWnd2.Name = "RealPlayWnd2";
-            this.san_form1.Setrequiered(this.RealPlayWnd2, false);
-            this.san_form1.Setserial(this.RealPlayWnd2, 0);
-            this.RealPlayWnd2.Size = new System.Drawing.Size(259, 209);
-            this.RealPlayWnd2.TabIndex = 168;
-            this.RealPlayWnd2.TabStop = false;
-            this.RealPlayWnd2.Tag = "10";
-            // 
-            // RealPlayWnd1
-            // 
-            this.RealPlayWnd1.BackColor = System.Drawing.Color.Black;
-            this.RealPlayWnd1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.RealPlayWnd1.Location = new System.Drawing.Point(688, 18);
-            this.RealPlayWnd1.Name = "RealPlayWnd1";
-            this.san_form1.Setrequiered(this.RealPlayWnd1, false);
-            this.san_form1.Setserial(this.RealPlayWnd1, 0);
-            this.RealPlayWnd1.Size = new System.Drawing.Size(259, 209);
-            this.RealPlayWnd1.TabIndex = 167;
-            this.RealPlayWnd1.TabStop = false;
-            this.RealPlayWnd1.Tag = "10";
+            // axVLCPlugin22
+            //
+            this.axVLCPlugin22.Enabled = true;
+            this.axVLCPlugin22.Location = new System.Drawing.Point(953, 19);
+            this.axVLCPlugin22.Name = "axVLCPlugin22";
+            this.axVLCPlugin22.OcxState = ((System.Windows.Forms.AxHost.State)(resources.GetObject("axVLCPlugin22.OcxState")));
+            this.san_form1.Setrequiered(this.axVLCPlugin22, false);
+            this.san_form1.Setserial(this.axVLCPlugin22, 0);
+            this.axVLCPlugin22.Size = new System.Drawing.Size(259, 209);
+            this.axVLCPlugin22.TabIndex = 168;
+            //
+            // axVLCPlugin21
+            //
+            this.axVLCPlugin21.Enabled = true;
+            this.axVLCPlugin21.Location = new System.Drawing.Point(688, 18);
+            this.axVLCPlugin21.Name = "axVLCPlugin21";
+            this.axVLCPlugin21.OcxState = ((System.Windows.Forms.AxHost.State)(resources.GetObject("axVLCPlugin21.OcxState")));
+            this.san_form1.Setrequiered(this.axVLCPlugin21, false);
+            this.san_form1.Setserial(this.axVLCPlugin21, 0);
+            this.axVLCPlugin21.Size = new System.Drawing.Size(259, 209);
+            this.axVLCPlugin21.TabIndex = 167;
             // 
             // lblError
             // 
@@ -1578,6 +1622,7 @@
             this.Controls.SetChildIndex(this.label30, 0);
             this.Panl1.ResumeLayout(false);
             this.groupBox3.ResumeLayout(false);
+            this.groupBox3.PerformLayout();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.groupBox2.ResumeLayout(false);
@@ -1588,8 +1633,8 @@
             this.panel2.PerformLayout();
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.RealPlayWnd2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.RealPlayWnd1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.axVLCPlugin22)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.axVLCPlugin21)).EndInit();
             this.groupBox4.ResumeLayout(false);
             this.groupBox4.PerformLayout();
             this.groupBox5.ResumeLayout(false);
@@ -1653,6 +1698,9 @@
         private System.Windows.Forms.Timer timer2;
         private UserManagement.UserActions userActions1;
         private System.Windows.Forms.Panel panel4;
+        private System.Windows.Forms.Label lblFrontCameraStatus;
+        private System.Windows.Forms.Label lblBackCameraStatus;
+        private System.Windows.Forms.Timer cameraStatusTimer;
         private System.Windows.Forms.Label label19;
         private System.Windows.Forms.TextBox txtCutwt;
         private System.Windows.Forms.PictureBox PBTB;
@@ -1664,6 +1712,8 @@
         private System.Windows.Forms.TextBox txtFactoryVehcleNo;
         private System.Windows.Forms.Label label25;
         private System.Windows.Forms.TextBox txtManualTokenNo;
+        private System.Windows.Forms.TextBox txtYardLineNo;
+        private System.Windows.Forms.Label lblYardLineNo;
         private System.Windows.Forms.Label label16;
         private System.Windows.Forms.TextBox txtTrolleyMake;
         private System.Windows.Forms.Label label24;
@@ -1712,8 +1762,8 @@
         private System.Windows.Forms.Label lblnosofcart_Heading;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.TextBox txtSubmode;
-        private System.Windows.Forms.PictureBox RealPlayWnd2;
-        private System.Windows.Forms.PictureBox RealPlayWnd1;
+        private AxAXVLC.AxVLCPlugin2 axVLCPlugin22;
+        private AxAXVLC.AxVLCPlugin2 axVLCPlugin21;
         private System.Windows.Forms.Label lblstatusError;
     }
 }

@@ -112,6 +112,11 @@ namespace CaneDevelopment.Weighments
                 errorProvider1.SetError(txtDetails, "Cannot Be Blank");
                 isvalidate = false;
             }
+            if (txtRemark.Text == "")
+            {
+                errorProvider1.SetError(txtRemark, "Cannot Be Blank");
+                isvalidate = false;
+            }
             //if (txtAppBy.Text == "")
             //{
             //    errorProvider1.SetError(txtAppBy, "Cannot Be Blank");

@@ -128,3 +128,38 @@ D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\Vibrantdblib\bin\x86
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\Vibrantdblib\bin\x86\Debug\sql_san.pdb
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\Vibrantdblib\obj\x86\Debug\Vibrantdblib.csproj.CopyComplete
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\Vibrantdblib\obj\x86\Debug\Vibrantdblib.csprojAssemblyReference.cache
+D:\BirlaGate2627\BirlaGate2627\Vibrantdblib\bin\x86\Debug\Vibrantdblib.dll
+D:\BirlaGate2627\BirlaGate2627\Vibrantdblib\bin\x86\Debug\Vibrantdblib.pdb
+D:\BirlaGate2627\BirlaGate2627\Vibrantdblib\bin\x86\Debug\sql_san.dll
+D:\BirlaGate2627\BirlaGate2627\Vibrantdblib\bin\x86\Debug\sql_san.pdb
+D:\BirlaGate2627\BirlaGate2627\Vibrantdblib\obj\x86\Debug\Vibrantdblib.csprojAssemblyReference.cache
+D:\BirlaGate2627\BirlaGate2627\Vibrantdblib\obj\x86\Debug\Vibrantdblib.csproj.CoreCompileInputs.cache
+D:\BirlaGate2627\BirlaGate2627\Vibrantdblib\obj\x86\Debug\Vibrantdblib.csproj.CopyComplete
+D:\BirlaGate2627\BirlaGate2627\Vibrantdblib\obj\x86\Debug\Vibrantdblib.dll
+D:\BirlaGate2627\BirlaGate2627\Vibrantdblib\obj\x86\Debug\Vibrantdblib.pdb
+D:\BirlaGate2627 - Copy\BirlaGate2627\Vibrantdblib\bin\x86\Debug\Vibrantdblib.dll
+D:\BirlaGate2627 - Copy\BirlaGate2627\Vibrantdblib\bin\x86\Debug\Vibrantdblib.pdb
+D:\BirlaGate2627 - Copy\BirlaGate2627\Vibrantdblib\bin\x86\Debug\sql_san.dll
+D:\BirlaGate2627 - Copy\BirlaGate2627\Vibrantdblib\bin\x86\Debug\sql_san.pdb
+D:\BirlaGate2627 - Copy\BirlaGate2627\Vibrantdblib\obj\x86\Debug\Vibrantdblib.csproj.CoreCompileInputs.cache
+D:\BirlaGate2627 - Copy\BirlaGate2627\Vibrantdblib\obj\x86\Debug\Vibrantdblib.csproj.CopyComplete
+D:\BirlaGate2627 - Copy\BirlaGate2627\Vibrantdblib\obj\x86\Debug\Vibrantdblib.dll
+D:\BirlaGate2627 - Copy\BirlaGate2627\Vibrantdblib\obj\x86\Debug\Vibrantdblib.pdb
+D:\BirlaGate2627 - Copy\BirlaGate2627\Vibrantdblib\obj\x86\Debug\Vibrantdblib.csprojAssemblyReference.cache
+D:\YaduManual\BirlaGate2627\Vibrantdblib\bin\x86\Debug\Vibrantdblib.dll
+D:\YaduManual\BirlaGate2627\Vibrantdblib\bin\x86\Debug\Vibrantdblib.pdb
+D:\YaduManual\BirlaGate2627\Vibrantdblib\bin\x86\Debug\sql_san.dll
+D:\YaduManual\BirlaGate2627\Vibrantdblib\bin\x86\Debug\sql_san.pdb
+D:\YaduManual\BirlaGate2627\Vibrantdblib\obj\x86\Debug\Vibrantdblib.csproj.CoreCompileInputs.cache
+D:\YaduManual\BirlaGate2627\Vibrantdblib\obj\x86\Debug\Vibrantdblib.csproj.CopyComplete
+D:\YaduManual\BirlaGate2627\Vibrantdblib\obj\x86\Debug\Vibrantdblib.dll
+D:\YaduManual\BirlaGate2627\Vibrantdblib\obj\x86\Debug\Vibrantdblib.pdb
+D:\Mukeria\Mukeria\Vibrantdblib\bin\x86\Debug\Vibrantdblib.dll
+D:\Mukeria\Mukeria\Vibrantdblib\bin\x86\Debug\Vibrantdblib.pdb
+D:\Mukeria\Mukeria\Vibrantdblib\obj\x86\Debug\Vibrantdblib.csprojAssemblyReference.cache
+D:\Mukeria\Mukeria\Vibrantdblib\obj\x86\Debug\Vibrantdblib.csproj.CoreCompileInputs.cache
+D:\Mukeria\Mukeria\Vibrantdblib\obj\x86\Debug\Vibrantdblib.dll
+D:\Mukeria\Mukeria\Vibrantdblib\obj\x86\Debug\Vibrantdblib.pdb
+D:\Mukeria\Mukeria\Vibrantdblib\bin\x86\Debug\sql_san.dll
+D:\Mukeria\Mukeria\Vibrantdblib\bin\x86\Debug\sql_san.pdb
+D:\Mukeria\Mukeria\Vibrantdblib\obj\x86\Debug\Vibrantdblib.csproj.CopyComplete

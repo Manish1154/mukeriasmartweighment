@@ -68,6 +68,7 @@
             this.txtPGrossTime = new System.Windows.Forms.TextBox();
             this.txtPTareTime = new System.Windows.Forms.TextBox();
             this.txtPTokenTime = new System.Windows.Forms.TextBox();
+            this.txtPreTokenTime = new System.Windows.Forms.TextBox();
             this.txtShift = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.txtCounterNo = new System.Windows.Forms.TextBox();
@@ -102,6 +103,10 @@
             this.txtVarietyCode = new System.Windows.Forms.TextBox();
             this.txtTokenNo = new System.Windows.Forms.TextBox();
             this.label17 = new System.Windows.Forms.Label();
+            this.txtPurchaseMetalTokenNo = new System.Windows.Forms.TextBox();
+            this.labelPurchaseMetalToken = new System.Windows.Forms.Label();
+            this.txtPurchaseYardLineNo = new System.Windows.Forms.TextBox();
+            this.labelPurchaseYardLine = new System.Windows.Forms.Label();
             this.txtHologramNo = new System.Windows.Forms.TextBox();
             this.label16 = new System.Windows.Forms.Label();
             this.txtBillNo = new System.Windows.Forms.TextBox();
@@ -270,7 +275,7 @@
             this.groupBox1.Name = "groupBox1";
             this.san_form1.Setrequiered(this.groupBox1, false);
             this.san_form1.Setserial(this.groupBox1, 0);
-            this.groupBox1.Size = new System.Drawing.Size(1116, 624);
+            this.groupBox1.Size = new System.Drawing.Size(1116, 655);
             this.groupBox1.TabIndex = 0;
             this.groupBox1.TabStop = false;
             // 
@@ -444,7 +449,7 @@
             this.san_form1.Setrequiered(this.tabControl2, false);
             this.tabControl2.SelectedIndex = 0;
             this.san_form1.Setserial(this.tabControl2, 0);
-            this.tabControl2.Size = new System.Drawing.Size(587, 603);
+            this.tabControl2.Size = new System.Drawing.Size(587, 620);
             this.tabControl2.TabIndex = 0;
             this.tabControl2.SelectedIndexChanged += new System.EventHandler(this.tabControl2_SelectedIndexChanged);
             this.tabControl2.Click += new System.EventHandler(this.tabControl2_Click);
@@ -464,7 +469,7 @@
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
             this.san_form1.Setrequiered(this.tabPage1, false);
             this.san_form1.Setserial(this.tabPage1, 0);
-            this.tabPage1.Size = new System.Drawing.Size(579, 575);
+            this.tabPage1.Size = new System.Drawing.Size(579, 592);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "Gate Purchase           ";
             this.tabPage1.UseVisualStyleBackColor = true;
@@ -674,7 +679,7 @@
             this.panel3.Name = "panel3";
             this.san_form1.Setrequiered(this.panel3, false);
             this.san_form1.Setserial(this.panel3, 0);
-            this.panel3.Size = new System.Drawing.Size(555, 376);
+            this.panel3.Size = new System.Drawing.Size(555, 420);
             this.panel3.TabIndex = 0;
             // 
             // txtCaneCateg
@@ -693,6 +698,7 @@
             this.groupBox3.Controls.Add(this.txtPGrossTime);
             this.groupBox3.Controls.Add(this.txtPTareTime);
             this.groupBox3.Controls.Add(this.txtPTokenTime);
+            this.groupBox3.Controls.Add(this.txtPreTokenTime);
             this.groupBox3.Controls.Add(this.txtShift);
             this.groupBox3.Controls.Add(this.label2);
             this.groupBox3.Controls.Add(this.txtCounterNo);
@@ -725,6 +731,10 @@
             this.groupBox3.Controls.Add(this.txtVarietyCode);
             this.groupBox3.Controls.Add(this.txtTokenNo);
             this.groupBox3.Controls.Add(this.label17);
+            this.groupBox3.Controls.Add(this.txtPurchaseMetalTokenNo);
+            this.groupBox3.Controls.Add(this.labelPurchaseMetalToken);
+            this.groupBox3.Controls.Add(this.txtPurchaseYardLineNo);
+            this.groupBox3.Controls.Add(this.labelPurchaseYardLine);
             this.groupBox3.Controls.Add(this.txtHologramNo);
             this.groupBox3.Controls.Add(this.label16);
             this.groupBox3.Controls.Add(this.txtBillNo);
@@ -751,7 +761,7 @@
             this.groupBox3.Name = "groupBox3";
             this.san_form1.Setrequiered(this.groupBox3, false);
             this.san_form1.Setserial(this.groupBox3, 0);
-            this.groupBox3.Size = new System.Drawing.Size(545, 365);
+            this.groupBox3.Size = new System.Drawing.Size(545, 410);
             this.groupBox3.TabIndex = 0;
             this.groupBox3.TabStop = false;
             // 
@@ -760,7 +770,7 @@
             this.txtPGrossTime.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtPGrossTime.Enabled = false;
             this.txtPGrossTime.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
-            this.txtPGrossTime.Location = new System.Drawing.Point(376, 305);
+            this.txtPGrossTime.Location = new System.Drawing.Point(375, 355);
             this.txtPGrossTime.Name = "txtPGrossTime";
             this.san_form1.Setrequiered(this.txtPGrossTime, false);
             this.san_form1.Setserial(this.txtPGrossTime, 0);
@@ -772,7 +782,7 @@
             this.txtPTareTime.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtPTareTime.Enabled = false;
             this.txtPTareTime.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
-            this.txtPTareTime.Location = new System.Drawing.Point(375, 331);
+            this.txtPTareTime.Location = new System.Drawing.Point(375, 381);
             this.txtPTareTime.Name = "txtPTareTime";
             this.san_form1.Setrequiered(this.txtPTareTime, false);
             this.san_form1.Setserial(this.txtPTareTime, 0);
@@ -784,13 +794,26 @@
             this.txtPTokenTime.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtPTokenTime.Enabled = false;
             this.txtPTokenTime.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
-            this.txtPTokenTime.Location = new System.Drawing.Point(375, 279);
+            this.txtPTokenTime.Location = new System.Drawing.Point(375, 329);
             this.txtPTokenTime.Name = "txtPTokenTime";
             this.san_form1.Setrequiered(this.txtPTokenTime, false);
             this.san_form1.Setserial(this.txtPTokenTime, 0);
             this.txtPTokenTime.Size = new System.Drawing.Size(164, 23);
             this.txtPTokenTime.TabIndex = 167;
             // 
+            // txtPreTokenTime
+            //
+            this.txtPreTokenTime.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtPreTokenTime.Enabled = false;
+            this.txtPreTokenTime.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
+            this.txtPreTokenTime.Location = new System.Drawing.Point(375, 303);
+            this.txtPreTokenTime.Name = "txtPreTokenTime";
+            this.san_form1.Setrequiered(this.txtPreTokenTime, false);
+            this.san_form1.Setserial(this.txtPreTokenTime, 0);
+            this.txtPreTokenTime.Size = new System.Drawing.Size(164, 23);
+            this.txtPreTokenTime.TabIndex = 168;
+            this.txtPreTokenTime.Visible = true;
+            //
             // txtShift
             // 
             this.txtShift.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -863,7 +886,7 @@
             // 
             this.panel9.BackColor = System.Drawing.Color.White;
             this.panel9.Controls.Add(this.information_panel1);
-            this.panel9.Location = new System.Drawing.Point(177, 281);
+            this.panel9.Location = new System.Drawing.Point(177, 307);
             this.panel9.Name = "panel9";
             this.san_form1.Setrequiered(this.panel9, false);
             this.san_form1.Setserial(this.panel9, 0);
@@ -918,7 +941,7 @@
             // lblGrossSlip
             // 
             this.lblGrossSlip.AutoSize = true;
-            this.lblGrossSlip.Location = new System.Drawing.Point(19, 253);
+            this.lblGrossSlip.Location = new System.Drawing.Point(19, 279);
             this.lblGrossSlip.Name = "lblGrossSlip";
             this.san_form1.Setrequiered(this.lblGrossSlip, false);
             this.san_form1.Setserial(this.lblGrossSlip, 0);
@@ -931,7 +954,7 @@
             // 
             this.lblGrWt.AutoSize = true;
             this.lblGrWt.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblGrWt.Location = new System.Drawing.Point(20, 281);
+            this.lblGrWt.Location = new System.Drawing.Point(20, 307);
             this.lblGrWt.Name = "lblGrWt";
             this.san_form1.Setrequiered(this.lblGrWt, false);
             this.san_form1.Setserial(this.lblGrWt, 0);
@@ -946,7 +969,7 @@
             this.txtGGrossWt.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtGGrossWt.Enabled = false;
             this.txtGGrossWt.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtGGrossWt.Location = new System.Drawing.Point(109, 277);
+            this.txtGGrossWt.Location = new System.Drawing.Point(109, 303);
             this.txtGGrossWt.Name = "txtGGrossWt";
             this.san_form1.Setrequiered(this.txtGGrossWt, false);
             this.san_form1.Setserial(this.txtGGrossWt, 0);
@@ -962,7 +985,7 @@
             this.txtJoonaWt.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtJoonaWt.Enabled = false;
             this.txtJoonaWt.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtJoonaWt.Location = new System.Drawing.Point(109, 302);
+            this.txtJoonaWt.Location = new System.Drawing.Point(109, 328);
             this.txtJoonaWt.Name = "txtJoonaWt";
             this.san_form1.Setrequiered(this.txtJoonaWt, false);
             this.san_form1.Setserial(this.txtJoonaWt, 0);
@@ -976,7 +999,7 @@
             // 
             this.lblNetWt.AutoSize = true;
             this.lblNetWt.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNetWt.Location = new System.Drawing.Point(29, 331);
+            this.lblNetWt.Location = new System.Drawing.Point(29, 357);
             this.lblNetWt.Name = "lblNetWt";
             this.san_form1.Setrequiered(this.lblNetWt, false);
             this.san_form1.Setserial(this.lblNetWt, 0);
@@ -991,7 +1014,7 @@
             this.txtNetWt.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtNetWt.Enabled = false;
             this.txtNetWt.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtNetWt.Location = new System.Drawing.Point(109, 327);
+            this.txtNetWt.Location = new System.Drawing.Point(109, 353);
             this.txtNetWt.Name = "txtNetWt";
             this.san_form1.Setrequiered(this.txtNetWt, false);
             this.san_form1.Setserial(this.txtNetWt, 0);
@@ -1005,7 +1028,7 @@
             // 
             this.lblJoonaWt.AutoSize = true;
             this.lblJoonaWt.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblJoonaWt.Location = new System.Drawing.Point(19, 306);
+            this.lblJoonaWt.Location = new System.Drawing.Point(19, 332);
             this.lblJoonaWt.Name = "lblJoonaWt";
             this.san_form1.Setrequiered(this.lblJoonaWt, false);
             this.san_form1.Setserial(this.lblJoonaWt, 0);
@@ -1018,7 +1041,7 @@
             // 
             this.txtMillPurNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtMillPurNo.Enabled = false;
-            this.txtMillPurNo.Location = new System.Drawing.Point(317, 249);
+            this.txtMillPurNo.Location = new System.Drawing.Point(317, 275);
             this.txtMillPurNo.Name = "txtMillPurNo";
             this.san_form1.Setrequiered(this.txtMillPurNo, false);
             this.san_form1.Setserial(this.txtMillPurNo, 0);
@@ -1029,7 +1052,7 @@
             // lblMillPurNo
             // 
             this.lblMillPurNo.AutoSize = true;
-            this.lblMillPurNo.Location = new System.Drawing.Point(231, 253);
+            this.lblMillPurNo.Location = new System.Drawing.Point(231, 279);
             this.lblMillPurNo.Name = "lblMillPurNo";
             this.san_form1.Setrequiered(this.lblMillPurNo, false);
             this.san_form1.Setserial(this.lblMillPurNo, 0);
@@ -1042,7 +1065,7 @@
             // 
             this.txtGrossSlipNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtGrossSlipNo.Enabled = false;
-            this.txtGrossSlipNo.Location = new System.Drawing.Point(109, 249);
+            this.txtGrossSlipNo.Location = new System.Drawing.Point(109, 275);
             this.txtGrossSlipNo.Name = "txtGrossSlipNo";
             this.san_form1.Setrequiered(this.txtGrossSlipNo, false);
             this.san_form1.Setserial(this.txtGrossSlipNo, 0);
@@ -1206,9 +1229,50 @@
             this.label17.TabIndex = 46;
             this.label17.Text = "Token No. :";
             // 
+            // txtPurchaseMetalTokenNo
+            // 
+            this.txtPurchaseMetalTokenNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtPurchaseMetalTokenNo.Enabled = false;
+            this.txtPurchaseMetalTokenNo.Location = new System.Drawing.Point(109, 249);
+            this.txtPurchaseMetalTokenNo.Name = "txtPurchaseMetalTokenNo";
+            this.txtPurchaseMetalTokenNo.Size = new System.Drawing.Size(116, 23);
+            this.txtPurchaseMetalTokenNo.TabIndex = 13;
+            this.txtPurchaseMetalTokenNo.Visible = true;
+            // 
+            // labelPurchaseMetalToken
+            // 
+            this.labelPurchaseMetalToken.AutoSize = true;
+            this.labelPurchaseMetalToken.Location = new System.Drawing.Point(4, 253);
+            this.labelPurchaseMetalToken.Name = "labelPurchaseMetalToken";
+            this.labelPurchaseMetalToken.Size = new System.Drawing.Size(82, 15);
+            this.labelPurchaseMetalToken.TabIndex = 47;
+            this.labelPurchaseMetalToken.Text = "Metal Token :";
+            this.labelPurchaseMetalToken.Visible = true;
+            // 
+            // txtPurchaseYardLineNo
+            // 
+            this.txtPurchaseYardLineNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtPurchaseYardLineNo.Enabled = false;
+            this.txtPurchaseYardLineNo.Location = new System.Drawing.Point(317, 249);
+            this.txtPurchaseYardLineNo.Name = "txtPurchaseYardLineNo";
+            this.txtPurchaseYardLineNo.Size = new System.Drawing.Size(116, 23);
+            this.txtPurchaseYardLineNo.TabIndex = 14;
+            this.txtPurchaseYardLineNo.Visible = true;
+            // 
+            // labelPurchaseYardLine
+            // 
+            this.labelPurchaseYardLine.AutoSize = true;
+            this.labelPurchaseYardLine.Location = new System.Drawing.Point(243, 253);
+            this.labelPurchaseYardLine.Name = "labelPurchaseYardLine";
+            this.labelPurchaseYardLine.Size = new System.Drawing.Size(72, 15);
+            this.labelPurchaseYardLine.TabIndex = 48;
+            this.labelPurchaseYardLine.Text = "Yard Line :";
+            this.labelPurchaseYardLine.Visible = true;
+            // 
             // txtHologramNo
             // 
             this.txtHologramNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtHologramNo.Enabled = false;
             this.txtHologramNo.Location = new System.Drawing.Point(109, 224);
             this.txtHologramNo.MaxLength = 10;
             this.txtHologramNo.Name = "txtHologramNo";
@@ -1226,7 +1290,7 @@
             this.san_form1.Setserial(this.label16, 0);
             this.label16.Size = new System.Drawing.Size(100, 15);
             this.label16.TabIndex = 44;
-            this.label16.Text = "KachhaTokenNo :";
+            this.label16.Text = "Temp Token No :";
             // 
             // txtBillNo
             // 
@@ -2661,6 +2725,10 @@
         private System.Windows.Forms.TextBox txtVarietyCode;
         private System.Windows.Forms.TextBox txtTokenNo;
         private System.Windows.Forms.Label label17;
+        private System.Windows.Forms.TextBox txtPurchaseMetalTokenNo;
+        private System.Windows.Forms.Label labelPurchaseMetalToken;
+        private System.Windows.Forms.TextBox txtPurchaseYardLineNo;
+        private System.Windows.Forms.Label labelPurchaseYardLine;
         private System.Windows.Forms.TextBox txtHologramNo;
         private System.Windows.Forms.Label label16;
         private System.Windows.Forms.TextBox txtBillNo;
@@ -2812,5 +2880,6 @@
         private System.Windows.Forms.TextBox txtPGrossTime;
         private System.Windows.Forms.TextBox txtPTareTime;
         private System.Windows.Forms.TextBox txtPTokenTime;
+        private System.Windows.Forms.TextBox txtPreTokenTime;
     }
 }

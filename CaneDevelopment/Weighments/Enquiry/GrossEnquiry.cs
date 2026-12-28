@@ -179,8 +179,8 @@ namespace CaneDevelopment.Weighments
             Sl = txtGrossSlip.Text;
             if (Ds.Tables[0].Rows[CurVal - 1]["GR_Str1"].ToString().Trim().Length > 0)
             {
-                string WtString = EncryptData.Decrypt(Ds.Tables[0].Rows[CurVal - 1]["GR_Str1"].ToString(), "we2020pi", "we2020sk");
-                lblEncrpted.Text = WtString;
+                //string WtString = EncryptData.Decrypt(Ds.Tables[0].Rows[CurVal - 1]["GR_Str1"].ToString(), "we2020pi", "we2020sk");
+                //lblEncrpted.Text = WtString;
             }
             txtVillageCode.Text = Ds.Tables[0].Rows[CurVal - 1]["gr_Vill"].ToString();
             txtVillageName.Text = Ds.Tables[0].Rows[CurVal - 1]["v_name"].ToString();

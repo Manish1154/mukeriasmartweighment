@@ -1,0 +1,6 @@
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\obj\x86\Release\VibrantLib.csproj.AssemblyReference.cache
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\obj\x86\Release\Interop.AXVLC.dll
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\obj\x86\Release\VibrantLib.csproj.ResolveComReference.cache
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\obj\x86\Release\VibrantLib.Controls.headinglabel.resources
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\obj\x86\Release\VibrantLib.csproj.GenerateResource.cache
+D:\BirlaGate2627 - Copy\BirlaGate2627\VibrantLib\obj\x86\Release\VibrantLib.csproj.CoreCompileInputs.cache

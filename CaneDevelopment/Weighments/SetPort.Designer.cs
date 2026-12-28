@@ -50,6 +50,8 @@
             sql_san.numberfields numberfields19 = new sql_san.numberfields();
             sql_san.numberfields numberfields20 = new sql_san.numberfields();
             this.txtJoona = new System.Windows.Forms.TextBox();
+            this.txtPurchyFee = new System.Windows.Forms.TextBox();
+            this.lblPurchyFee = new System.Windows.Forms.Label();
             this.txtEarlySMP = new System.Windows.Forms.TextBox();
             this.txtEarlyTotal = new System.Windows.Forms.TextBox();
             this.txtGeneralSMP = new System.Windows.Forms.TextBox();
@@ -1029,6 +1031,8 @@
             // groupBox2
             // 
             this.groupBox2.Controls.Add(this.cbStdvaluechage);
+            this.groupBox2.Controls.Add(this.txtPurchyFee);
+            this.groupBox2.Controls.Add(this.lblPurchyFee);
             this.groupBox2.Controls.Add(this.txtJoona);
             this.groupBox2.Controls.Add(this.label3);
             this.groupBox2.Controls.Add(this.txtSeason);
@@ -1048,6 +1052,25 @@
             this.groupBox2.TabIndex = 2;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Set Shift Start Time";
+            //
+            // txtPurchyFee
+            //
+            this.txtPurchyFee.Location = new System.Drawing.Point(435, 77);
+            this.txtPurchyFee.MaxLength = 6;
+            this.txtPurchyFee.Name = "txtPurchyFee";
+            this.san_form1.Setrequiered(this.txtPurchyFee, false);
+            this.san_form1.Setserial(this.txtPurchyFee, 0);
+            this.txtPurchyFee.Size = new System.Drawing.Size(89, 23);
+            this.txtPurchyFee.TabIndex = 4;
+            //
+            // lblPurchyFee
+            //
+            this.lblPurchyFee.AutoSize = true;
+            this.lblPurchyFee.Location = new System.Drawing.Point(348, 81);
+            this.lblPurchyFee.Name = "lblPurchyFee";
+            this.san_form1.Setrequiered(this.lblPurchyFee, false);
+            this.san_form1.Setserial(this.lblPurchyFee, 0);
+            this.lblPurchyFee.Text = "Purchy Fee :";
             // 
             // cbStdvaluechage
             // 
@@ -1123,7 +1146,7 @@
             this.san_form1.Setrequiered(this.btnSetShift, false);
             this.san_form1.Setserial(this.btnSetShift, 0);
             this.btnSetShift.Size = new System.Drawing.Size(99, 23);
-            this.btnSetShift.TabIndex = 4;
+            this.btnSetShift.TabIndex = 5;
             this.btnSetShift.Text = "Update";
             this.btnSetShift.UseVisualStyleBackColor = true;
             this.btnSetShift.Click += new System.EventHandler(this.btnSetShift_Click);
@@ -1307,6 +1330,8 @@
         private System.Windows.Forms.TextBox txtSeason;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.TextBox txtJoona;
+        private System.Windows.Forms.TextBox txtPurchyFee;
+        private System.Windows.Forms.Label lblPurchyFee;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.GroupBox groupBox7;
         private System.Windows.Forms.Button btnRate;

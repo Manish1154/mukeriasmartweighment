@@ -81,7 +81,7 @@ and g_vill = tk_vill left outer join vib_modes on md_code =tk_mode where " + Con
                 Condition += " and '" + ToDate.ToString("dd/MMM/yyyy") + "'";
             }
            
-            string query = @"select T_GETPASS,Format(t_g_date,'dd/MM/yyyy')T_G_DATE,T_TRUCK,T_GROSS ,T_CHALLAN,T_G_CLERK,t_tOKEN,Format(T_DATE,'dd/MM/yyyy')T_DATE,t_time,T_CENTRE,C_NAME FROM 
+            string query = @"select T_GETPASS,Format(t_g_date,'dd/MM/yyyy')T_G_DATE,T_TRUCK,T_GROSS ,T_CHALLAN,T_G_CLERK,t_tOKEN,Format(T_DATE,'dd/MM/yyyy')T_DATE,Format(T_TT_DATE_TIME,'dd/MM/yyyy') T_TT_DATE,Format(T_TT_DATE_TIME,'HHmm') T_TT_TIME,t_time,T_CENTRE,C_NAME FROM 
 VIB_TRUCKDAT JOIN VIB_CENTRE ON C_CODE = T_CENTRE where t_tare = 0 " + Condition+ " ORDER BY T_GR_DATE_TIME";
             return oracle.OracleDb.get_Dataset(query, Constr.constr).Tables[0];
         }

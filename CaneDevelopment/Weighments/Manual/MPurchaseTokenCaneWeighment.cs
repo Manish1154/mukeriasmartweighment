@@ -911,6 +911,120 @@ namespace CaneDevelopment.Weighment
                 return;
             }
             AllReset();
+            string indentText = txtIndent.Text.Trim();
+            if (indentText.Length == 13 && System.Text.RegularExpressions.Regex.IsMatch(indentText, @"^\d{13}$"))
+            {
+                DataRow osRow = OracleDb.get_DataRow("select os_mapped_centre os_alt_cn, os_cnt_cd, os_status from otherissued where os_sprno=" + indentText, Constr.constr);
+                if (osRow == null)
+                {
+                    MessageBox.Show("Record not exists");
+                }
+                else if (osRow["os_status"].ToString().Trim() == "1")
+                {
+                    MessageBox.Show("This Indent Already Weighted");
+                }
+                else
+                {
+                    string cntCd = osRow["os_alt_cn"].ToString().Trim();
+                    int cntCdNum;
+                    if (!int.TryParse(cntCd, out cntCdNum) || cntCdNum <= 0)
+                    {
+                        MessageBox.Show("Invalid Centre Code");
+                        txtIndent.Text = "";
+                        txtIndent.Focus();
+                        return;
+                    }
+
+                    string challanCentreCode = osRow["os_cnt_cd"].ToString().Trim();
+                    int challanCentreCodeNum;
+                    if (!int.TryParse(challanCentreCode, out challanCentreCodeNum) || challanCentreCodeNum <= 0)
+                    {
+                        MessageBox.Show("Invalid Challan Centre Code");
+                        txtIndent.Text = "";
+                        txtIndent.Focus();
+                        return;
+                    }
+
+                    DataRow centreRow = OracleDb.get_DataRow(
+                        "select C_Last_Alt_Challan_No from CENTRE where C_CODE=" + challanCentreCodeNum,
+                        Constr.constr);
+                    if (centreRow == null)
+                    {
+                        MessageBox.Show("Centre Not Found");
+                        txtIndent.Text = "";
+                        txtIndent.Focus();
+                        return;
+                    }
+
+                    string lastChallanText = centreRow["C_Last_Alt_Challan_No"].ToString().Trim();
+                    long lastChallanNo = 0;
+                    bool hasLastChallanNo = lastChallanText.Length > 0 &&
+                        lastChallanText != "0";
+                    if (hasLastChallanNo && !long.TryParse(lastChallanText, out lastChallanNo))
+                    {
+                        MessageBox.Show("Invalid Last Alternate Challan Number");
+                        txtIndent.Text = "";
+                        txtIndent.Focus();
+                        return;
+                    }
+
+                    DataRow challanRow;
+                    long challanNo;
+                    if (!hasLastChallanNo)
+                    {
+                        challanRow = OracleDb.get_DataRow(
+                            "select top 1 CH_FROM from VIB_ST_CHALLAN where CH_CENTRE=" + challanCentreCodeNum +
+                            " order by CH_FROM",
+                            Constr.constr);
+                        if (challanRow == null || !long.TryParse(challanRow["CH_FROM"].ToString(), out challanNo))
+                        {
+                            MessageBox.Show("No valid challan number is available");
+                            txtIndent.Text = "";
+                            txtIndent.Focus();
+                            return;
+                        }
+                    }
+                    else
+                    {
+                        long nextChallanNo = lastChallanNo == long.MaxValue ? long.MaxValue : lastChallanNo + 1;
+                        challanRow = lastChallanNo == long.MaxValue
+                            ? null
+                            : OracleDb.get_DataRow(
+                                "select top 1 CH_FROM from VIB_ST_CHALLAN where CH_CENTRE=" + challanCentreCodeNum +
+                                " and " + nextChallanNo + " between CH_FROM and CH_TILL order by CH_FROM",
+                                Constr.constr);
+                        if (challanRow != null)
+                        {
+                            challanNo = nextChallanNo;
+                        }
+                        else
+                        {
+                            challanRow = OracleDb.get_DataRow(
+                                "select top 1 CH_FROM from VIB_ST_CHALLAN where CH_CENTRE=" + challanCentreCodeNum +
+                                " and CH_FROM > " + lastChallanNo + " order by CH_FROM",
+                                Constr.constr);
+                            if (challanRow == null || !long.TryParse(challanRow["CH_FROM"].ToString(), out challanNo))
+                            {
+                                MessageBox.Show("No valid challan number is available");
+                                txtIndent.Text = "";
+                                txtIndent.Focus();
+                                return;
+                            }
+                        }
+                    }
+
+                    txtIndent.Text = "";
+                    frmMain main = this.MdiParent as frmMain;
+                    if (main != null)
+                    {
+                        main.OpenMToken(cntCd, challanNo.ToString(), indentText, challanCentreCodeNum.ToString());
+                        return;
+                    }
+                }
+                txtIndent.Text = "";
+                txtIndent.Focus();
+                return;
+            }
             if (!Token.CheckExistIndent(txtIndent.Text.Trim(), 1))
             {
                 MessageBox.Show("This Indent AllReady Weighted ");

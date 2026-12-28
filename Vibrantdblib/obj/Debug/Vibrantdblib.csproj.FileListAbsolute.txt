@@ -183,3 +183,48 @@ D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\Vibrantdblib\obj\Deb
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\Vibrantdblib\obj\Debug\Vibrantdblib.csproj.CopyComplete
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\Vibrantdblib\obj\Debug\Vibrantdblib.dll
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\Vibrantdblib\obj\Debug\Vibrantdblib.pdb
+D:\BirlaGate2627 - Copy\BirlaGate2627\Vibrantdblib\bin\Debug\Vibrantdblib.dll
+D:\BirlaGate2627 - Copy\BirlaGate2627\Vibrantdblib\bin\Debug\Vibrantdblib.pdb
+D:\BirlaGate2627 - Copy\BirlaGate2627\Vibrantdblib\bin\Debug\sql_san.dll
+D:\BirlaGate2627 - Copy\BirlaGate2627\Vibrantdblib\bin\Debug\sql_san.pdb
+D:\BirlaGate2627 - Copy\BirlaGate2627\Vibrantdblib\obj\Debug\Vibrantdblib.csprojAssemblyReference.cache
+D:\BirlaGate2627 - Copy\BirlaGate2627\Vibrantdblib\obj\Debug\Vibrantdblib.csproj.CoreCompileInputs.cache
+D:\BirlaGate2627 - Copy\BirlaGate2627\Vibrantdblib\obj\Debug\Vibrantdblib.csproj.CopyComplete
+D:\BirlaGate2627 - Copy\BirlaGate2627\Vibrantdblib\obj\Debug\Vibrantdblib.dll
+D:\BirlaGate2627 - Copy\BirlaGate2627\Vibrantdblib\obj\Debug\Vibrantdblib.pdb
+D:\YaduManual\BirlaGate2627\Vibrantdblib\bin\Debug\Vibrantdblib.dll
+D:\YaduManual\BirlaGate2627\Vibrantdblib\bin\Debug\Vibrantdblib.pdb
+D:\YaduManual\BirlaGate2627\Vibrantdblib\bin\Debug\sql_san.dll
+D:\YaduManual\BirlaGate2627\Vibrantdblib\bin\Debug\sql_san.pdb
+D:\YaduManual\BirlaGate2627\Vibrantdblib\obj\Debug\Vibrantdblib.csproj.AssemblyReference.cache
+D:\YaduManual\BirlaGate2627\Vibrantdblib\obj\Debug\Vibrantdblib.csproj.CoreCompileInputs.cache
+D:\YaduManual\BirlaGate2627\Vibrantdblib\obj\Debug\Vibrantd.EBD02EB4.Up2Date
+D:\YaduManual\BirlaGate2627\Vibrantdblib\obj\Debug\Vibrantdblib.dll
+D:\YaduManual\BirlaGate2627\Vibrantdblib\obj\Debug\Vibrantdblib.pdb
+C:\Users\VIB\AppData\Local\Temp\WeightB-verify\Vibrantdblib.dll
+C:\Users\VIB\AppData\Local\Temp\WeightB-verify\Vibrantdblib.pdb
+C:\Users\VIB\AppData\Local\Temp\WeightB-last-column\Vibrantdblib.dll
+C:\Users\VIB\AppData\Local\Temp\WeightB-last-column\Vibrantdblib.pdb
+C:\Users\VIB\AppData\Local\Temp\WeightB-payment-update\Vibrantdblib.dll
+C:\Users\VIB\AppData\Local\Temp\WeightB-payment-update\Vibrantdblib.pdb
+C:\Users\VIB\AppData\Local\Temp\WeightB-payment-update-framework\Vibrantdblib.dll
+C:\Users\VIB\AppData\Local\Temp\WeightB-payment-update-framework\Vibrantdblib.pdb
+C:\Users\VIB\AppData\Local\Temp\WeightB-mdipayment-framework\Vibrantdblib.dll
+C:\Users\VIB\AppData\Local\Temp\WeightB-mdipayment-framework\Vibrantdblib.pdb
+C:\Users\VIB\AppData\Local\Temp\WeightB-checklist-payments\Vibrantdblib.dll
+C:\Users\VIB\AppData\Local\Temp\WeightB-checklist-payments\Vibrantdblib.pdb
+C:\Users\VIB\AppData\Local\Temp\WeightB-checklist-payments-final\Vibrantdblib.dll
+C:\Users\VIB\AppData\Local\Temp\WeightB-checklist-payments-final\Vibrantdblib.pdb
+C:\Users\VIB\AppData\Local\Temp\WeightB-pdf-export-fix\Vibrantdblib.dll
+C:\Users\VIB\AppData\Local\Temp\WeightB-pdf-export-fix\Vibrantdblib.pdb
+C:\Users\VIB\AppData\Local\Temp\WeightB-mdi-maximize\Vibrantdblib.dll
+C:\Users\VIB\AppData\Local\Temp\WeightB-mdi-maximize\Vibrantdblib.pdb
+D:\Mukeria\Mukeria\Vibrantdblib\bin\Debug\Vibrantdblib.dll
+D:\Mukeria\Mukeria\Vibrantdblib\bin\Debug\Vibrantdblib.pdb
+D:\Mukeria\Mukeria\Vibrantdblib\bin\Debug\sql_san.dll
+D:\Mukeria\Mukeria\Vibrantdblib\bin\Debug\sql_san.pdb
+D:\Mukeria\Mukeria\Vibrantdblib\obj\Debug\Vibrantdblib.csprojAssemblyReference.cache
+D:\Mukeria\Mukeria\Vibrantdblib\obj\Debug\Vibrantdblib.csproj.CoreCompileInputs.cache
+D:\Mukeria\Mukeria\Vibrantdblib\obj\Debug\Vibrantdblib.csproj.CopyComplete
+D:\Mukeria\Mukeria\Vibrantdblib\obj\Debug\Vibrantdblib.dll
+D:\Mukeria\Mukeria\Vibrantdblib\obj\Debug\Vibrantdblib.pdb

@@ -54,11 +54,12 @@
             // 
             this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox1.Image = global::CaneDevelopment.Properties.Resources.User_group_256;
-            this.pictureBox1.Location = new System.Drawing.Point(0, 60);
+            this.pictureBox1.Location = new System.Drawing.Point(0, 74);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox1.Name = "pictureBox1";
             this.san_form1.Setrequiered(this.pictureBox1, false);
             this.san_form1.Setserial(this.pictureBox1, 0);
-            this.pictureBox1.Size = new System.Drawing.Size(297, 198);
+            this.pictureBox1.Size = new System.Drawing.Size(396, 244);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
@@ -76,11 +77,12 @@
             this.panel1.Controls.Add(this.txtuser);
             this.panel1.Controls.Add(this.label2);
             this.panel1.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.panel1.Location = new System.Drawing.Point(303, 45);
+            this.panel1.Location = new System.Drawing.Point(404, 55);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel1.Name = "panel1";
             this.san_form1.Setrequiered(this.panel1, false);
             this.san_form1.Setserial(this.panel1, 0);
-            this.panel1.Size = new System.Drawing.Size(292, 284);
+            this.panel1.Size = new System.Drawing.Size(389, 350);
             this.panel1.TabIndex = 1;
             // 
             // btnDelete
@@ -95,12 +97,13 @@
             this.btnDelete.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDelete.Image = global::CaneDevelopment.Properties.Resources.remove;
             this.btnDelete.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnDelete.Location = new System.Drawing.Point(159, 155);
+            this.btnDelete.Location = new System.Drawing.Point(212, 191);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Padding = new System.Windows.Forms.Padding(10, 0, 1, 0);
+            this.btnDelete.Padding = new System.Windows.Forms.Padding(13, 0, 1, 0);
             this.san_form1.Setrequiered(this.btnDelete, false);
             this.san_form1.Setserial(this.btnDelete, 0);
-            this.btnDelete.Size = new System.Drawing.Size(130, 34);
+            this.btnDelete.Size = new System.Drawing.Size(173, 42);
             this.btnDelete.TabIndex = 31;
             this.btnDelete.UseVisualStyleBackColor = true;
             this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
@@ -108,7 +111,8 @@
             // pictureBox2
             // 
             this.pictureBox2.Image = global::CaneDevelopment.Properties.Resources.forgetpasswordbutton2;
-            this.pictureBox2.Location = new System.Drawing.Point(47, 203);
+            this.pictureBox2.Location = new System.Drawing.Point(63, 250);
+            this.pictureBox2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox2.Name = "pictureBox2";
             this.san_form1.Setrequiered(this.pictureBox2, false);
             this.san_form1.Setserial(this.pictureBox2, 0);
@@ -124,11 +128,12 @@
             this.lbluser.AutoSize = true;
             this.lbluser.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbluser.ForeColor = System.Drawing.Color.White;
-            this.lbluser.Location = new System.Drawing.Point(92, 59);
+            this.lbluser.Location = new System.Drawing.Point(123, 73);
+            this.lbluser.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lbluser.Name = "lbluser";
             this.san_form1.Setrequiered(this.lbluser, false);
             this.san_form1.Setserial(this.lbluser, 0);
-            this.lbluser.Size = new System.Drawing.Size(0, 19);
+            this.lbluser.Size = new System.Drawing.Size(0, 24);
             this.lbluser.TabIndex = 6;
             // 
             // lblerror
@@ -136,11 +141,12 @@
             this.lblerror.AutoSize = true;
             this.lblerror.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblerror.ForeColor = System.Drawing.Color.Maroon;
-            this.lblerror.Location = new System.Drawing.Point(21, 130);
+            this.lblerror.Location = new System.Drawing.Point(28, 160);
+            this.lblerror.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblerror.Name = "lblerror";
             this.san_form1.Setrequiered(this.lblerror, false);
             this.san_form1.Setserial(this.lblerror, 0);
-            this.lblerror.Size = new System.Drawing.Size(288, 16);
+            this.lblerror.Size = new System.Drawing.Size(356, 20);
             this.lblerror.TabIndex = 5;
             this.lblerror.Text = "Password  is not currect please try again";
             this.lblerror.Visible = false;
@@ -153,11 +159,12 @@
             this.btnlogin.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
             this.btnlogin.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
             this.btnlogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnlogin.Location = new System.Drawing.Point(12, 143);
+            this.btnlogin.Location = new System.Drawing.Point(16, 176);
+            this.btnlogin.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnlogin.Name = "btnlogin";
             this.san_form1.Setrequiered(this.btnlogin, false);
             this.san_form1.Setserial(this.btnlogin, 0);
-            this.btnlogin.Size = new System.Drawing.Size(130, 52);
+            this.btnlogin.Size = new System.Drawing.Size(173, 64);
             this.btnlogin.TabIndex = 3;
             this.btnlogin.UseVisualStyleBackColor = true;
             this.btnlogin.Click += new System.EventHandler(this.button1_Click);
@@ -165,12 +172,13 @@
             // txtpassword
             // 
             this.txtpassword.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtpassword.Location = new System.Drawing.Point(96, 83);
+            this.txtpassword.Location = new System.Drawing.Point(128, 102);
+            this.txtpassword.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtpassword.Name = "txtpassword";
             this.txtpassword.PasswordChar = '*';
             this.san_form1.Setrequiered(this.txtpassword, false);
             this.san_form1.Setserial(this.txtpassword, 0);
-            this.txtpassword.Size = new System.Drawing.Size(178, 25);
+            this.txtpassword.Size = new System.Drawing.Size(236, 29);
             this.txtpassword.TabIndex = 1;
             this.txtpassword.Text = "105060";
             // 
@@ -179,22 +187,24 @@
             this.lblusername.AutoSize = true;
             this.lblusername.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblusername.ForeColor = System.Drawing.Color.White;
-            this.lblusername.Location = new System.Drawing.Point(7, 86);
+            this.lblusername.Location = new System.Drawing.Point(9, 106);
+            this.lblusername.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblusername.Name = "lblusername";
             this.san_form1.Setrequiered(this.lblusername, false);
             this.san_form1.Setserial(this.lblusername, 0);
-            this.lblusername.Size = new System.Drawing.Size(82, 19);
+            this.lblusername.Size = new System.Drawing.Size(102, 24);
             this.lblusername.TabIndex = 2;
             this.lblusername.Text = "Password :";
             // 
             // txtuser
             // 
-            this.txtuser.Location = new System.Drawing.Point(96, 27);
+            this.txtuser.Location = new System.Drawing.Point(128, 33);
+            this.txtuser.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtuser.MaxLength = 10;
             this.txtuser.Name = "txtuser";
             this.san_form1.Setrequiered(this.txtuser, false);
             this.san_form1.Setserial(this.txtuser, 0);
-            this.txtuser.Size = new System.Drawing.Size(178, 23);
+            this.txtuser.Size = new System.Drawing.Size(236, 27);
             this.txtuser.TabIndex = 0;
             this.txtuser.Text = "SU";
             this.txtuser.TextChanged += new System.EventHandler(this.txtuser_TextChanged);
@@ -205,11 +215,12 @@
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.Location = new System.Drawing.Point(24, 27);
+            this.label2.Location = new System.Drawing.Point(32, 33);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
             this.san_form1.Setrequiered(this.label2, false);
             this.san_form1.Setserial(this.label2, 0);
-            this.label2.Size = new System.Drawing.Size(65, 19);
+            this.label2.Size = new System.Drawing.Size(82, 24);
             this.label2.TabIndex = 0;
             this.label2.Text = "User ID :";
             // 
@@ -217,11 +228,12 @@
             // 
             this.cmbseason.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbseason.FormattingEnabled = true;
-            this.cmbseason.Location = new System.Drawing.Point(128, 280);
+            this.cmbseason.Location = new System.Drawing.Point(171, 345);
+            this.cmbseason.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cmbseason.Name = "cmbseason";
             this.san_form1.Setrequiered(this.cmbseason, false);
             this.san_form1.Setserial(this.cmbseason, 0);
-            this.cmbseason.Size = new System.Drawing.Size(179, 21);
+            this.cmbseason.Size = new System.Drawing.Size(237, 24);
             this.cmbseason.TabIndex = 2;
             this.cmbseason.Visible = false;
             // 
@@ -230,11 +242,12 @@
             this.lblseason.AutoSize = true;
             this.lblseason.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold);
             this.lblseason.ForeColor = System.Drawing.Color.White;
-            this.lblseason.Location = new System.Drawing.Point(57, 282);
+            this.lblseason.Location = new System.Drawing.Point(76, 347);
+            this.lblseason.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblseason.Name = "lblseason";
             this.san_form1.Setrequiered(this.lblseason, false);
             this.san_form1.Setserial(this.lblseason, 0);
-            this.lblseason.Size = new System.Drawing.Size(65, 19);
+            this.lblseason.Size = new System.Drawing.Size(80, 24);
             this.lblseason.TabIndex = 8;
             this.lblseason.Text = "Season :";
             this.lblseason.Visible = false;
@@ -245,13 +258,14 @@
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Calibri", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.label1.Location = new System.Drawing.Point(191, 9);
+            this.label1.Location = new System.Drawing.Point(255, 11);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
             this.san_form1.Setrequiered(this.label1, false);
             this.san_form1.Setserial(this.label1, 0);
-            this.label1.Size = new System.Drawing.Size(286, 33);
+            this.label1.Size = new System.Drawing.Size(364, 41);
             this.label1.TabIndex = 2;
-            this.label1.Text = "Login Panel(Birla Group)";
+            this.label1.Text = "Login Panel(Yadu Group)";
             // 
             // san_form1
             // 
@@ -275,11 +289,11 @@
             // 
             // frmLogin
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::CaneDevelopment.Properties.Resources.login_panel;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(608, 342);
+            this.ClientSize = new System.Drawing.Size(811, 421);
             this.Controls.Add(this.cmbseason);
             this.Controls.Add(this.lblseason);
             this.Controls.Add(this.label1);
@@ -287,6 +301,7 @@
             this.Controls.Add(this.pictureBox1);
             this.DoubleBuffered = true;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "frmLogin";
             this.san_form1.Setrequiered(this, false);
             this.san_form1.Setserial(this, 0);

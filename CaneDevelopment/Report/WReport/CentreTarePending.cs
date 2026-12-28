@@ -45,8 +45,10 @@ namespace CaneDevelopment.Report
                         GDate = dt.Rows[i]["T_G_DATE"].ToString();
                         //GTime = dt.Rows[i][""].ToString();
                         TokenNo = dt.Rows[i]["t_tOKEN"].ToString();
-                        TDate = dt.Rows[i]["T_DATE"].ToString();
-                        TTime = dt.Rows[i]["t_time"].ToString();
+                        //TDate = dt.Rows[i]["T_DATE"].ToString();
+                        //TTime = dt.Rows[i]["t_time"].ToString();
+                        TDate = dt.Rows[i]["T_TT_DATE"].ToString();
+                        TTime = dt.Rows[i]["T_TT_TIME"].ToString();
                         CCode = dt.Rows[i]["T_CENTRE"].ToString();
                         Cname = dt.Rows[i]["C_NAME"].ToString();
                         Truck = dt.Rows[i]["T_TRUCK"].ToString();

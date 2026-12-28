@@ -825,7 +825,7 @@ namespace CaneDevelopment.Weighment
                             }
                             else
                             {
-                                GWControl.InsertAbnormal("2", txtTokenNo.Text.Trim(), Anumber, "99", txtTruckNo.Text.Trim(), txtCounterNo.Text, "2", "1", txtCenterCode.Text, RefCentre, "Truck Gross(KG):" + _TempWeight + " Cons.Wt.Diff.(KG):" + Wt + "");
+                                GWControl.InsertAbnormal("2", txtTokenNo.Text.Trim(), Anumber, "99", txtTruckNo.Text.Trim(), txtCounterNo.Text, "2", "1", txtCenterCode.Text, RefCentre, "Truck Gross(KG):" + _TempWeight + "Previous Gross(KG):"+ PrToken + " Cons.Wt.Diff.(KG):" + Wt + "");
                                 //if (GWControl.SetData(210).ToString() != txtTokenNo.Text.Trim())
                                 if (!GWControl.CheckAbnormalAllow("2", txtTokenNo.Text.Trim(), "1"))
                                 {

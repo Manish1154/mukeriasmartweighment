@@ -495,7 +495,7 @@ private void GettodayCrush()
     int a = queryHour * 100;
     int b = (queryHour + 1) * 100;
 
-                DataRow dr = OracleDb.get_DataRow(@"select count(*) as Nof ,ISNULL(sum(m_gross-m_tare-M_joona),0) as Net_wt from vib_mill_pur where CAST(m_date AS DATE)='" + getdt + "' and m_centre in (100,98) and  CAST(m_tare_tm AS NUMERIC) >='" + a + "' and  CAST(m_tare_tm AS NUMERIC) <'" + b + "'", Constr.constr);
+                DataRow dr = OracleDb.get_DataRow(@"select count(*) as Nof ,ISNULL(sum(m_gross-m_tare-M_joona),0) as Net_wt from vib_mill_pur where CAST(m_date AS DATE)='" + getdt + "' and m_centre in (1) and  CAST(m_tare_tm AS NUMERIC) >='" + a + "' and  CAST(m_tare_tm AS NUMERIC) <'" + b + "'", Constr.constr);
                 if (dr != null)
                 {
                     int.TryParse(dr["Nof"].ToString(), out Hourno);
@@ -664,7 +664,7 @@ private void GettodayCrush()
                 int a = queryHour * 100;
                 int b = (queryHour + 1) * 100;
 
-                DataRow dr = OracleDb.get_DataRow(@"select count(*) as Nof ,ISNULL(sum(m_gross-m_tare-M_joona),0) as Net_wt from vib_mill_pur where CAST(m_date AS DATE)='" + getdt + "' and m_centre in  (100,98) and CAST(m_tare_tm  AS NUMERIC)  >='" + a + "' and CAST(m_tare_tm  AS NUMERIC)  <'" + b + "'", Constr.constr);
+                DataRow dr = OracleDb.get_DataRow(@"select count(*) as Nof ,ISNULL(sum(m_gross-m_tare-M_joona),0) as Net_wt from vib_mill_pur where CAST(m_date AS DATE)='" + getdt + "' and m_centre in (1) and CAST(m_tare_tm  AS NUMERIC)  >='" + a + "' and CAST(m_tare_tm  AS NUMERIC)  <'" + b + "'", Constr.constr);
                 if (dr != null)
                 {
                     int.TryParse(dr["Nof"].ToString(), out Hourno);
@@ -811,7 +811,7 @@ private void GettodayCrush()
             int _a = queryHourC * 100;
             int _b = (queryHourC + 1) * 100;
 
-            DataRow _dr = OracleDb.get_DataRow(@"select count(*) as Nof ,ISNULL(sum(m_gross-m_tare-M_joona),0) as Net_wt from vib_mill_pur where CAST(m_date AS DATE)='" + getdt + "' and m_centre in  (100,98) and CAST(m_tare_tm  AS NUMERIC)  >='" + _a + "' and CAST(m_tare_tm  AS NUMERIC)  <'" + _b + "'", Constr.constr);
+            DataRow _dr = OracleDb.get_DataRow(@"select count(*) as Nof ,ISNULL(sum(m_gross-m_tare-M_joona),0) as Net_wt from vib_mill_pur where CAST(m_date AS DATE)='" + getdt + "' and m_centre in (1) and CAST(m_tare_tm  AS NUMERIC)  >='" + _a + "' and CAST(m_tare_tm  AS NUMERIC)  <'" + _b + "'", Constr.constr);
             if (_dr != null)
             {
                 int.TryParse(_dr["Nof"].ToString(), out Hourno);
@@ -986,7 +986,7 @@ private void GettodayCrush()
             //////Yesterday Crush
             DateTime _yesdt = Convert.ToDateTime(getdt).AddDays(-1);
             string dt = _yesdt.ToString("dd-MMM-yyyy");
-            string _yesterday_Purchase = OracleDb.get_String(@"select ISNULL(sum(m_gross-m_tare-m_joona),0) from vib_mill_pur where CAST(m_date AS DATE) ='" + dt + "' and m_centre  in (100,98) ", Constr.constr);
+            string _yesterday_Purchase = OracleDb.get_String(@"select ISNULL(sum(m_gross-m_tare-m_joona),0) from vib_mill_pur where CAST(m_date AS DATE) ='" + dt + "' and m_centre in (1) ", Constr.constr);
             string _yesterday_Rcpt = OracleDb.get_String(@"select ISNULL(sum(t_gross-t_tare-t_joona),0) from vib_truckdat where t_tare > 0 and CAST(t_date AS DATE) = '" + dt + "'", Constr.constr);
             decimal _Purchase = 0; decimal _yesterdayRept = 0;
             decimal.TryParse(_yesterday_Purchase.ToString(), out _Purchase);
@@ -1115,9 +1115,10 @@ private void GettodayCrush()
             strb.Append("\r\n\r\n");
 
             // ---------------- TABLE 2 : Hourly Shift wise ----------------
-            strb.Append(PadL("Shift A", 14) + PadL("<-- 06 AM To 2 PM -->", 26)
-                + "   " + PadL("Shift B", 14) + PadL("<-- 02 PM To 10 PM -->", 26)
-                + "   " + PadL("Shift C", 16) + PadL("<-- 10 PM To 06 AM -->", 26));
+            int shiftStartHour = GetShiftStartHour();
+            strb.Append(PadL(label46.Text, 14) + PadL(FormatHour(shiftStartHour) + " To " + FormatHour(shiftStartHour + 8), 26)
+                + "   " + PadL(label64.Text, 14) + PadL(FormatHour(shiftStartHour + 8) + " To " + FormatHour(shiftStartHour + 16), 26)
+                + "   " + PadL(label80.Text, 16) + PadL(FormatHour(shiftStartHour + 16) + " To " + FormatHour(shiftStartHour), 26));
             strb.Append("\r\n");
             strb.Append(PadL("", 14) + Pad("Weight", 13) + Pad("Total", 13)
                 + "   " + PadL("", 14) + Pad("Weight", 13) + Pad("Total", 13)
@@ -1126,37 +1127,37 @@ private void GettodayCrush()
             strb.Append("".PadRight(135, '-'));
             strb.Append("\r\n");
 
-            AppendHourRow(strb, "6 AM To 7 AM", lblsftA6wgt.Text, lblsftA6RuningTotal.Text,
-                                 "2 PM To 3 PM", lblsftB14wgt.Text, lblsftB14RuningTotal.Text,
-                                 "10 PM To 11 PM", lblsftC22wgt.Text, lblsftC22RuningTotal.Text);
+            AppendHourRow(strb, label54.Text, lblsftA6wgt.Text, lblsftA6RuningTotal.Text,
+                                 label70.Text, lblsftB14wgt.Text, lblsftB14RuningTotal.Text,
+                                 lbl10.Text, lblsftC22wgt.Text, lblsftC22RuningTotal.Text);
 
-            AppendHourRow(strb, "7 AM To 8 AM", lblsftA7wgt.Text, lblsftA7RuningTotal.Text,
-                                 "3 PM To 4 PM", lblsftB15wgt.Text, lblsftB15RuningTotal.Text,
-                                 "11 PM To 12 AM", lblsftC23wgt.Text, lblsftC23RuningTotal.Text);
+            AppendHourRow(strb, label55.Text, lblsftA7wgt.Text, lblsftA7RuningTotal.Text,
+                                 label71.Text, lblsftB15wgt.Text, lblsftB15RuningTotal.Text,
+                                 lbl11.Text, lblsftC23wgt.Text, lblsftC23RuningTotal.Text);
 
-            AppendHourRow(strb, "8 AM To 9 AM", lblsftA8wgt.Text, lblsftA8RuningTotal.Text,
-                                 "4 PM To 5 PM", lblsftB16wgt.Text, lblsftB16RuningTotal.Text,
-                                 "12 AM To 1 AM", lblsftC0wgt.Text, lblsftC0RuningTotal.Text);
+            AppendHourRow(strb, label56.Text, lblsftA8wgt.Text, lblsftA8RuningTotal.Text,
+                                 label72.Text, lblsftB16wgt.Text, lblsftB16RuningTotal.Text,
+                                 lbl0.Text, lblsftC0wgt.Text, lblsftC0RuningTotal.Text);
 
-            AppendHourRow(strb, "9 AM To 10 AM", lblsftA9wgt.Text, lblsftA9RuningTotal.Text,
-                                 "5 PM To 6 PM", lblsftB17wgt.Text, lblsftB17RuningTotal.Text,
-                                 "1 AM To 2 AM", lblsftC1wgt.Text, lblsftC1RuningTotal.Text);
+            AppendHourRow(strb, label57.Text, lblsftA9wgt.Text, lblsftA9RuningTotal.Text,
+                                 label73.Text, lblsftB17wgt.Text, lblsftB17RuningTotal.Text,
+                                 lbl1.Text, lblsftC1wgt.Text, lblsftC1RuningTotal.Text);
 
-            AppendHourRow(strb, "10 AM To 11 AM", lblsftA10wgt.Text, lblsftA10RuningTotal.Text,
-                                 "6 PM To 7 PM", lblsftB18wgt.Text, lblsftB18RuningTotal.Text,
-                                 "2 AM To 3 AM", lblsftC2wgt.Text, lblsftC2RuningTotal.Text);
+            AppendHourRow(strb, label58.Text, lblsftA10wgt.Text, lblsftA10RuningTotal.Text,
+                                 label74.Text, lblsftB18wgt.Text, lblsftB18RuningTotal.Text,
+                                 lbl2.Text, lblsftC2wgt.Text, lblsftC2RuningTotal.Text);
 
-            AppendHourRow(strb, "11 AM To 12 PM", lblsftA11wgt.Text, lblsftA11RuningTotal.Text,
-                                 "7 PM To 8 PM", lblsftB19wgt.Text, lblsftB19RuningTotal.Text,
-                                 "3 AM To 4 AM", lblsftC3wgt.Text, lblsftC3RuningTotal.Text);
+            AppendHourRow(strb, label59.Text, lblsftA11wgt.Text, lblsftA11RuningTotal.Text,
+                                 label75.Text, lblsftB19wgt.Text, lblsftB19RuningTotal.Text,
+                                 lbl3.Text, lblsftC3wgt.Text, lblsftC3RuningTotal.Text);
 
-            AppendHourRow(strb, "12 PM To 1 PM", lblsftA12wgt.Text, lblsftA12RuningTotal.Text,
-                                 "8 PM To 9 PM", lblsftB20wgt.Text, lblsftB20RuningTotal.Text,
-                                 "4 AM To 5 AM", lblsftC4wgt.Text, lblsftC4RuningTotal.Text);
+            AppendHourRow(strb, label60.Text, lblsftA12wgt.Text, lblsftA12RuningTotal.Text,
+                                 label76.Text, lblsftB20wgt.Text, lblsftB20RuningTotal.Text,
+                                 lbl4.Text, lblsftC4wgt.Text, lblsftC4RuningTotal.Text);
 
-            AppendHourRow(strb, "1 PM To 2 PM", lblsftA13wgt.Text, lblsftA13RuningTotal.Text,
-                                 "9 PM To 10 PM", lblsftB21wgt.Text, lblsftB21RuningTotal.Text,
-                                 "5 AM To 6 AM", lblsftC5wgt.Text, lblsftC5RuningTotal.Text);
+            AppendHourRow(strb, label61.Text, lblsftA13wgt.Text, lblsftA13RuningTotal.Text,
+                                 label77.Text, lblsftB21wgt.Text, lblsftB21RuningTotal.Text,
+                                 lbl5.Text, lblsftC5wgt.Text, lblsftC5RuningTotal.Text);
 
             strb.Append("".PadRight(135, '-'));
             strb.Append("\r\n");
@@ -1171,8 +1172,8 @@ private void GettodayCrush()
             strb.Append(PadL("Rate Of Crush", 25) + Pad(lblRateCrush.Text, 15)
                 + "        " + PadL("Expected Cane Crush (AVG) :", 30) + Pad(lblExpectedCrush.Text, 15));
             strb.Append("\r\n");
-            strb.Append(PadL("6 AM TO 6 PM", 25) + Pad(lbl6amTo6pmCrush.Text, 15)
-                + "        " + PadL("6 PM TO 6 AM", 30) + Pad(lbl6pmTo6amCrush.Text, 15));
+            strb.Append(PadL(label100.Text, 25) + Pad(lbl6amTo6pmCrush.Text, 15)
+                + "        " + PadL(label101.Text, 30) + Pad(lbl6pmTo6amCrush.Text, 15));
             strb.Append("\r\n");
             strb.Append(PadL("Total Crushed", 25) + Pad(lbltotalcrush.Text, 15));
             strb.Append("\r\n");
@@ -1435,6 +1436,10 @@ private void GettodayCrush()
         {
             int shiftStartHour = GetShiftStartHour();
 
+            label46.Text = "Shift B";
+            label64.Text = "Shift C";
+            label80.Text = "Shift A";
+
             int aStart = shiftStartHour;
             int aEnd = (shiftStartHour + 8) % 24;
             int bStart = aEnd;
@@ -1487,7 +1492,7 @@ private void GettodayCrush()
                     @"select count(*) as Nof ,ISNULL(sum(m_gross - m_tare - M_joona), 0) as Net_wt 
               from vib_mill_pur 
               where CAST(m_date AS DATE) = '" + getdt + @"' 
-              and m_centre in (100,98)", Constr.constr);
+              and m_centre in (1)", Constr.constr);
                 if (dr != null)
                 {
                     int.TryParse(dr["Nof"].ToString(), out nof);

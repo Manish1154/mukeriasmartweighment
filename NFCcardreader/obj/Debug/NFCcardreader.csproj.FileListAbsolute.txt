@@ -111,3 +111,27 @@ D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\NFCcardreader\obj\De
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\NFCcardreader\obj\Debug\NFCcardreader.csproj.CopyComplete
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\NFCcardreader\obj\Debug\NFCcardreader.dll
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\NFCcardreader\obj\Debug\NFCcardreader.pdb
+D:\BirlaGate2627 - Copy\BirlaGate2627\NFCcardreader\bin\Debug\NFCcardreader.dll
+D:\BirlaGate2627 - Copy\BirlaGate2627\NFCcardreader\bin\Debug\NFCcardreader.pdb
+D:\BirlaGate2627 - Copy\BirlaGate2627\NFCcardreader\bin\Debug\SmartReaderACR120.dll
+D:\BirlaGate2627 - Copy\BirlaGate2627\NFCcardreader\obj\Debug\NFCcardreader.csprojAssemblyReference.cache
+D:\BirlaGate2627 - Copy\BirlaGate2627\NFCcardreader\obj\Debug\NFCcardreader.csproj.CoreCompileInputs.cache
+D:\BirlaGate2627 - Copy\BirlaGate2627\NFCcardreader\obj\Debug\NFCcardreader.csproj.CopyComplete
+D:\BirlaGate2627 - Copy\BirlaGate2627\NFCcardreader\obj\Debug\NFCcardreader.dll
+D:\BirlaGate2627 - Copy\BirlaGate2627\NFCcardreader\obj\Debug\NFCcardreader.pdb
+D:\YaduManual\BirlaGate2627\NFCcardreader\bin\Debug\NFCcardreader.dll
+D:\YaduManual\BirlaGate2627\NFCcardreader\bin\Debug\NFCcardreader.pdb
+D:\YaduManual\BirlaGate2627\NFCcardreader\bin\Debug\SmartReaderACR120.dll
+D:\YaduManual\BirlaGate2627\NFCcardreader\obj\Debug\NFCcardreader.csproj.AssemblyReference.cache
+D:\YaduManual\BirlaGate2627\NFCcardreader\obj\Debug\NFCcardreader.csproj.CoreCompileInputs.cache
+D:\YaduManual\BirlaGate2627\NFCcardreader\obj\Debug\NFCcardr.6FE7EED7.Up2Date
+D:\YaduManual\BirlaGate2627\NFCcardreader\obj\Debug\NFCcardreader.dll
+D:\YaduManual\BirlaGate2627\NFCcardreader\obj\Debug\NFCcardreader.pdb
+D:\Mukeria\Mukeria\NFCcardreader\bin\Debug\NFCcardreader.dll
+D:\Mukeria\Mukeria\NFCcardreader\bin\Debug\NFCcardreader.pdb
+D:\Mukeria\Mukeria\NFCcardreader\bin\Debug\SmartReaderACR120.dll
+D:\Mukeria\Mukeria\NFCcardreader\obj\Debug\NFCcardreader.csprojAssemblyReference.cache
+D:\Mukeria\Mukeria\NFCcardreader\obj\Debug\NFCcardreader.csproj.CoreCompileInputs.cache
+D:\Mukeria\Mukeria\NFCcardreader\obj\Debug\NFCcardreader.csproj.CopyComplete
+D:\Mukeria\Mukeria\NFCcardreader\obj\Debug\NFCcardreader.dll
+D:\Mukeria\Mukeria\NFCcardreader\obj\Debug\NFCcardreader.pdb

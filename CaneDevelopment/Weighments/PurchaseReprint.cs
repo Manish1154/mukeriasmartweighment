@@ -30,7 +30,7 @@ namespace CaneDevelopment.Weighment
             {
                 btn_cardpunch.Visible = false;
             }
-            if (GWControl.TARE_PRE_PRINTED_SLIP == 1 && GWControl.FACTORY_CODE!=50)
+            if (GWControl.TARE_PRE_PRINTED_SLIP == 1 && GWControl.FACTORY_CODE != 50)
             {
                 lblSlipNo.Visible = true;
                 txtSlipno.Visible = true;
@@ -53,7 +53,7 @@ namespace CaneDevelopment.Weighment
                         GWControl.SetData(113);
                         if (GWControl.ALLOW_PURCHASE_TKENNO_REPRINT.ToString() == txtTokenNo.Text.Trim())
                         {
-                            if (GWControl.TARE_PRE_PRINTED_SLIP == 1 && GWControl.FACTORY_CODE!=50)
+                            if (GWControl.TARE_PRE_PRINTED_SLIP == 1 && GWControl.FACTORY_CODE != 50)
                             {
                                 string SqlQuery = "";
                                 if (GWControl.FACTORY_CODE == 53)
@@ -125,6 +125,8 @@ namespace CaneDevelopment.Weighment
                                 return;
                             }
                             GWControl Ctrl = new GWControl();
+                            ReprintLog.Add("PR-Tr", txtMillPurNo.Text.Trim());
+                            PurchyData = OracleDb.get_Table(Query, Constr.constr);
                             Ctrl.GetPurchyData(3, PurchyData);
                             AllReset();
                             txtIndent.Text = "";
@@ -211,7 +213,7 @@ namespace CaneDevelopment.Weighment
                 errorProvider1.SetError(txtVarietyName, "Cannot Be Blank");
                 isvalidate = false;
             }
-            if (GWControl.TARE_PRE_PRINTED_SLIP == 1&& GWControl.FACTORY_CODE != 50)
+            if (GWControl.TARE_PRE_PRINTED_SLIP == 1 && GWControl.FACTORY_CODE != 50)
             {
                 if (txtSlipno.Text == "")
                 {
@@ -283,13 +285,13 @@ namespace CaneDevelopment.Weighment
             string Query = @" select M_NUMBER,    M_VILL,  V_NAME,   M_GROW, G_NAME,
                                     G_FATHER,  M_SOC,   M_CENTRE,  c_name ,M_DATE,     M_MODE,  MD_NAME,
                                     M_CATEG, VARGROUP.NAME AS CATEGNAME,
-                                    M_VAR,  VR_NAME, M_IND_NO,    M_IND_DT,    M_IND_CN,   M_GROSS,   M_TARE,    M_JOONA,  M_AMOUNT,   M_SMP_AMT,  M_PREMIUM,  M_O_GROSS,  M_O_TARE,  M_O_JOONA,  M_O_AMOUNT,     
+                                    M_VAR,  GlobalVariety.name VR_NAME, M_IND_NO,    M_IND_DT,    M_IND_CN,   M_GROSS,   M_TARE,    M_JOONA,  M_AMOUNT,   M_SMP_AMT,  M_PREMIUM,  M_O_GROSS,  M_O_TARE,  M_O_JOONA,  M_O_AMOUNT,     
                                     M_O_SMPAMT,       M_BRIDG,  M_SHIFT,  M_BAD_CANE,     M_TOK_NO,    M_TOK_OPR,   M_TOK_DT,  M_TOK_TM,    M_GROS_NO,  M_GROS_OPR,    M_GROS_DT,   M_GROS_TM,  M_TARE_OPR,  M_TARE_DT,  M_TARE_TM,    M_TROLLEY,        M_NAME,    M_W_CLERK,  M_STAMP,    M_QUALITY,      M_DRIVER,      M_RP,  M_REPRINT,  M_CARD_NO,      M_GROSS_CATEG,  M_GROSS_BAD_CANE,    M_TOKEN_JOONA,   M_T_DATE_TIME,  M_GR_DATE_TIME,  M_TR_DATE_TIME, 
                                     M_T_WB_NO,  M_GR_WB_NO,  M_TR_WB_NO,    M_TR_MAKE,   M_VAR_C_CODE,  M_KACHA_NO,  M_FACT_VEH_NO,   M_FIMG,  
                                     M_BIMG,M_GR_FIMG,M_GR_BIMG, M_TK_FIMG,M_TK_BIMG,
                                     CropCondition.NAME AS CONDITIONNAME,
                                     Cane_type.CANE_TYPE_NAME AS RPNAME,
-                                    (m_gross-m_tare-m_joona)M_finalwt,vr_name,CL_NAME,M_TR_MAKE,
+                                    (m_gross-m_tare-m_joona)M_finalwt,GlobalVariety.name vr_name,CL_NAME,M_TR_MAKE,
                                     Format(M_GR_DATE_TIME, 'dd-MM-yyyy HH:mm')GROSSTM,
                                     Format(M_TR_DATE_TIME, 'dd-MM-yyyy HH:mm')TARETM,
                                     Format(M_T_DATE_TIME, 'dd-MM-yyyy HH:mm')TOKEN
@@ -298,7 +300,7 @@ namespace CaneDevelopment.Weighment
                                     LEFT OUTER JOIN VIB_GROWER ON G_VILL = m_VILL AND G_CODE = m_GROW
                                     LEFT OUTER JOIN VIB_MODES ON VIB_MODES.MD_CODE = m_MODE
                                     LEFT OUTER JOIN VARGROUP ON VARGROUP.CODE = m_CATEG
-                                    LEFT OUTER JOIN VIB_VARIETY ON VIB_VARIETY.VR_CODE = m_VAR
+                                    LEFT OUTER JOIN GlobalVariety ON GlobalVariety.code = m_VAR
                                     LEFT OUTER JOIN CropCondition ON CropCondition.CODE = m_QUALITY
                                     LEFT OUTER JOIN VIB_CLERK ON VIB_CLERK.CL_CODE = m_VAR_C_CODE
                                     LEFT OUTER JOIN Cane_type ON Cane_type.CANE_TYPE_CD = m_RP
@@ -400,6 +402,8 @@ namespace CaneDevelopment.Weighment
                     return;
                 }
                 GWControl Ctrl = new GWControl();
+                ReprintLog.Add("PR-T", PurchyData.Rows[0]["TK_NO"].ToString());
+                PurchyData = OracleDb.get_Table(Query, Constr.constr);
                 Ctrl.GetPurchyData(1, PurchyData);
             }
         }
@@ -407,16 +411,18 @@ namespace CaneDevelopment.Weighment
         private void btnGross_Click(object sender, EventArgs e)
         {
             if (textBox2.Text.Trim().Length > 0)
-            {                
-                    string Query = "SELECT * FROM VIEW_GROSS_PRINT where gr_no=" + textBox2.Text.Trim();
-                    DataTable PurchyData = OracleDb.get_Table(Query, Constr.constr);
-                    if (PurchyData != null && PurchyData.Rows.Count == 0)
-                    {
-                        MessageBox.Show("Data Not Found");
-                        return;
-                    }
-                    GWControl Ctrl = new GWControl();
-                    Ctrl.GetPurchyData(2, PurchyData);                                
+            {
+                string Query = "SELECT * FROM VIEW_GROSS_PRINT where gr_no=" + textBox2.Text.Trim();
+                DataTable PurchyData = OracleDb.get_Table(Query, Constr.constr);
+                if (PurchyData != null && PurchyData.Rows.Count == 0)
+                {
+                    MessageBox.Show("Data Not Found");
+                    return;
+                }
+                GWControl Ctrl = new GWControl();
+                ReprintLog.Add("PR-G", PurchyData.Rows[0]["GR_NO"].ToString());
+                PurchyData = OracleDb.get_Table(Query, Constr.constr);
+                Ctrl.GetPurchyData(2, PurchyData);
             }
         }
 
@@ -480,18 +486,22 @@ namespace CaneDevelopment.Weighment
         {
             if (txtOverWeightNo.Text.Trim().Length > 0)
             {
-                
-                    string Query = "SELECT * from VIEW_YARD_PRINT WHERE TK_INDNO_HHT='" + txtOverWeightNo.Text + "'";
-                    DataTable PurchyData = OracleDb.get_Table(Query, Constr.constr);
-                    if (PurchyData != null && PurchyData.Rows.Count == 0)
-                    {
-                        MessageBox.Show("Data Not Found");
-                        return;
-                    }
-                    GWControl Ctrl = new GWControl();
-                    Ctrl.GetPurchyData(9, PurchyData);
-                
+
+                string Query = "SELECT * from VIEW_PRE_TOKEN_PRINT where PTK_NO='" + txtOverWeightNo.Text + "'";
+                DataTable PurchyData = OracleDb.get_Table(Query, Constr.constr);
+                if (PurchyData != null && PurchyData.Rows.Count == 0)
+                {
+                    MessageBox.Show("Data Not Found");
+                    return;
+                }
+                GWControl Ctrl = new GWControl();
+                ReprintLog.Add("PR-PT", txtOverWeightNo.Text.Trim());
+                PurchyData = OracleDb.get_Table(Query, Constr.constr);
+                Ctrl.GetPurchyData(10, PurchyData);
+
+
             }
         }
     }
+
 }

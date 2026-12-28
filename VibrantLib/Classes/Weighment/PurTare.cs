@@ -295,7 +295,7 @@ namespace VibrantLib.Classes.Weighment
         }
 
         public string InsertTare(string IndentNo, string Shift, string CounterNo, DateTime Date, string TRTIME, string GrossSlipNo,
-            string VillCode, string GrowerCode, string GWeight, string TWeight, string JWeight, string FWeight, string FImagName, string BImagName, string MAmount, string MSMPAmount, string ModeGroup, string GSTATE, string ExitCounter, string Guser, string CardNo, string GSOC,int SlipNo, int MillNO)
+            string VillCode, string GrowerCode, string GWeight, string TWeight, string JWeight, string FWeight, string FImagName, string BImagName, string MAmount, string MSMPAmount, string ModeGroup, string GSTATE, string ExitCounter, string Guser, string CardNo, string GSOC,int SlipNo, int MillNO, double smpRate, double totalRate)
         {
             try
             {
@@ -334,6 +334,14 @@ namespace VibrantLib.Classes.Weighment
                     cmd.Parameters.Add(new SqlParameter("GSOC", GSOC));
                     cmd.Parameters.Add(new SqlParameter("SLIPNO", SlipNo));
                     cmd.Parameters.Add(new SqlParameter("MILLNUMBER", MillNO));
+                    SqlParameter smpRateParameter = cmd.Parameters.Add("SmpRate", SqlDbType.Decimal);
+                    smpRateParameter.Precision = 6;
+                    smpRateParameter.Scale = 2;
+                    smpRateParameter.Value = Convert.ToDecimal(smpRate);
+                    SqlParameter totalRateParameter = cmd.Parameters.Add("TotalRate", SqlDbType.Decimal);
+                    totalRateParameter.Precision = 6;
+                    totalRateParameter.Scale = 2;
+                    totalRateParameter.Value = Convert.ToDecimal(totalRate);
                     SqlParameter spResult = new SqlParameter("res", SqlDbType.VarChar, 100);
                     spResult.Direction = ParameterDirection.Output;
                     cmd.Parameters.Add(spResult);

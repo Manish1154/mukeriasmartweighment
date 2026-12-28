@@ -1,6 +1,7 @@
 ﻿using sql_san;
 using System;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Globalization;
 using System.IO;
@@ -50,8 +51,12 @@ namespace CaneDevelopment.Weighment
         public static int CameraMode = 0;
         public static int Retry = 0;
         public static int IsChallanManual = 0;
+        private bool _isAlternateChallanFlow;
+        private string _otherIssuedSprNo = "";
+        private string _challanCentreCode = "0";
         string FImagName = " ", BImagName = " ";
         string ChallanCateg = "";
+        private string _centreTransportCode = "";
         static int KACHA_NO_UPDATE = 0;
         DateTime ChallanDate;
         string ChallanTime = "0";
@@ -231,7 +236,7 @@ namespace CaneDevelopment.Weighment
                 foreach (Control item in groupBox2.Controls)
                 {
                     if (item is TextBox)
-                    {                       
+                    {
                         TextBox tt = (TextBox)item;
                         //if (tt.Name == "txtTruckNo")
                         //{
@@ -257,7 +262,7 @@ namespace CaneDevelopment.Weighment
                                 tt.BackColor = Color.LightYellow;
                                 tt.TabStop = true;
                             }
-                        }                      
+                        }
                     }
                 }
             }
@@ -266,10 +271,10 @@ namespace CaneDevelopment.Weighment
 
             }
         }
-        
+
         private void btnSave_Click(object sender, EventArgs e)
         {
-        RetryInsert:
+            RetryInsert:
             string Cno = "0";
 
             if (validate())
@@ -305,7 +310,7 @@ namespace CaneDevelopment.Weighment
                     int _cntSPL;
                     string CenSpl = new Center().get_splCentre(txtCenterCode.Text);
                     int.TryParse(CenSpl, out _cntSPL);
-                    if (LastTareTime != new DateTime() && _cntSPL == 0)
+                    if (LastTareTime != new DateTime() && _cntSPL == 0 && _challanCentreCode=="0")
                     {
                         TimeSpan day = Convert.ToDateTime(Constr.getDateTime()) - LastTareTime;
                         if (day.TotalMinutes < 0)
@@ -438,13 +443,13 @@ namespace CaneDevelopment.Weighment
 
                     #region Last Time
                     DataRow dr = truck.CheckValidTruckNo(txtTruckNo.Text.Trim());
-                    if (dr == null)
+                    if (dr == null && _challanCentreCode=="0")
                     {
                         MessageBox.Show("Invalid Truck Number");
                         return;
                     }
                     string s1 = t.CheckTruckInTGT(txtTruckNo.Text.Trim());
-                    if (s1 != null && s1 != "")
+                    if (s1 != null && s1 != "" && _challanCentreCode=="0")
                     {
                         MessageBox.Show("THIS TRUCK ALREADY ON" + s1.ToUpper());
                         return;
@@ -485,7 +490,7 @@ namespace CaneDevelopment.Weighment
                     #endregion
 
 
-                    string Result = t.InsertToken(Cno, FImagName, BImagName, txtShift.Text.Trim(), dtpDate.Value, TKTIME, Constr.currentuser, ChallanCateg, ChallanDate, ChallanTime, dtpArrivalDate.Value, txtArrivalTime.Text, dtpDispatchDate.Value, txtDepTime.Text, txtModeOfSupp.Text, txtLoaderCode.Text, txtTransCode.Text, txtTruckNo.Text.Trim(), txtCenterCode.Text, txtChallanNo.Text, txtCounterNo.Text, _DriverName, _BindingFlag, _ManualTokenNo, cbNillTrip.SelectedIndex.ToString(), txtCenterBalance.Text, txtCenterClerkCode.Text, cbPlotNill.SelectedIndex.ToString(), KACHA_NO_UPDATE.ToString(), _FactoryVehcleNo, ModeGroup.ToString());
+                    string Result = t.InsertToken(Cno, FImagName, BImagName, txtShift.Text.Trim(), dtpDate.Value, TKTIME, Constr.currentuser, ChallanCateg, ChallanDate, ChallanTime, dtpArrivalDate.Value, txtArrivalTime.Text, dtpDispatchDate.Value, txtDepTime.Text, txtModeOfSupp.Text, txtLoaderCode.Text, txtTransCode.Text, txtTruckNo.Text.Trim(), txtCenterCode.Text, txtChallanNo.Text, txtCounterNo.Text, _DriverName, _BindingFlag, _ManualTokenNo, cbNillTrip.SelectedIndex.ToString(), txtCenterBalance.Text, txtCenterClerkCode.Text, cbPlotNill.SelectedIndex.ToString(), KACHA_NO_UPDATE.ToString(), _FactoryVehcleNo, ModeGroup.ToString(), _challanCentreCode);
                     if (Result.Length > 0)
                     {
                         int temp;
@@ -495,6 +500,14 @@ namespace CaneDevelopment.Weighment
                             return;
                         }
                         txtTokenNO.Text = Result;
+                        long osSprNo;
+                        string otherIssuedSprNo = _otherIssuedSprNo.Length > 0
+                            ? _otherIssuedSprNo
+                            : txtChallanNo.Text.Trim();
+                        if (long.TryParse(otherIssuedSprNo, out osSprNo))
+                        {
+                            OracleDb.ExecuteNonQuery("update otherissued set os_status=1,os_token=" + Result + " where os_sprno=" + osSprNo + " and exists(select 1 from otherissued where os_sprno=" + osSprNo + ")", Constr.constr);
+                        }
                         Retry = 0;
                         KACHA_NO_UPDATE = 0;
                         // setLastToken();
@@ -510,7 +523,7 @@ namespace CaneDevelopment.Weighment
 
                         if (GWControl.ALLOW_PRINT_TTOKEN >= 1)
                         {
-                        RePrint:
+                            RePrint:
                             string Query = "SELECT * FROM VIEW_TTOKEN_PRINT where tt_no=" + Result;
                             DataTable PurchyData = OracleDb.get_Table(Query, Constr.constr);
                             if (PurchyData != null && PurchyData.Rows.Count == 0)
@@ -530,6 +543,7 @@ namespace CaneDevelopment.Weighment
                             }
                         }
                         txtCenterCode.Text = "";
+                        _challanCentreCode = "0";
                         AllReset();
                         txtCenterCode.Focus();
                     }
@@ -587,7 +601,7 @@ namespace CaneDevelopment.Weighment
                     txtChallanNo.Focus();
                     return;
                 }
-                AllReset();
+                //AllReset();
                 if (GWControl.CENTRE_TOKEN_ST_CHALLAN_VALIDATE == 1)
                 {
                     int RCountStchallan = RecStationary.CheckChallanInSt_challanInManual(txtChallanNo.Text.Trim(), txtCenterCode.Text.Trim());
@@ -615,7 +629,9 @@ namespace CaneDevelopment.Weighment
                 DateTime CDate = VibrantLib.Classes.Constr.getDateTime();
                 dtpDate.Value = CDate;
                 txtShift.Text = GWControl.GetShift(CDate).ToString();
-                DataTable dt = RecStationary.GetChallanDetail(txtChallanNo.Text.Trim(), txtCenterCode.Text.Trim());
+                DataTable dt = _isAlternateChallanFlow
+                    ? new DataTable()
+                    : RecStationary.GetChallanDetail(txtChallanNo.Text.Trim(), txtCenterCode.Text.Trim());
                 if (dt.Rows.Count > 0)
                 {
                     TimeSpan day = Convert.ToDateTime(dt.Rows[0]["CruDate"].ToString()) - Convert.ToDateTime(dt.Rows[0]["CCH_DATE"].ToString());
@@ -690,7 +706,7 @@ namespace CaneDevelopment.Weighment
                         }
                         else
                         {
-                            if (GWControl.CENTRE_TOKEN_UPDATE_TRUCK_NO == 0)
+                            if (GWControl.CENTRE_TOKEN_UPDATE_TRUCK_NO == 0 && _challanCentreCode == "0")
                             {
                                 DataRow dr = truck.CheckValidTruckNo(txtTruckNo.Text.Trim());
                                 if (dr == null)
@@ -721,7 +737,7 @@ namespace CaneDevelopment.Weighment
                 }
                 else
                 {
-                    if (GWControl.CENTRE_TOKEN_HHT_CHALLAN_IMPLIMENTED == 1)
+                    if (!_isAlternateChallanFlow && GWControl.CENTRE_TOKEN_HHT_CHALLAN_IMPLIMENTED == 1)
                     {
                         MessageBox.Show("INVALID CHALLAN NO");
                         txtChallanNo.Text = "";
@@ -730,7 +746,7 @@ namespace CaneDevelopment.Weighment
                     }
                     else
                     {
-                        DataRow drChallan = RecStationary.GetChallanDetailsInSt_challan(txtChallanNo.Text.Trim(), txtCenterCode.Text.Trim());
+                        DataRow drChallan = RecStationary.GetChallanDetailsInSt_challan(txtChallanNo.Text.Trim(), _challanCentreCode.Trim() != "0" ? _challanCentreCode : txtCenterCode.Text.Trim());
                         if (drChallan != null)
                         {
                             IsChallanManual = 1;
@@ -751,10 +767,11 @@ namespace CaneDevelopment.Weighment
                             cbNillTrip.Enabled = true;
                             cbPlotNill.Enabled = true;
                             txtCenterBalance.Enabled = true;
+                            txtCenterBalance.Text = "0";
                             txtCenterBalance.ReadOnly = false;
                             if (GWControl.CENTRE_TOKEN_UPDATE_TARNSPOTER == 1) { txtTransCode.Enabled = true; } else { txtTransCode.Enabled = false; }
-                            ChallanCateg = drChallan["CH_CATEG"].ToString();
-                            txtCaneType.Text = drChallan["CH_CATEG"].ToString();
+                            ChallanCateg = drChallan["CH_CATEG"].ToString() + "0";
+                            txtCaneType.Text = drChallan["CH_CATEG"].ToString() + "0";
                             ChallanDate = new DateTime(2000, 1, 1);
                             ChallanTime = "0";
                             txtBindingFlag.Text = "0";
@@ -853,6 +870,7 @@ namespace CaneDevelopment.Weighment
                 txtTokenNO.Text = "";
                 txtFactoryVehcleNo.Text = "";
                 txtCaneType.Text = "";
+
             }
             catch (Exception ex)
             {
@@ -899,7 +917,7 @@ namespace CaneDevelopment.Weighment
                 errorProvider1.SetError(txtCaneType, "Value Should be 10 or 20 or 30");
                 isvalidate = false;
             }
-            if (txtModeOfSupp.Text.Trim() == "")
+            if (txtModeOfSupp.Text.Trim() == "" )
             {
                 errorProvider1.SetError(txtModeOfSupp, "Cannot Be Blank");
                 isvalidate = false;
@@ -1082,58 +1100,108 @@ namespace CaneDevelopment.Weighment
                     isvalidate = false;
                 }
             }
-            if (IsChallanManual==1)
-            {
-                int _TDepTime, _TArrTime;
-                int.TryParse(txtDepTime.Text, out _TDepTime);
-                int.TryParse(txtArrivalTime.Text, out _TArrTime);
-                string DepTime = ("0000" + _TDepTime.ToString()).Substring(("0000" + _TDepTime.ToString()).Length-4);
-                string ArrTime = ("0000" + _TArrTime.ToString()).Substring(("0000" + _TArrTime.ToString()).Length-4);
-                DateTime CrDateTime = Constr.getDateTime();
-               
-                string _DEPDATE1 = dtpDispatchDate.Value.Date.ToString("dd/MM/yyyy").Replace("-", "/")+" "+ DepTime;
-                string _ArrivalDate1 = dtpArrivalDate.Value.Date.ToString("dd/MM/yyyy").Replace("-", "/")+" "+ ArrTime;
-                //MessageBox.Show(_DEPDATE1);
-                //MessageBox.Show(_ArrivalDate1);
-                DateTime dtDepTime = DateTime.ParseExact(_DEPDATE1, "dd/MM/yyyy HHmm", CultureInfo.InvariantCulture);
-                DateTime dtArrTime = DateTime.ParseExact(_ArrivalDate1, "dd/MM/yyyy HHmm", CultureInfo.InvariantCulture);
-                TimeSpan timeDiff = CrDateTime.Subtract(dtDepTime);
-                TimeSpan TimeDiffArr = dtArrTime.Subtract(dtDepTime);
-                if (timeDiff.TotalMinutes<180)
-                {
-                    MessageBox.Show("Dispatch Date Should Be Greater Than Current DateTime(Before 180 Minutes)");
-                    isvalidate = false;
-                    return isvalidate;
-                }
-                if (timeDiff.TotalDays >GWControl.CENTRE_TOKEN_CHALLAN_VALID_DAYS)
-                {
-                    MessageBox.Show("Dispatch Date Should CHALLAN Valid DAYS Range");
-                    isvalidate = false;
-                    return isvalidate;
-                }
-                if (dtArrTime > dtDepTime)
-                {
-                    MessageBox.Show("Arrival Date Should be Greater Than Dispatch Date");
-                    isvalidate = false;
-                    return isvalidate;
-                }
-                if (TimeDiffArr.TotalDays > 1)
-                {
-                    MessageBox.Show("Arrival Date Should be Less Than Or Equal To 1 Day");
-                    isvalidate = false;
-                    return isvalidate;
-                }
-            }
+            //if (IsChallanManual==1)
+            //{
+            //    int _TDepTime, _TArrTime;
+            //    int.TryParse(txtDepTime.Text, out _TDepTime);
+            //    int.TryParse(txtArrivalTime.Text, out _TArrTime);
+            //    string DepTime = ("0000" + _TDepTime.ToString()).Substring(("0000" + _TDepTime.ToString()).Length-4);
+            //    string ArrTime = ("0000" + _TArrTime.ToString()).Substring(("0000" + _TArrTime.ToString()).Length-4);
+            //    DateTime CrDateTime = Constr.getDateTime();
+
+            //    string _DEPDATE1 = dtpDispatchDate.Value.Date.ToString("dd/MM/yyyy").Replace("-", "/")+" "+ DepTime;
+            //    string _ArrivalDate1 = dtpArrivalDate.Value.Date.ToString("dd/MM/yyyy").Replace("-", "/")+" "+ ArrTime;
+            //    //MessageBox.Show(_DEPDATE1);
+            //    //MessageBox.Show(_ArrivalDate1);
+            //    DateTime dtDepTime = DateTime.ParseExact(_DEPDATE1, "dd/MM/yyyy HHmm", CultureInfo.InvariantCulture);
+            //    DateTime dtArrTime = DateTime.ParseExact(_ArrivalDate1, "dd/MM/yyyy HHmm", CultureInfo.InvariantCulture);
+            //    TimeSpan timeDiff = CrDateTime.Subtract(dtDepTime);
+            //    TimeSpan TimeDiffArr = dtArrTime.Subtract(dtDepTime);
+            //    if (timeDiff.TotalMinutes<180)
+            //    {
+            //        MessageBox.Show("Dispatch Date Should Be Greater Than Current DateTime(Before 180 Minutes)");
+            //        isvalidate = false;
+            //        return isvalidate;
+            //    }
+            //    if (timeDiff.TotalDays >GWControl.CENTRE_TOKEN_CHALLAN_VALID_DAYS)
+            //    {
+            //        MessageBox.Show("Dispatch Date Should CHALLAN Valid DAYS Range");
+            //        isvalidate = false;
+            //        return isvalidate;
+            //    }
+            //    if (dtArrTime > dtDepTime)
+            //    {
+            //        MessageBox.Show("Arrival Date Should be Greater Than Dispatch Date");
+            //        isvalidate = false;
+            //        return isvalidate;
+            //    }
+            //    if (TimeDiffArr.TotalDays > 1)
+            //    {
+            //        MessageBox.Show("Arrival Date Should be Less Than Or Equal To 1 Day");
+            //        isvalidate = false;
+            //        return isvalidate;
+            //    }
+            //}
             return isvalidate;
         }
         private void txtCenterCode_TextChanged(object sender, EventArgs e)
         {
             txtCenterName.Text = "";
             txtChallanNo.Text = "";
-            if (txtCenterCode.Text.Length > 0)
+            txtCenterClerkCode.Text = "";
+            txtTransCode.Text = "";
+            txtLoaderCode.Text = "";
+            _centreTransportCode = "";
+
+            int centreCode;
+            if (int.TryParse(txtCenterCode.Text.Trim(), out centreCode) && centreCode > 0)
             {
-                txtCenterName.Text = cent.get_CentreNameForCentreToken(txtCenterCode.Text.Trim());
+                string code = centreCode.ToString(CultureInfo.InvariantCulture);
+                txtCenterName.Text = cent.get_CentreNameForCentreToken(code);
+                if (txtCenterName.Text.Trim().Length == 0)
+                {
+                    return;
+                }
+
+                DataRow centre = GetCentreTokenAssignments(centreCode);
+                if (centre != null)
+                {
+                    txtCenterClerkCode.Text = centre["CC_CLERK"].ToString();
+                    txtTransCode.Text = centre["C_TP_CD"].ToString().Trim();
+                    txtLoaderCode.Text = centre["C_LD_CD"].ToString().Trim();
+                    _centreTransportCode = txtTransCode.Text;
+                }
             }
+        }
+
+        private static DataRow GetCentreTokenAssignments(int centreCode)
+        {
+            DataTable centreData = new DataTable();
+            using (SqlConnection connection = new SqlConnection(Constr.constr))
+            using (SqlCommand command = new SqlCommand(
+                "SELECT C_TP_CD, C_LD_CD, " +
+                "(SELECT TOP (1) CONVERT(varchar(10), cc_clerk) " +
+                "FROM dbo.CentreClerk " +
+                "WHERE cc_centre = centre.C_CODE " +
+                "AND cc_status = 1 " +
+                "AND CONVERT(date, GETDATE()) BETWEEN CONVERT(date, cc_FromDate) AND CONVERT(date, cc_ToDate) " +
+                "ORDER BY cc_FromDate DESC, cc_id DESC) AS CC_CLERK " +
+                "FROM dbo.CENTRE AS centre " +
+                "WHERE C_CODE = @CentreCode AND ISNULL(C_INACTIVE, 0) = 0",
+                connection))
+            {
+                SqlParameter centreCodeParameter = command.Parameters.Add("@CentreCode", SqlDbType.Decimal);
+                centreCodeParameter.Precision = 4;
+                centreCodeParameter.Scale = 0;
+                centreCodeParameter.Value = centreCode;
+
+                using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                {
+                    adapter.Fill(centreData);
+                }
+            }
+
+            return centreData.Rows.Count == 1 ? centreData.Rows[0] : null;
         }
 
         private void txtTruckNo_Click(object sender, EventArgs e)
@@ -1151,41 +1219,216 @@ namespace CaneDevelopment.Weighment
         }
         private void txtTruckNo_Leave(object sender, EventArgs e)
         {
-            txtTransCode.Text = "";
-            if (txtTruckNo.Text.Length > 0)
+            if (_challanCentreCode == "0")
             {
-                DataRow dr = truck.CheckValidTruckNo(txtTruckNo.Text.Trim());
-                if (dr == null)
+                string defaultTransportCode = txtTransCode.Text.Trim();
+                if (defaultTransportCode.Length == 0)
                 {
-                    MessageBox.Show("Invalid Truck Number");
-                    txtTruckNo.Text = "";
-                    txtTruckNo.Focus();
-                    return;
+                    defaultTransportCode = _centreTransportCode;
                 }
-                string s = t.CheckTruckInTGT(txtTruckNo.Text.Trim());
-                if (s != null && s != "")
+                string truckNo = txtTruckNo.Text.Trim();
+                txtTransCode.Text = "";
+                if (truckNo.Length > 0)
                 {
-                    MessageBox.Show("THIS TRUCK ALREADY ON " + s.ToUpper());
-                    txtTruckNo.Text = "";
-                    txtTruckNo.Focus();
-                    return;
-                }
+                    string s = t.CheckTruckInTGT(truckNo);
+                    if (s != null && s != "")
+                    {
+                        MessageBox.Show("THIS TRUCK ALREADY ON " + s.ToUpper());
+                        txtTruckNo.Text = "";
+                        txtTruckNo.Focus();
+                        return;
+                    }
 
-                txtModeOfSupp.Text = dr["MD_CODE"].ToString();
-                txtSuppName.Text = dr["MD_NAME"].ToString();
-                txtTransCode.Text = dr["TR_TP_CD"].ToString();
-                txtTransportName.Text = dr["TP_NAME"].ToString();
-                int.TryParse(dr["TR_CATEG"].ToString(), out TruckCateg);
-                if (TruckCateg == 1)
-                {
-                    txtTruckNo.Enabled = true;
-                    MessageBox.Show("Please Choose the Actual Truck No for Unknown");
-                    txtTruckNo.Text = "";
-                    txtTruckNo.Focus();
-                }
+                    DataRow dr = truck.CheckValidTruckNo(truckNo);
+                    if (dr == null && _challanCentreCode != "0")
+                    {
+                        DialogResult confirmAdd = MessageBox.Show(
+                            "Truck number " + truckNo + " was not found. Do you want to add it?",
+                            "Truck Not Found", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                        if (confirmAdd != DialogResult.Yes)
+                        {
+                            txtTransCode.Text = defaultTransportCode;
+                            txtTruckNo.Focus();
+                            return;
+                        }
 
+                        if (!AddTruckFromPopup(truckNo, defaultTransportCode))
+                        {
+                            txtTransCode.Text = defaultTransportCode;
+                            txtTruckNo.Focus();
+                            return;
+                        }
+
+                        dr = truck.CheckValidTruckNo(truckNo);
+                        if (dr == null)
+                        {
+                            MessageBox.Show("The truck was added, but it could not be loaded. Please contact your administrator.");
+                            txtTruckNo.Focus();
+                            return;
+                        }
+                    }
+                    if (dr == null)
+                    {
+                        MessageBox.Show("Invalid Truck Number");
+                        txtTruckNo.Text = "";
+                        txtTruckNo.Focus();
+                        return;
+                    }
+                    dr = truck.CheckValidTruckNo(truckNo);
+                    txtModeOfSupp.Text = dr["MD_CODE"].ToString();
+                    txtSuppName.Text = dr["MD_NAME"].ToString();
+                    txtTransCode.Text = dr["TR_TP_CD"].ToString();
+                    txtTransportName.Text = dr["TP_NAME"].ToString();
+                    int.TryParse(dr["TR_CATEG"].ToString(), out TruckCateg);
+                    if (TruckCateg == 1)
+                    {
+                        txtTruckNo.Enabled = true;
+                        MessageBox.Show("Please Choose the Actual Truck No for Unknown");
+                        txtTruckNo.Text = "";
+                        txtTruckNo.Focus();
+                    }
+
+                }
+            }
+            else
+            {
+                txtModeOfSupp.Text = "99";
+                txtSuppName.Text = "Trucks";
             }
         }
+
+        private bool AddTruckFromPopup(string truckNo, string defaultTransportCode)
+        {
+            if (truckNo.Length > 15)
+            {
+                MessageBox.Show("Truck number cannot exceed 15 characters.");
+                return false;
+            }
+
+            DataTable transporters = VibrantLib.Classes.oracle.OracleDb.get_Table(
+                "SELECT CAST(tp_code AS varchar(10)) AS tp_code, tp_name " +
+                "FROM VIB_TRANS ORDER BY tp_code",
+                Constr.constr);
+
+            using (Form dialog = new Form())
+            using (Label truckLabel = new Label())
+            using (TextBox truckTextBox = new TextBox())
+            using (Label transporterLabel = new Label())
+            using (ComboBox transporterComboBox = new ComboBox())
+            using (Button addButton = new Button())
+            using (Button cancelButton = new Button())
+            {
+                dialog.Text = "Add Truck";
+                dialog.StartPosition = FormStartPosition.CenterParent;
+                dialog.FormBorderStyle = FormBorderStyle.FixedDialog;
+                dialog.MaximizeBox = false;
+                dialog.MinimizeBox = false;
+                dialog.ShowInTaskbar = false;
+                dialog.ClientSize = new Size(380, 150);
+
+                truckLabel.AutoSize = true;
+                truckLabel.Location = new Point(16, 20);
+                truckLabel.Text = "Truck number:";
+                truckTextBox.Location = new Point(120, 16);
+                truckTextBox.Size = new Size(240, 23);
+                truckTextBox.MaxLength = 15;
+                truckTextBox.ReadOnly = true;
+                truckTextBox.Text = truckNo;
+
+                transporterLabel.AutoSize = true;
+                transporterLabel.Location = new Point(16, 55);
+                transporterLabel.Text = "Transporter:";
+                transporterComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+                transporterComboBox.Location = new Point(120, 51);
+                transporterComboBox.Size = new Size(240, 23);
+                transporterComboBox.DisplayMember = "tp_name";
+                transporterComboBox.ValueMember = "tp_code";
+                transporterComboBox.DataSource = transporters;
+
+                addButton.Location = new Point(200, 100);
+                addButton.Size = new Size(75, 28);
+                addButton.Text = "Add";
+                addButton.Click += delegate
+                {
+                    if (transporterComboBox.SelectedValue == null)
+                    {
+                        MessageBox.Show(dialog, "Select a transporter.", "Add Truck",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+
+                    dialog.DialogResult = DialogResult.OK;
+                    dialog.Close();
+                };
+
+                cancelButton.Location = new Point(285, 100);
+                cancelButton.Size = new Size(75, 28);
+                cancelButton.Text = "Cancel";
+                cancelButton.DialogResult = DialogResult.Cancel;
+
+                dialog.Controls.Add(truckLabel);
+                dialog.Controls.Add(truckTextBox);
+                dialog.Controls.Add(transporterLabel);
+                dialog.Controls.Add(transporterComboBox);
+                dialog.Controls.Add(addButton);
+                dialog.Controls.Add(cancelButton);
+                if (!string.IsNullOrWhiteSpace(defaultTransportCode))
+                {
+                    for (int i = 0; i < transporters.Rows.Count; i++)
+                    {
+                        if (string.Equals(transporters.Rows[i]["tp_code"].ToString().Trim(), defaultTransportCode.Trim(),
+                            StringComparison.OrdinalIgnoreCase))
+                        {
+                            transporterComboBox.SelectedValue = transporters.Rows[i]["tp_code"];
+                            break;
+                        }
+                    }
+                }
+
+                dialog.AcceptButton = addButton;
+                dialog.CancelButton = cancelButton;
+
+                if (dialog.ShowDialog(this) != DialogResult.OK)
+                {
+                    return false;
+                }
+
+                int transporterCode;
+                if (!int.TryParse(transporterComboBox.SelectedValue.ToString(), NumberStyles.Integer,
+                    CultureInfo.InvariantCulture, out transporterCode))
+                {
+                    MessageBox.Show("The selected transporter code is invalid.",
+                        "Add Truck", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
+
+                try
+                {
+                    using (SqlConnection connection = new SqlConnection(Constr.constr))
+                    using (SqlCommand command = new SqlCommand(
+                        "INSERT INTO dbo.TRUCKS (TR_NO, TR_TP_CD, TR_MODE, TR_MIN_WT) " +
+                        "VALUES (@TruckNo, @TransporterCode, 1, 0)",
+                        connection))
+                    {
+                        command.Parameters.Add("@TruckNo", SqlDbType.VarChar, 15).Value = truckNo;
+                        command.Parameters.Add("@TransporterCode", SqlDbType.Int).Value = transporterCode;
+
+                        connection.Open();
+                        command.ExecuteNonQuery();
+                    }
+                }
+                catch (SqlException ex)
+                {
+                    GWControl.ExceptionLog("Adding truck " + truckNo + " failed: " + ex);
+                    MessageBox.Show("Could not add truck " + truckNo + ". " + ex.Message,
+                        "Add Truck", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
         private void txtCenterClerkCode_TextChanged(object sender, EventArgs e)
         {
             txtCenterClerkName.Text = "";
@@ -1295,20 +1538,23 @@ namespace CaneDevelopment.Weighment
         }
         void txtTruckNoHelp()
         {
-            DataTable dt = VibrantLib.Classes.oracle.OracleDb.get_Table("select tr_no,cast(TR_TP_CD as varchar(10)) TR_TP_CD,TP_NAME from VIB_TRUCKS  left outer join VIB_TRANS on tp_code = VIB_TRUCKS.TR_TP_CD order by tr_no", Constr.constr);
-            helpdialog hvr = new helpdialog(dt, txtTruckNo, 0);
-            hvr.ShowDialog();
+            if (_challanCentreCode == "0")
+            {
+                DataTable dt = VibrantLib.Classes.oracle.OracleDb.get_Table("select tr_no,cast(TR_TP_CD as varchar(10)) TR_TP_CD,TP_NAME from VIB_TRUCKS  left outer join VIB_TRANS on tp_code = VIB_TRUCKS.TR_TP_CD order by tr_no", Constr.constr);
+                helpdialog hvr = new helpdialog(dt, txtTruckNo, 0);
+                hvr.ShowDialog();
+            }
         }
         private void txtLoaderCode_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.F1)
             {
-                txtLoaderCodeHelp();
+                //txtLoaderCodeHelp();
             }
         }
         private void txtLoaderCode_DoubleClick(object sender, EventArgs e)
         {
-            txtLoaderCodeHelp();
+            //txtLoaderCodeHelp();
         }
         void txtLoaderCodeHelp()
         {
@@ -1369,6 +1615,28 @@ namespace CaneDevelopment.Weighment
             }
             InitializeComponent();
         }
+        public MToken(string centreCode, string challanNo) : this()
+        {
+            txtCenterCode.Text = centreCode;
+            txtChallanNo.Text = challanNo;
+            this.Shown += MToken_AutoChallanLeave;
+        }
+        public MToken(string centreCode, string challanNo, string otherIssuedSprNo)
+            : this(centreCode, challanNo)
+        {
+            _isAlternateChallanFlow = true;
+            _otherIssuedSprNo = otherIssuedSprNo;
+        }
+        public MToken(string centreCode, string challanNo, string otherIssuedSprNo, string challanCentreCode)
+            : this(centreCode, challanNo, otherIssuedSprNo)
+        {
+            _challanCentreCode = challanCentreCode;
+        }
+        private void MToken_AutoChallanLeave(object sender, EventArgs e)
+        {
+            this.Shown -= MToken_AutoChallanLeave;
+            txtChallanNo_Leave(txtChallanNo, EventArgs.Empty);
+        }
         private void txtChallanNo_Enter(object sender, EventArgs e)
         {
             if (txtCenterCode.Text.Trim() == "" || txtCenterName.Text.Trim() == "")
@@ -1379,15 +1647,15 @@ namespace CaneDevelopment.Weighment
 
         private void txtChallanNo_TextChanged(object sender, EventArgs e)
         {
-            AllReset();
+            //AllReset();
         }
 
         private void txtTruckNo_TextChanged(object sender, EventArgs e)
         {
-            txtModeOfSupp.Text = "";
-            txtSuppName.Text = "";
-            txtTransCode.Text = "";
-            txtTransportName.Text = "";
+            //txtModeOfSupp.Text = "";
+            //txtSuppName.Text = "";
+            //txtTransCode.Text = "";
+            //txtTransportName.Text = "";
         }
 
         private void txtCenterClerkCode_KeyDown(object sender, KeyEventArgs e)
@@ -1412,12 +1680,12 @@ namespace CaneDevelopment.Weighment
         {
             if (e.KeyCode == Keys.F1)
             {
-                txtTransCodeHelp();
+                //txtTransCodeHelp();
             }
         }
         private void txtTransCode_DoubleClick(object sender, EventArgs e)
         {
-            txtTransCodeHelp();
+            //txtTransCodeHelp();
         }
         void txtTransCodeHelp()
         {
@@ -1738,7 +2006,7 @@ namespace CaneDevelopment.Weighment
             BoldControlText();
         }
 
-        
+
         #endregion
 
     }

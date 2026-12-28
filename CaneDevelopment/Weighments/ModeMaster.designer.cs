@@ -64,6 +64,8 @@
             this.userActions1 = new CaneDevelopment.UserManagement.UserActions(this.components);
             this.txtmaxnetwt = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
+            this.txtGrossDeductionPercent = new System.Windows.Forms.TextBox();
+            this.lblGrossDeductionPercent = new System.Windows.Forms.Label();
             this.p_main.SuspendLayout();
             this.panel2.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -261,6 +263,8 @@
             // 
             // groupBox2
             // 
+            this.groupBox2.Controls.Add(this.txtGrossDeductionPercent);
+            this.groupBox2.Controls.Add(this.lblGrossDeductionPercent);
             this.groupBox2.Controls.Add(this.txtmaxnetwt);
             this.groupBox2.Controls.Add(this.label4);
             this.groupBox2.Controls.Add(this.txtminnetwt);
@@ -328,7 +332,7 @@
             this.button2.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.button2.Image = global::CaneDevelopment.Properties.Resources.remove;
             this.button2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button2.Location = new System.Drawing.Point(242, 175);
+            this.button2.Location = new System.Drawing.Point(242, 207);
             this.button2.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.button2.Name = "button2";
             this.button2.Padding = new System.Windows.Forms.Padding(8, 0, 1, 0);
@@ -346,14 +350,14 @@
             this.button1.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.button1.Image = global::CaneDevelopment.Properties.Resources.check;
             this.button1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button1.Location = new System.Drawing.Point(152, 175);
+            this.button1.Location = new System.Drawing.Point(152, 207);
             this.button1.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.button1.Name = "button1";
             this.button1.Padding = new System.Windows.Forms.Padding(8, 0, 8, 0);
             this.san_form1.Setrequiered(this.button1, false);
             this.san_form1.Setserial(this.button1, 0);
             this.button1.Size = new System.Drawing.Size(86, 35);
-            this.button1.TabIndex = 7;
+            this.button1.TabIndex = 9;
             this.button1.Text = "&Update";
             this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.button1.UseVisualStyleBackColor = true;
@@ -428,7 +432,7 @@
             this.san_form1.Setrequiered(this.txtmaxnetwt, false);
             this.san_form1.Setserial(this.txtmaxnetwt, 0);
             this.txtmaxnetwt.Size = new System.Drawing.Size(61, 23);
-            this.txtmaxnetwt.TabIndex = 70;
+            this.txtmaxnetwt.TabIndex = 7;
             // 
             // label4
             // 
@@ -441,6 +445,26 @@
             this.label4.Size = new System.Drawing.Size(87, 15);
             this.label4.TabIndex = 71;
             this.label4.Text = "Max Net Wgt :";
+            //
+            // txtGrossDeductionPercent
+            //
+            this.txtGrossDeductionPercent.BackColor = System.Drawing.Color.Khaki;
+            this.txtGrossDeductionPercent.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtGrossDeductionPercent.Location = new System.Drawing.Point(152, 172);
+            this.txtGrossDeductionPercent.Name = "txtGrossDeductionPercent";
+            this.san_form1.Setrequiered(this.txtGrossDeductionPercent, false);
+            this.san_form1.Setserial(this.txtGrossDeductionPercent, 0);
+            this.txtGrossDeductionPercent.Size = new System.Drawing.Size(66, 23);
+            this.txtGrossDeductionPercent.TabIndex = 8;
+            //
+            // lblGrossDeductionPercent
+            //
+            this.lblGrossDeductionPercent.AutoSize = true;
+            this.lblGrossDeductionPercent.Location = new System.Drawing.Point(29, 176);
+            this.lblGrossDeductionPercent.Name = "lblGrossDeductionPercent";
+            this.san_form1.Setrequiered(this.lblGrossDeductionPercent, false);
+            this.san_form1.Setserial(this.lblGrossDeductionPercent, 0);
+            this.lblGrossDeductionPercent.Text = "Gross Deduction % :";
             // 
             // ModeMaster
             // 
@@ -496,5 +520,7 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.TextBox txtmaxnetwt;
         private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.TextBox txtGrossDeductionPercent;
+        private System.Windows.Forms.Label lblGrossDeductionPercent;
     }
 }

@@ -23,6 +23,7 @@ namespace CaneDevelopment.Master
         public string OldMaxTrwt = "";
         public string OldMinnetwt = "";
         public string OldMaxnetwt = "";
+        public string OldGrossDeductionPercent = "";
         string FLAG = "";
 
         public ModeMaster()
@@ -79,6 +80,14 @@ namespace CaneDevelopment.Master
             if (txtmaxnetwt.Text == "")
             {
                 errorProvider1.SetError(txtmaxnetwt, "Cannot Be Blank");
+                isvalidate = false;
+            }
+            decimal grossDeduction;
+            if (!decimal.TryParse(txtGrossDeductionPercent.Text.Trim(), out grossDeduction)
+                || grossDeduction < 0 || grossDeduction > 100m
+                || decimal.Round(grossDeduction, 2) != grossDeduction)
+            {
+                errorProvider1.SetError(txtGrossDeductionPercent, "Enter a value from 0 to 100 with at most two decimal places");
                 isvalidate = false;
             }
             return isvalidate;  
@@ -142,6 +151,8 @@ namespace CaneDevelopment.Master
             txtmaxtarewt.Text = "";
             txtminnetwt.Text = "";
             txtmaxnetwt.Text = "";
+            txtGrossDeductionPercent.Text = "";
+            OldGrossDeductionPercent = "";
             txtModeCode.Focus();
         }
 
@@ -149,7 +160,17 @@ namespace CaneDevelopment.Master
         {
             if (validate())
             {
-                bool data= Mod.UpdateMode(txtModeCode.Text.Trim(), txtModeName.Text.Trim(), txtmingrwt.Text.Trim(), txtmaxgrwt.Text.Trim(), txtmintarewt.Text.Trim(), txtmaxtarewt.Text.Trim(), txtminnetwt.Text.Trim(),txtmaxnetwt.Text.Trim());
+                decimal grossDeduction = decimal.Parse(txtGrossDeductionPercent.Text.Trim());
+                bool data;
+                try
+                {
+                    data = Mod.UpdateMode(txtModeCode.Text.Trim(), txtModeName.Text.Trim(), txtmingrwt.Text.Trim(), txtmaxgrwt.Text.Trim(), txtmintarewt.Text.Trim(), txtmaxtarewt.Text.Trim(), txtminnetwt.Text.Trim(), txtmaxnetwt.Text.Trim(), grossDeduction);
+                }
+                catch (SqlException ex)
+                {
+                    MessageBox.Show("Unable to update mode: " + ex.Message);
+                    return;
+                }
                 if (data==true)
                 {
                     if (OldMinGrosswt != txtmingrwt.Text.Trim())
@@ -181,6 +202,12 @@ namespace CaneDevelopment.Master
                     {
                         FLAG = "ModeMaxNetWt";
                         bool ins = Mod.InsertVibLog(txtModeCode.Text, "0", "Vib_Modes", FLAG, OldMaxnetwt.Trim(), txtmaxnetwt.Text.Trim());
+                    }
+                    decimal oldGrossDeduction;
+                    if (!decimal.TryParse(OldGrossDeductionPercent, out oldGrossDeduction) || oldGrossDeduction != grossDeduction)
+                    {
+                        FLAG = "ModeGrossDeductPercent";
+                        bool ins = Mod.InsertVibLog(txtModeCode.Text, "0", "Vib_Modes", FLAG, OldGrossDeductionPercent.Trim(), txtGrossDeductionPercent.Text.Trim());
                     }
                     MessageBox.Show("Updated Successfully");                   
                     
@@ -234,6 +261,8 @@ namespace CaneDevelopment.Master
                     OldMinnetwt = Set["Md_Min_Nt"].ToString();
                     txtmaxnetwt.Text = Set["Md_Max_Nt"].ToString();
                     OldMaxnetwt = Set["Md_Max_Nt"].ToString();
+                    txtGrossDeductionPercent.Text = Set["MD_GR_DEDUCT_PER"].ToString();
+                    OldGrossDeductionPercent = txtGrossDeductionPercent.Text;
                 }
                 else
                 {

@@ -834,9 +834,9 @@
             this.label16.Name = "label16";
             this.san_form1.Setrequiered(this.label16, false);
             this.san_form1.Setserial(this.label16, 0);
-            this.label16.Size = new System.Drawing.Size(103, 15);
+            this.label16.Size = new System.Drawing.Size(78, 15);
             this.label16.TabIndex = 44;
-            this.label16.Text = "Kachha TokenNo :";
+            this.label16.Text = "Temp Token :";
             // 
             // CmbCaneQuality
             // 

@@ -184,13 +184,13 @@ namespace CaneDevelopment.Weighments.Enquiry
 
             if (Ds.Tables[0].Rows[CurVal - 1]["T_STR1"].ToString().Trim().Length > 0)
             {
-                string WtString = EncryptData.Decrypt(Ds.Tables[0].Rows[CurVal - 1]["T_STR1"].ToString(), "we2020pi", "we2020sk");
-                lblEncrptedGross.Text = WtString;
+                //string WtString = EncryptData.Decrypt(Ds.Tables[0].Rows[CurVal - 1]["T_STR1"].ToString(), "we2020pi", "we2020sk");
+                //lblEncrptedGross.Text = WtString;
             }
             if (Ds.Tables[0].Rows[CurVal - 1]["T_STR2"].ToString().Trim().Length > 0)
             {
-                string WtString = EncryptData.Decrypt(Ds.Tables[0].Rows[CurVal - 1]["T_STR2"].ToString(), "we2020pi", "we2020sk");
-                lblEncrptedTare.Text = WtString;
+                //string WtString = EncryptData.Decrypt(Ds.Tables[0].Rows[CurVal - 1]["T_STR2"].ToString(), "we2020pi", "we2020sk");
+                //lblEncrptedTare.Text = WtString;
             }
 
             // Yaha add karo
@@ -705,7 +705,6 @@ pobj.InsertVibLog(Ch.ToString(), Get, "VIB_TRUCKDAT", "T_TAG", OldTag, NewTag);
                             MessageBox.Show("Nothig For Update");
                             return;
                         }
-                       
                         UpdateQuery = UpdateQuery.Substring(0, UpdateQuery.Length - 1);
                         bool upd = obj.Update_TruckDat(Ch, Get, UpdateQuery);
                         if (upd)

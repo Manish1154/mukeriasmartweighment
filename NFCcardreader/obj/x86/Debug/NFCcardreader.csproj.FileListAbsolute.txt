@@ -91,3 +91,29 @@ D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\NFCcardreader\obj\x8
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\NFCcardreader\obj\x86\Debug\NFCcardreader.csproj.CopyComplete
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\NFCcardreader\obj\x86\Debug\NFCcardreader.dll
 D:\PC Backup\DRIVE G\Weightment\Weightment 26-27\Birla\Gate\NFCcardreader\obj\x86\Debug\NFCcardreader.pdb
+D:\BirlaGate2627\BirlaGate2627\NFCcardreader\bin\x86\Debug\NFCcardreader.dll
+D:\BirlaGate2627\BirlaGate2627\NFCcardreader\bin\x86\Debug\NFCcardreader.pdb
+D:\BirlaGate2627\BirlaGate2627\NFCcardreader\obj\x86\Debug\NFCcardreader.csprojAssemblyReference.cache
+D:\BirlaGate2627\BirlaGate2627\NFCcardreader\obj\x86\Debug\NFCcardreader.csproj.CoreCompileInputs.cache
+D:\BirlaGate2627\BirlaGate2627\NFCcardreader\obj\x86\Debug\NFCcardreader.csproj.CopyComplete
+D:\BirlaGate2627\BirlaGate2627\NFCcardreader\obj\x86\Debug\NFCcardreader.dll
+D:\BirlaGate2627\BirlaGate2627\NFCcardreader\obj\x86\Debug\NFCcardreader.pdb
+D:\BirlaGate2627 - Copy\BirlaGate2627\NFCcardreader\bin\x86\Debug\NFCcardreader.dll
+D:\BirlaGate2627 - Copy\BirlaGate2627\NFCcardreader\bin\x86\Debug\NFCcardreader.pdb
+D:\BirlaGate2627 - Copy\BirlaGate2627\NFCcardreader\obj\x86\Debug\NFCcardreader.csproj.CoreCompileInputs.cache
+D:\BirlaGate2627 - Copy\BirlaGate2627\NFCcardreader\obj\x86\Debug\NFCcardreader.csproj.CopyComplete
+D:\BirlaGate2627 - Copy\BirlaGate2627\NFCcardreader\obj\x86\Debug\NFCcardreader.dll
+D:\BirlaGate2627 - Copy\BirlaGate2627\NFCcardreader\obj\x86\Debug\NFCcardreader.pdb
+D:\BirlaGate2627 - Copy\BirlaGate2627\NFCcardreader\obj\x86\Debug\NFCcardreader.csprojAssemblyReference.cache
+D:\YaduManual\BirlaGate2627\NFCcardreader\bin\x86\Debug\NFCcardreader.dll
+D:\YaduManual\BirlaGate2627\NFCcardreader\bin\x86\Debug\NFCcardreader.pdb
+D:\YaduManual\BirlaGate2627\NFCcardreader\obj\x86\Debug\NFCcardreader.csproj.CoreCompileInputs.cache
+D:\YaduManual\BirlaGate2627\NFCcardreader\obj\x86\Debug\NFCcardreader.csproj.CopyComplete
+D:\YaduManual\BirlaGate2627\NFCcardreader\obj\x86\Debug\NFCcardreader.dll
+D:\YaduManual\BirlaGate2627\NFCcardreader\obj\x86\Debug\NFCcardreader.pdb
+D:\Mukeria\Mukeria\NFCcardreader\bin\x86\Debug\NFCcardreader.dll
+D:\Mukeria\Mukeria\NFCcardreader\bin\x86\Debug\NFCcardreader.pdb
+D:\Mukeria\Mukeria\NFCcardreader\obj\x86\Debug\NFCcardreader.csproj.CoreCompileInputs.cache
+D:\Mukeria\Mukeria\NFCcardreader\obj\x86\Debug\NFCcardreader.csproj.CopyComplete
+D:\Mukeria\Mukeria\NFCcardreader\obj\x86\Debug\NFCcardreader.dll
+D:\Mukeria\Mukeria\NFCcardreader\obj\x86\Debug\NFCcardreader.pdb

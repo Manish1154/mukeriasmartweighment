@@ -105,6 +105,12 @@ namespace CaneDevelopment
                 }
 
                 Config = String.Format(Config, IP, User, Password);
+                string Config2 = ConfigurationManager.ConnectionStrings["consec"].ConnectionString;
+                string[] readText2 = System.IO.File.ReadAllLines("server2.txt");
+                string IP2 = EncryptData.Decrypt(readText2[0], PrKey, PbKey);
+                string User2 = EncryptData.Decrypt(readText2[1], PrKey, PbKey);
+                string Password2 = EncryptData.Decrypt(readText2[2], PrKey, PbKey);
+                Constr.consec = String.Format(Config2, IP2, User2, Password2);
                 // MessageBox.Show(Config);
                 //Connection.sqlcon = new ConnectionWork().setConnection(Config);
                 //Connection.sqlcon.Open();
@@ -401,6 +407,8 @@ namespace CaneDevelopment
                             }
                         }
                     }
+                    transferOtherPurchaseToolStripMenuItem.Visible =
+                        string.Equals((Constr.currentuser ?? string.Empty).Trim(), "SU", StringComparison.OrdinalIgnoreCase);
                     #region Default Show
                     //changePasswordToolStripMenuItem.Visible = true;
                     #endregion
@@ -410,15 +418,17 @@ namespace CaneDevelopment
 
                     if (GWControl.MANUAL_WEIGHTMENT == 1)
                     {
+                        preTokenToolStripMenuItem.Visible = false;
                         exitCounterToolStripMenuItem.Visible = false;
                         cardReissuanceToolStripMenuItem.Visible = false;
                         cardNumberAsignToolStripMenuItem.Visible = false;
                         cardFreeToolStripMenuItem.Visible = false;
-                        label11.Text = "MANUAL BIRLA(" + GWControl.KANTA_COUNTERNO + ")";
+                        label11.Text = "MANUAL YADU(" + GWControl.KANTA_COUNTERNO + ")";
                     }
                     else
                     {
-                        label11.Text = "SMART BIRLA(" + GWControl.KANTA_COUNTERNO + ")";
+                        preTokenToolStripMenuItem.Visible = true;
+                        label11.Text = "SMART YADU(" + GWControl.KANTA_COUNTERNO + ")";
                     }
                     if (GWControl.OTH_TOKEN_IMPLEMENT != 1)
                     {
@@ -750,6 +760,13 @@ namespace CaneDevelopment
         {
 
         }
+
+        private void reprintLogReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frm = new CaneDevelopment.Report.ReprintLogReport();
+            callform(reprintLogReportToolStripMenuItem);
+        }
+
         private void activityToolStripMenuItem_Click(object sender, EventArgs e)
         {
 
@@ -840,6 +857,21 @@ namespace CaneDevelopment
             frm = null;
 
         }
+        public void OpenMToken(string centreCode, string challanNo)
+        {
+            CloseAndOpenform(new Weighment.MToken(centreCode, challanNo), purchaseTokenToolStripMenuItem);
+        }
+
+        public void OpenMToken(string centreCode, string challanNo, string otherIssuedSprNo)
+        {
+            CloseAndOpenform(new Weighment.MToken(centreCode, challanNo, otherIssuedSprNo), purchaseTokenToolStripMenuItem);
+        }
+
+        public void OpenMToken(string centreCode, string challanNo, string otherIssuedSprNo, string challanCentreCode)
+        {
+            CloseAndOpenform(new Weighment.MToken(centreCode, challanNo, otherIssuedSprNo, challanCentreCode), purchaseTokenToolStripMenuItem);
+        }
+
         void frm_Activated(object sender, EventArgs e)
         {
             SForm activatedform = (SForm)sender;
@@ -1005,6 +1037,17 @@ namespace CaneDevelopment
             }
         }
 
+        private void preTokenToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (GWControl.MANUAL_WEIGHTMENT != 0)
+            {
+                return;
+            }
+
+            frm = new Weighment.PreTokenCaneWeighment();
+            callform(preTokenToolStripMenuItem);
+        }
+
         private void centreTokenToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (GWControl.MANUAL_WEIGHTMENT == 1)
@@ -1023,6 +1066,14 @@ namespace CaneDevelopment
         {
             frm = new Weighments.SetPort();
             callform(settingToolStripMenuItem);
+        }
+
+        private void transferOtherPurchaseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (Weighment.TransferOtherPurchaseForm transferForm = new Weighment.TransferOtherPurchaseForm())
+            {
+                transferForm.ShowDialog(this);
+            }
         }
 
         private void paymentLockToolStripMenuItem_Click(object sender, EventArgs e)
@@ -1165,6 +1216,24 @@ namespace CaneDevelopment
                 callform(centreTareToolStripMenuItem);
             }
 
+        }
+
+        private void modifyPurchaseGrossToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frm = new Weighment.ModifyPurchaseGross();
+            callform(modifyPurchaseGrossToolStripMenuItem);
+        }
+
+        private void modifyPurchaseTareToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frm = new Weighment.ModifyPurchaseTare();
+            callform(modifyPurchaseTareToolStripMenuItem);
+        }
+
+        private void modifyCenterGrossTareToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frm = new Weighment.ModifyCenterGrossTare();
+            callform(modifyCenterGrossTareToolStripMenuItem);
         }
 
         private void cancelRecieptToolStripMenuItem_Click(object sender, EventArgs e)
@@ -1903,6 +1972,12 @@ namespace CaneDevelopment
         {
             frm = new CaneDevelopment.Report.AllinoneReports();
             callform(allInOneToolStripMenuItem);
+        }
+
+        private void daywiseAbnormalReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frm = new CaneDevelopment.Report.DaywiseAbnormalReport();
+            callform(daywiseAbnormalReportToolStripMenuItem);
         }
 
         private void exitCounterToolStripMenuItem1_Click(object sender, EventArgs e)

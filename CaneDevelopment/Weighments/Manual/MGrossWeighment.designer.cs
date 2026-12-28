@@ -183,12 +183,13 @@
             this.txtCenterCode.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtCenterCode.Enabled = false;
             this.txtCenterCode.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCenterCode.Location = new System.Drawing.Point(133, 95);
+            this.txtCenterCode.Location = new System.Drawing.Point(177, 117);
+            this.txtCenterCode.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtCenterCode.MaxLength = 6;
             this.txtCenterCode.Name = "txtCenterCode";
             this.san_form1.Setrequiered(this.txtCenterCode, false);
             this.san_form1.Setserial(this.txtCenterCode, 0);
-            this.txtCenterCode.Size = new System.Drawing.Size(70, 23);
+            this.txtCenterCode.Size = new System.Drawing.Size(93, 27);
             this.txtCenterCode.TabIndex = 9;
             this.txtCenterCode.Click += new System.EventHandler(this.txtcenterbal_Click);
             // 
@@ -198,11 +199,12 @@
             this.txtTranCode.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtTranCode.Enabled = false;
             this.txtTranCode.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtTranCode.Location = new System.Drawing.Point(454, 121);
+            this.txtTranCode.Location = new System.Drawing.Point(605, 149);
+            this.txtTranCode.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtTranCode.Name = "txtTranCode";
             this.san_form1.Setrequiered(this.txtTranCode, false);
             this.san_form1.Setserial(this.txtTranCode, 0);
-            this.txtTranCode.Size = new System.Drawing.Size(51, 23);
+            this.txtTranCode.Size = new System.Drawing.Size(67, 27);
             this.txtTranCode.TabIndex = 14;
             this.txtTranCode.Click += new System.EventHandler(this.txtcenterbal_Click);
             // 
@@ -212,11 +214,12 @@
             this.txtCenterClerk.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtCenterClerk.Enabled = false;
             this.txtCenterClerk.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCenterClerk.Location = new System.Drawing.Point(133, 121);
+            this.txtCenterClerk.Location = new System.Drawing.Point(177, 149);
+            this.txtCenterClerk.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtCenterClerk.Name = "txtCenterClerk";
             this.san_form1.Setrequiered(this.txtCenterClerk, false);
             this.san_form1.Setserial(this.txtCenterClerk, 0);
-            this.txtCenterClerk.Size = new System.Drawing.Size(70, 23);
+            this.txtCenterClerk.Size = new System.Drawing.Size(93, 27);
             this.txtCenterClerk.TabIndex = 12;
             this.txtCenterClerk.Click += new System.EventHandler(this.txtcenterbal_Click);
             // 
@@ -225,12 +228,13 @@
             this.txtTokenNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtTokenNo.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtTokenNo.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtTokenNo.Location = new System.Drawing.Point(133, 45);
+            this.txtTokenNo.Location = new System.Drawing.Point(177, 55);
+            this.txtTokenNo.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtTokenNo.MaxLength = 13;
             this.txtTokenNo.Name = "txtTokenNo";
             this.san_form1.Setrequiered(this.txtTokenNo, false);
             this.san_form1.Setserial(this.txtTokenNo, 0);
-            this.txtTokenNo.Size = new System.Drawing.Size(134, 23);
+            this.txtTokenNo.Size = new System.Drawing.Size(178, 27);
             this.txtTokenNo.TabIndex = 3;
             this.txtTokenNo.Click += new System.EventHandler(this.txtcenterbal_Click);
             this.txtTokenNo.TextChanged += new System.EventHandler(this.txtTokenNo_TextChanged);
@@ -241,12 +245,13 @@
             this.txtChalanNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtChalanNo.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtChalanNo.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtChalanNo.Location = new System.Drawing.Point(572, 45);
+            this.txtChalanNo.Location = new System.Drawing.Point(763, 55);
+            this.txtChalanNo.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtChalanNo.MaxLength = 13;
             this.txtChalanNo.Name = "txtChalanNo";
             this.san_form1.Setrequiered(this.txtChalanNo, false);
             this.san_form1.Setserial(this.txtChalanNo, 0);
-            this.txtChalanNo.Size = new System.Drawing.Size(98, 23);
+            this.txtChalanNo.Size = new System.Drawing.Size(130, 27);
             this.txtChalanNo.TabIndex = 5;
             this.txtChalanNo.Click += new System.EventHandler(this.txtcenterbal_Click);
             this.txtChalanNo.Leave += new System.EventHandler(this.txtChalanNo_Leave);
@@ -257,11 +262,12 @@
             this.txtGatePassNo.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtGatePassNo.Enabled = false;
             this.txtGatePassNo.Font = new System.Drawing.Font("Calibri", 15F, System.Drawing.FontStyle.Bold);
-            this.txtGatePassNo.Location = new System.Drawing.Point(133, 262);
+            this.txtGatePassNo.Location = new System.Drawing.Point(177, 322);
+            this.txtGatePassNo.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtGatePassNo.Name = "txtGatePassNo";
             this.san_form1.Setrequiered(this.txtGatePassNo, false);
             this.san_form1.Setserial(this.txtGatePassNo, 0);
-            this.txtGatePassNo.Size = new System.Drawing.Size(154, 32);
+            this.txtGatePassNo.Size = new System.Drawing.Size(205, 38);
             this.txtGatePassNo.TabIndex = 28;
             this.txtGatePassNo.Click += new System.EventHandler(this.txtcenterbal_Click);
             // 
@@ -269,12 +275,13 @@
             // 
             this.txtMweight.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtMweight.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtMweight.Location = new System.Drawing.Point(742, 248);
+            this.txtMweight.Location = new System.Drawing.Point(989, 305);
+            this.txtMweight.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtMweight.MaxLength = 5;
             this.txtMweight.Name = "txtMweight";
             this.san_form1.Setrequiered(this.txtMweight, false);
             this.san_form1.Setserial(this.txtMweight, 0);
-            this.txtMweight.Size = new System.Drawing.Size(112, 27);
+            this.txtMweight.Size = new System.Drawing.Size(149, 32);
             this.txtMweight.TabIndex = 63;
             this.txtMweight.TabStop = false;
             // 
@@ -342,11 +349,13 @@
             this.groupBox1.Controls.Add(this.label3);
             this.groupBox1.Controls.Add(this.txtShiftCode);
             this.groupBox1.Controls.Add(this.label2);
-            this.groupBox1.Location = new System.Drawing.Point(7, 5);
+            this.groupBox1.Location = new System.Drawing.Point(9, 6);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.san_form1.Setrequiered(this.groupBox1, false);
             this.san_form1.Setserial(this.groupBox1, 0);
-            this.groupBox1.Size = new System.Drawing.Size(711, 326);
+            this.groupBox1.Size = new System.Drawing.Size(948, 401);
             this.groupBox1.TabIndex = 0;
             this.groupBox1.TabStop = false;
             this.groupBox1.EnabledChanged += new System.EventHandler(this.groupBox1_EnabledChanged);
@@ -356,12 +365,13 @@
             this.btnSave.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSave.Image = global::CaneDevelopment.Properties.Resources.check;
             this.btnSave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnSave.Location = new System.Drawing.Point(144, 294);
+            this.btnSave.Location = new System.Drawing.Point(192, 362);
+            this.btnSave.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnSave.Name = "btnSave";
-            this.btnSave.Padding = new System.Windows.Forms.Padding(10, 0, 10, 0);
+            this.btnSave.Padding = new System.Windows.Forms.Padding(13, 0, 13, 0);
             this.san_form1.Setrequiered(this.btnSave, false);
             this.san_form1.Setserial(this.btnSave, 0);
-            this.btnSave.Size = new System.Drawing.Size(95, 30);
+            this.btnSave.Size = new System.Drawing.Size(127, 37);
             this.btnSave.TabIndex = 29;
             this.btnSave.Text = "&Proceed";
             this.btnSave.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -372,11 +382,12 @@
             // 
             this.label35.AutoSize = true;
             this.label35.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label35.Location = new System.Drawing.Point(378, 100);
+            this.label35.Location = new System.Drawing.Point(504, 123);
+            this.label35.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label35.Name = "label35";
             this.san_form1.Setrequiered(this.label35, false);
             this.san_form1.Setserial(this.label35, 0);
-            this.label35.Size = new System.Drawing.Size(186, 15);
+            this.label35.Size = new System.Drawing.Size(244, 21);
             this.label35.TabIndex = 11;
             this.label35.Text = "10-EARLY 20-GENERAL 30-REJECT";
             // 
@@ -386,12 +397,13 @@
             this.txtCaneType.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtCaneType.Enabled = false;
             this.txtCaneType.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCaneType.Location = new System.Drawing.Point(599, 70);
+            this.txtCaneType.Location = new System.Drawing.Point(799, 86);
+            this.txtCaneType.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtCaneType.MaxLength = 2;
             this.txtCaneType.Name = "txtCaneType";
             this.san_form1.Setrequiered(this.txtCaneType, false);
             this.san_form1.Setserial(this.txtCaneType, 0);
-            this.txtCaneType.Size = new System.Drawing.Size(72, 23);
+            this.txtCaneType.Size = new System.Drawing.Size(95, 27);
             this.txtCaneType.TabIndex = 8;
             this.txtCaneType.TabStop = false;
             // 
@@ -399,23 +411,25 @@
             // 
             this.label39.AutoSize = true;
             this.label39.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label39.Location = new System.Drawing.Point(525, 74);
+            this.label39.Location = new System.Drawing.Point(700, 91);
+            this.label39.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label39.Name = "label39";
             this.san_form1.Setrequiered(this.label39, false);
             this.san_form1.Setserial(this.label39, 0);
-            this.label39.Size = new System.Drawing.Size(67, 15);
+            this.label39.Size = new System.Drawing.Size(87, 21);
             this.label39.TabIndex = 86;
             this.label39.Text = "Cane Type:";
             // 
             // txtCutwt
             // 
             this.txtCutwt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtCutwt.Location = new System.Drawing.Point(88, 290);
+            this.txtCutwt.Location = new System.Drawing.Point(117, 357);
+            this.txtCutwt.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtCutwt.MaxLength = 2;
             this.txtCutwt.Name = "txtCutwt";
             this.san_form1.Setrequiered(this.txtCutwt, false);
             this.san_form1.Setserial(this.txtCutwt, 0);
-            this.txtCutwt.Size = new System.Drawing.Size(65, 20);
+            this.txtCutwt.Size = new System.Drawing.Size(86, 22);
             this.txtCutwt.TabIndex = 3;
             this.txtCutwt.Text = "0";
             this.txtCutwt.Visible = false;
@@ -427,11 +441,12 @@
             this.txtLoaderName.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtLoaderName.Enabled = false;
             this.txtLoaderName.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtLoaderName.Location = new System.Drawing.Point(206, 149);
+            this.txtLoaderName.Location = new System.Drawing.Point(275, 183);
+            this.txtLoaderName.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtLoaderName.Name = "txtLoaderName";
             this.san_form1.Setrequiered(this.txtLoaderName, false);
             this.san_form1.Setserial(this.txtLoaderName, 0);
-            this.txtLoaderName.Size = new System.Drawing.Size(165, 23);
+            this.txtLoaderName.Size = new System.Drawing.Size(219, 27);
             this.txtLoaderName.TabIndex = 17;
             // 
             // txtLoaderCode
@@ -440,12 +455,13 @@
             this.txtLoaderCode.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtLoaderCode.Enabled = false;
             this.txtLoaderCode.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtLoaderCode.Location = new System.Drawing.Point(132, 149);
+            this.txtLoaderCode.Location = new System.Drawing.Point(176, 183);
+            this.txtLoaderCode.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtLoaderCode.MaxLength = 6;
             this.txtLoaderCode.Name = "txtLoaderCode";
             this.san_form1.Setrequiered(this.txtLoaderCode, false);
             this.san_form1.Setserial(this.txtLoaderCode, 0);
-            this.txtLoaderCode.Size = new System.Drawing.Size(70, 23);
+            this.txtLoaderCode.Size = new System.Drawing.Size(93, 27);
             this.txtLoaderCode.TabIndex = 16;
             // 
             // txtCaneCateg
@@ -454,11 +470,12 @@
             this.txtCaneCateg.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtCaneCateg.Enabled = false;
             this.txtCaneCateg.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCaneCateg.Location = new System.Drawing.Point(12, 289);
+            this.txtCaneCateg.Location = new System.Drawing.Point(16, 356);
+            this.txtCaneCateg.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtCaneCateg.Name = "txtCaneCateg";
             this.san_form1.Setrequiered(this.txtCaneCateg, false);
             this.san_form1.Setserial(this.txtCaneCateg, 0);
-            this.txtCaneCateg.Size = new System.Drawing.Size(70, 23);
+            this.txtCaneCateg.Size = new System.Drawing.Size(93, 27);
             this.txtCaneCateg.TabIndex = 3;
             this.txtCaneCateg.Visible = false;
             this.txtCaneCateg.TextChanged += new System.EventHandler(this.txtCaneCateg_TextChanged);
@@ -467,11 +484,12 @@
             // 
             this.label25.AutoSize = true;
             this.label25.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label25.Location = new System.Drawing.Point(32, 153);
+            this.label25.Location = new System.Drawing.Point(43, 188);
+            this.label25.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label25.Name = "label25";
             this.san_form1.Setrequiered(this.label25, false);
             this.san_form1.Setserial(this.label25, 0);
-            this.label25.Size = new System.Drawing.Size(84, 15);
+            this.label25.Size = new System.Drawing.Size(109, 21);
             this.label25.TabIndex = 84;
             this.label25.Text = "Loader Cont. :";
             // 
@@ -480,22 +498,24 @@
             this.txtGrossTime.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtGrossTime.Enabled = false;
             this.txtGrossTime.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
-            this.txtGrossTime.Location = new System.Drawing.Point(331, 233);
+            this.txtGrossTime.Location = new System.Drawing.Point(441, 287);
+            this.txtGrossTime.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtGrossTime.Name = "txtGrossTime";
             this.san_form1.Setrequiered(this.txtGrossTime, false);
             this.san_form1.Setserial(this.txtGrossTime, 0);
-            this.txtGrossTime.Size = new System.Drawing.Size(107, 23);
+            this.txtGrossTime.Size = new System.Drawing.Size(142, 27);
             this.txtGrossTime.TabIndex = 26;
             // 
             // label28
             // 
             this.label28.AutoSize = true;
             this.label28.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
-            this.label28.Location = new System.Drawing.Point(252, 237);
+            this.label28.Location = new System.Drawing.Point(336, 292);
+            this.label28.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label28.Name = "label28";
             this.san_form1.Setrequiered(this.label28, false);
             this.san_form1.Setserial(this.label28, 0);
-            this.label28.Size = new System.Drawing.Size(74, 15);
+            this.label28.Size = new System.Drawing.Size(98, 21);
             this.label28.TabIndex = 81;
             this.label28.Text = "Gross Time :";
             // 
@@ -504,12 +524,13 @@
             this.btnDelete.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDelete.Image = global::CaneDevelopment.Properties.Resources.remove;
             this.btnDelete.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnDelete.Location = new System.Drawing.Point(276, 296);
+            this.btnDelete.Location = new System.Drawing.Point(368, 364);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Padding = new System.Windows.Forms.Padding(10, 0, 1, 0);
+            this.btnDelete.Padding = new System.Windows.Forms.Padding(13, 0, 1, 0);
             this.san_form1.Setrequiered(this.btnDelete, false);
             this.san_form1.Setserial(this.btnDelete, 0);
-            this.btnDelete.Size = new System.Drawing.Size(95, 26);
+            this.btnDelete.Size = new System.Drawing.Size(127, 32);
             this.btnDelete.TabIndex = 30;
             this.btnDelete.TabStop = false;
             this.btnDelete.Text = "&Exit";
@@ -522,12 +543,13 @@
             this.txtBindingFlag.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtBindingFlag.Enabled = false;
             this.txtBindingFlag.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtBindingFlag.Location = new System.Drawing.Point(134, 233);
+            this.txtBindingFlag.Location = new System.Drawing.Point(179, 287);
+            this.txtBindingFlag.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtBindingFlag.MaxLength = 1;
             this.txtBindingFlag.Name = "txtBindingFlag";
             this.san_form1.Setrequiered(this.txtBindingFlag, false);
             this.san_form1.Setserial(this.txtBindingFlag, 0);
-            this.txtBindingFlag.Size = new System.Drawing.Size(107, 23);
+            this.txtBindingFlag.Size = new System.Drawing.Size(142, 27);
             this.txtBindingFlag.TabIndex = 25;
             this.txtBindingFlag.Text = "0";
             // 
@@ -535,11 +557,12 @@
             // 
             this.label24.AutoSize = true;
             this.label24.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label24.Location = new System.Drawing.Point(39, 237);
+            this.label24.Location = new System.Drawing.Point(52, 292);
+            this.label24.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label24.Name = "label24";
             this.san_form1.Setrequiered(this.label24, false);
             this.san_form1.Setserial(this.label24, 0);
-            this.label24.Size = new System.Drawing.Size(78, 15);
+            this.label24.Size = new System.Drawing.Size(104, 21);
             this.label24.TabIndex = 79;
             this.label24.Text = "Binding Flag :";
             // 
@@ -548,23 +571,25 @@
             this.txtManualTokenNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtManualTokenNo.Enabled = false;
             this.txtManualTokenNo.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
-            this.txtManualTokenNo.Location = new System.Drawing.Point(518, 205);
+            this.txtManualTokenNo.Location = new System.Drawing.Point(691, 252);
+            this.txtManualTokenNo.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtManualTokenNo.MaxLength = 10;
             this.txtManualTokenNo.Name = "txtManualTokenNo";
             this.san_form1.Setrequiered(this.txtManualTokenNo, false);
             this.san_form1.Setserial(this.txtManualTokenNo, 0);
-            this.txtManualTokenNo.Size = new System.Drawing.Size(107, 23);
+            this.txtManualTokenNo.Size = new System.Drawing.Size(142, 27);
             this.txtManualTokenNo.TabIndex = 24;
             // 
             // label22
             // 
             this.label22.AutoSize = true;
             this.label22.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
-            this.label22.Location = new System.Drawing.Point(411, 209);
+            this.label22.Location = new System.Drawing.Point(548, 257);
+            this.label22.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label22.Name = "label22";
             this.san_form1.Setrequiered(this.label22, false);
             this.san_form1.Setserial(this.label22, 0);
-            this.label22.Size = new System.Drawing.Size(102, 15);
+            this.label22.Size = new System.Drawing.Size(134, 21);
             this.label22.TabIndex = 77;
             this.label22.Text = "ManualTokenNo :";
             // 
@@ -574,12 +599,13 @@
             this.txtArrivalTime.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtArrivalTime.Enabled = false;
             this.txtArrivalTime.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtArrivalTime.Location = new System.Drawing.Point(526, 177);
+            this.txtArrivalTime.Location = new System.Drawing.Point(701, 218);
+            this.txtArrivalTime.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtArrivalTime.MaxLength = 4;
             this.txtArrivalTime.Name = "txtArrivalTime";
             this.san_form1.Setrequiered(this.txtArrivalTime, false);
             this.san_form1.Setserial(this.txtArrivalTime, 0);
-            this.txtArrivalTime.Size = new System.Drawing.Size(39, 23);
+            this.txtArrivalTime.Size = new System.Drawing.Size(51, 27);
             this.txtArrivalTime.TabIndex = 20;
             // 
             // txtDepTime
@@ -588,12 +614,13 @@
             this.txtDepTime.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtDepTime.Enabled = false;
             this.txtDepTime.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtDepTime.Location = new System.Drawing.Point(265, 177);
+            this.txtDepTime.Location = new System.Drawing.Point(353, 218);
+            this.txtDepTime.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtDepTime.MaxLength = 4;
             this.txtDepTime.Name = "txtDepTime";
             this.san_form1.Setrequiered(this.txtDepTime, false);
             this.san_form1.Setserial(this.txtDepTime, 0);
-            this.txtDepTime.Size = new System.Drawing.Size(39, 23);
+            this.txtDepTime.Size = new System.Drawing.Size(51, 27);
             this.txtDepTime.TabIndex = 66;
             // 
             // dtpDate
@@ -602,11 +629,12 @@
             this.dtpDate.Enabled = false;
             this.dtpDate.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
             this.dtpDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpDate.Location = new System.Drawing.Point(572, 18);
+            this.dtpDate.Location = new System.Drawing.Point(763, 22);
+            this.dtpDate.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dtpDate.Name = "dtpDate";
             this.san_form1.Setrequiered(this.dtpDate, false);
             this.san_form1.Setserial(this.dtpDate, 0);
-            this.dtpDate.Size = new System.Drawing.Size(97, 23);
+            this.dtpDate.Size = new System.Drawing.Size(128, 27);
             this.dtpDate.TabIndex = 2;
             // 
             // dtpArrivalDate
@@ -615,11 +643,12 @@
             this.dtpArrivalDate.Enabled = false;
             this.dtpArrivalDate.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
             this.dtpArrivalDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpArrivalDate.Location = new System.Drawing.Point(379, 177);
+            this.dtpArrivalDate.Location = new System.Drawing.Point(505, 218);
+            this.dtpArrivalDate.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dtpArrivalDate.Name = "dtpArrivalDate";
             this.san_form1.Setrequiered(this.dtpArrivalDate, false);
             this.san_form1.Setserial(this.dtpArrivalDate, 0);
-            this.dtpArrivalDate.Size = new System.Drawing.Size(99, 23);
+            this.dtpArrivalDate.Size = new System.Drawing.Size(131, 27);
             this.dtpArrivalDate.TabIndex = 65;
             // 
             // dtpDispatchDate
@@ -628,11 +657,12 @@
             this.dtpDispatchDate.Enabled = false;
             this.dtpDispatchDate.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
             this.dtpDispatchDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpDispatchDate.Location = new System.Drawing.Point(133, 177);
+            this.dtpDispatchDate.Location = new System.Drawing.Point(177, 218);
+            this.dtpDispatchDate.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dtpDispatchDate.Name = "dtpDispatchDate";
             this.san_form1.Setrequiered(this.dtpDispatchDate, false);
             this.san_form1.Setserial(this.dtpDispatchDate, 0);
-            this.dtpDispatchDate.Size = new System.Drawing.Size(96, 23);
+            this.dtpDispatchDate.Size = new System.Drawing.Size(127, 27);
             this.dtpDispatchDate.TabIndex = 19;
             // 
             // cbPlotNill
@@ -644,11 +674,12 @@
             this.cbPlotNill.Items.AddRange(new object[] {
             "No",
             "Yes"});
-            this.cbPlotNill.Location = new System.Drawing.Point(134, 203);
+            this.cbPlotNill.Location = new System.Drawing.Point(179, 250);
+            this.cbPlotNill.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cbPlotNill.Name = "cbPlotNill";
             this.san_form1.Setrequiered(this.cbPlotNill, false);
             this.san_form1.Setserial(this.cbPlotNill, 0);
-            this.cbPlotNill.Size = new System.Drawing.Size(89, 26);
+            this.cbPlotNill.Size = new System.Drawing.Size(117, 31);
             this.cbPlotNill.TabIndex = 22;
             // 
             // cbNillTrip
@@ -660,11 +691,12 @@
             this.cbNillTrip.Items.AddRange(new object[] {
             "No",
             "Yes"});
-            this.cbNillTrip.Location = new System.Drawing.Point(626, 176);
+            this.cbNillTrip.Location = new System.Drawing.Point(835, 217);
+            this.cbNillTrip.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cbNillTrip.Name = "cbNillTrip";
             this.san_form1.Setrequiered(this.cbNillTrip, false);
             this.san_form1.Setserial(this.cbNillTrip, 0);
-            this.cbNillTrip.Size = new System.Drawing.Size(71, 26);
+            this.cbNillTrip.Size = new System.Drawing.Size(93, 31);
             this.cbNillTrip.TabIndex = 21;
             // 
             // txtCenterBalance
@@ -673,23 +705,25 @@
             this.txtCenterBalance.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtCenterBalance.Enabled = false;
             this.txtCenterBalance.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCenterBalance.Location = new System.Drawing.Point(320, 205);
+            this.txtCenterBalance.Location = new System.Drawing.Point(427, 252);
+            this.txtCenterBalance.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtCenterBalance.MaxLength = 7;
             this.txtCenterBalance.Name = "txtCenterBalance";
             this.san_form1.Setrequiered(this.txtCenterBalance, false);
             this.san_form1.Setserial(this.txtCenterBalance, 0);
-            this.txtCenterBalance.Size = new System.Drawing.Size(82, 23);
+            this.txtCenterBalance.Size = new System.Drawing.Size(109, 27);
             this.txtCenterBalance.TabIndex = 23;
             // 
             // label8
             // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(228, 209);
+            this.label8.Location = new System.Drawing.Point(304, 257);
+            this.label8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label8.Name = "label8";
             this.san_form1.Setrequiered(this.label8, false);
             this.san_form1.Setserial(this.label8, 0);
-            this.label8.Size = new System.Drawing.Size(93, 15);
+            this.label8.Size = new System.Drawing.Size(122, 21);
             this.label8.TabIndex = 64;
             this.label8.Text = "Center Balance:";
             // 
@@ -697,11 +731,12 @@
             // 
             this.label16.AutoSize = true;
             this.label16.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label16.Location = new System.Drawing.Point(67, 209);
+            this.label16.Location = new System.Drawing.Point(89, 257);
+            this.label16.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label16.Name = "label16";
             this.san_form1.Setrequiered(this.label16, false);
             this.san_form1.Setserial(this.label16, 0);
-            this.label16.Size = new System.Drawing.Size(54, 15);
+            this.label16.Size = new System.Drawing.Size(70, 21);
             this.label16.TabIndex = 63;
             this.label16.Text = "Plot Nill:";
             // 
@@ -709,11 +744,12 @@
             // 
             this.label21.AutoSize = true;
             this.label21.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label21.Location = new System.Drawing.Point(303, 181);
+            this.label21.Location = new System.Drawing.Point(404, 223);
+            this.label21.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label21.Name = "label21";
             this.san_form1.Setrequiered(this.label21, false);
             this.san_form1.Setserial(this.label21, 0);
-            this.label21.Size = new System.Drawing.Size(76, 15);
+            this.label21.Size = new System.Drawing.Size(99, 21);
             this.label21.TabIndex = 75;
             this.label21.Text = "Arrival Date:";
             // 
@@ -721,11 +757,12 @@
             // 
             this.label17.AutoSize = true;
             this.label17.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label17.Location = new System.Drawing.Point(574, 182);
+            this.label17.Location = new System.Drawing.Point(765, 224);
+            this.label17.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label17.Name = "label17";
             this.san_form1.Setrequiered(this.label17, false);
             this.san_form1.Setserial(this.label17, 0);
-            this.label17.Size = new System.Drawing.Size(52, 15);
+            this.label17.Size = new System.Drawing.Size(68, 21);
             this.label17.TabIndex = 62;
             this.label17.Text = "Nill Trip:";
             // 
@@ -733,11 +770,12 @@
             // 
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(486, 181);
+            this.label10.Location = new System.Drawing.Point(648, 223);
+            this.label10.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label10.Name = "label10";
             this.san_form1.Setrequiered(this.label10, false);
             this.san_form1.Setserial(this.label10, 0);
-            this.label10.Size = new System.Drawing.Size(38, 15);
+            this.label10.Size = new System.Drawing.Size(50, 21);
             this.label10.TabIndex = 74;
             this.label10.Text = "Time:";
             // 
@@ -745,11 +783,12 @@
             // 
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.Location = new System.Drawing.Point(229, 181);
+            this.label12.Location = new System.Drawing.Point(305, 223);
+            this.label12.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label12.Name = "label12";
             this.san_form1.Setrequiered(this.label12, false);
             this.san_form1.Setserial(this.label12, 0);
-            this.label12.Size = new System.Drawing.Size(38, 15);
+            this.label12.Size = new System.Drawing.Size(50, 21);
             this.label12.TabIndex = 67;
             this.label12.Text = "Time:";
             // 
@@ -757,11 +796,12 @@
             // 
             this.label14.AutoSize = true;
             this.label14.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label14.Location = new System.Drawing.Point(30, 181);
+            this.label14.Location = new System.Drawing.Point(40, 223);
+            this.label14.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label14.Name = "label14";
             this.san_form1.Setrequiered(this.label14, false);
             this.san_form1.Setserial(this.label14, 0);
-            this.label14.Size = new System.Drawing.Size(86, 15);
+            this.label14.Size = new System.Drawing.Size(114, 21);
             this.label14.TabIndex = 69;
             this.label14.Text = "Dispatch Date:";
             // 
@@ -770,22 +810,24 @@
             this.txtModeOfSupp.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtModeOfSupp.Enabled = false;
             this.txtModeOfSupp.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
-            this.txtModeOfSupp.Location = new System.Drawing.Point(133, 70);
+            this.txtModeOfSupp.Location = new System.Drawing.Point(177, 86);
+            this.txtModeOfSupp.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtModeOfSupp.Name = "txtModeOfSupp";
             this.san_form1.Setrequiered(this.txtModeOfSupp, false);
             this.san_form1.Setserial(this.txtModeOfSupp, 0);
-            this.txtModeOfSupp.Size = new System.Drawing.Size(70, 23);
+            this.txtModeOfSupp.Size = new System.Drawing.Size(93, 27);
             this.txtModeOfSupp.TabIndex = 6;
             // 
             // label23
             // 
             this.label23.AutoSize = true;
             this.label23.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
-            this.label23.Location = new System.Drawing.Point(17, 74);
+            this.label23.Location = new System.Drawing.Point(23, 91);
+            this.label23.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label23.Name = "label23";
             this.san_form1.Setrequiered(this.label23, false);
             this.san_form1.Setserial(this.label23, 0);
-            this.label23.Size = new System.Drawing.Size(99, 15);
+            this.label23.Size = new System.Drawing.Size(130, 21);
             this.label23.TabIndex = 61;
             this.label23.Text = "Mode of Supply :";
             // 
@@ -794,11 +836,12 @@
             this.txtCounterNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtCounterNo.Enabled = false;
             this.txtCounterNo.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
-            this.txtCounterNo.Location = new System.Drawing.Point(306, 14);
+            this.txtCounterNo.Location = new System.Drawing.Point(408, 17);
+            this.txtCounterNo.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtCounterNo.Name = "txtCounterNo";
             this.san_form1.Setrequiered(this.txtCounterNo, false);
             this.san_form1.Setserial(this.txtCounterNo, 0);
-            this.txtCounterNo.Size = new System.Drawing.Size(37, 23);
+            this.txtCounterNo.Size = new System.Drawing.Size(49, 27);
             this.txtCounterNo.TabIndex = 1;
             // 
             // txtSuppName
@@ -806,22 +849,24 @@
             this.txtSuppName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtSuppName.Enabled = false;
             this.txtSuppName.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
-            this.txtSuppName.Location = new System.Drawing.Point(206, 70);
+            this.txtSuppName.Location = new System.Drawing.Point(275, 86);
+            this.txtSuppName.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtSuppName.Name = "txtSuppName";
             this.san_form1.Setrequiered(this.txtSuppName, false);
             this.san_form1.Setserial(this.txtSuppName, 0);
-            this.txtSuppName.Size = new System.Drawing.Size(171, 23);
+            this.txtSuppName.Size = new System.Drawing.Size(227, 27);
             this.txtSuppName.TabIndex = 7;
             // 
             // label20
             // 
             this.label20.AutoSize = true;
             this.label20.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
-            this.label20.Location = new System.Drawing.Point(222, 18);
+            this.label20.Location = new System.Drawing.Point(296, 22);
+            this.label20.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label20.Name = "label20";
             this.san_form1.Setrequiered(this.label20, false);
             this.san_form1.Setserial(this.label20, 0);
-            this.label20.Size = new System.Drawing.Size(81, 15);
+            this.label20.Size = new System.Drawing.Size(105, 21);
             this.label20.TabIndex = 54;
             this.label20.Text = "Counter No. :";
             // 
@@ -829,11 +874,12 @@
             // 
             this.panel4.BackColor = System.Drawing.Color.White;
             this.panel4.Controls.Add(this.lblGrossWT);
-            this.panel4.Location = new System.Drawing.Point(371, 257);
+            this.panel4.Location = new System.Drawing.Point(495, 316);
+            this.panel4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel4.Name = "panel4";
             this.san_form1.Setrequiered(this.panel4, false);
             this.san_form1.Setserial(this.panel4, 0);
-            this.panel4.Size = new System.Drawing.Size(217, 49);
+            this.panel4.Size = new System.Drawing.Size(289, 60);
             this.panel4.TabIndex = 51;
             // 
             // lblGrossWT
@@ -841,11 +887,12 @@
             this.lblGrossWT.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.lblGrossWT.AutoSize = true;
             this.lblGrossWT.Font = new System.Drawing.Font("Calibri", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblGrossWT.Location = new System.Drawing.Point(10, 6);
+            this.lblGrossWT.Location = new System.Drawing.Point(13, 7);
+            this.lblGrossWT.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblGrossWT.Name = "lblGrossWT";
             this.san_form1.Setrequiered(this.lblGrossWT, false);
             this.san_form1.Setserial(this.lblGrossWT, 0);
-            this.lblGrossWT.Size = new System.Drawing.Size(0, 39);
+            this.lblGrossWT.Size = new System.Drawing.Size(0, 49);
             this.lblGrossWT.TabIndex = 45;
             this.lblGrossWT.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -853,11 +900,12 @@
             // 
             this.label18.AutoSize = true;
             this.label18.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
-            this.label18.Location = new System.Drawing.Point(451, 237);
+            this.label18.Location = new System.Drawing.Point(601, 292);
+            this.label18.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label18.Name = "label18";
             this.san_form1.Setrequiered(this.label18, false);
             this.san_form1.Setserial(this.label18, 0);
-            this.label18.Size = new System.Drawing.Size(87, 15);
+            this.label18.Size = new System.Drawing.Size(113, 21);
             this.label18.TabIndex = 21;
             this.label18.Text = "Gross Weight :";
             // 
@@ -866,22 +914,24 @@
             this.txtGrossWT.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtGrossWT.Enabled = false;
             this.txtGrossWT.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
-            this.txtGrossWT.Location = new System.Drawing.Point(543, 233);
+            this.txtGrossWT.Location = new System.Drawing.Point(724, 287);
+            this.txtGrossWT.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtGrossWT.Name = "txtGrossWT";
             this.san_form1.Setrequiered(this.txtGrossWT, false);
             this.san_form1.Setserial(this.txtGrossWT, 0);
-            this.txtGrossWT.Size = new System.Drawing.Size(107, 23);
+            this.txtGrossWT.Size = new System.Drawing.Size(142, 27);
             this.txtGrossWT.TabIndex = 27;
             // 
             // label15
             // 
             this.label15.AutoSize = true;
             this.label15.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label15.Location = new System.Drawing.Point(28, 271);
+            this.label15.Location = new System.Drawing.Point(37, 334);
+            this.label15.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label15.Name = "label15";
             this.san_form1.Setrequiered(this.label15, false);
             this.san_form1.Setserial(this.label15, 0);
-            this.label15.Size = new System.Drawing.Size(88, 15);
+            this.label15.Size = new System.Drawing.Size(117, 21);
             this.label15.TabIndex = 34;
             this.label15.Text = "Gate Pass No. :";
             // 
@@ -891,22 +941,24 @@
             this.txtDriverName.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtDriverName.Enabled = false;
             this.txtDriverName.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtDriverName.Location = new System.Drawing.Point(468, 149);
+            this.txtDriverName.Location = new System.Drawing.Point(624, 183);
+            this.txtDriverName.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtDriverName.Name = "txtDriverName";
             this.san_form1.Setrequiered(this.txtDriverName, false);
             this.san_form1.Setserial(this.txtDriverName, 0);
-            this.txtDriverName.Size = new System.Drawing.Size(222, 23);
+            this.txtDriverName.Size = new System.Drawing.Size(295, 27);
             this.txtDriverName.TabIndex = 18;
             // 
             // label13
             // 
             this.label13.AutoSize = true;
             this.label13.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label13.Location = new System.Drawing.Point(379, 153);
+            this.label13.Location = new System.Drawing.Point(505, 188);
+            this.label13.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label13.Name = "label13";
             this.san_form1.Setrequiered(this.label13, false);
             this.san_form1.Setserial(this.label13, 0);
-            this.label13.Size = new System.Drawing.Size(84, 15);
+            this.label13.Size = new System.Drawing.Size(109, 21);
             this.label13.TabIndex = 19;
             this.label13.Text = "Driver Name :";
             // 
@@ -916,22 +968,24 @@
             this.txttranName.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txttranName.Enabled = false;
             this.txttranName.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txttranName.Location = new System.Drawing.Point(511, 121);
+            this.txttranName.Location = new System.Drawing.Point(681, 149);
+            this.txttranName.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txttranName.Name = "txttranName";
             this.san_form1.Setrequiered(this.txttranName, false);
             this.san_form1.Setserial(this.txttranName, 0);
-            this.txttranName.Size = new System.Drawing.Size(160, 23);
+            this.txttranName.Size = new System.Drawing.Size(213, 27);
             this.txttranName.TabIndex = 15;
             // 
             // label11
             // 
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(379, 125);
+            this.label11.Location = new System.Drawing.Point(505, 154);
+            this.label11.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label11.Name = "label11";
             this.san_form1.Setrequiered(this.label11, false);
             this.san_form1.Setserial(this.label11, 0);
-            this.label11.Size = new System.Drawing.Size(70, 15);
+            this.label11.Size = new System.Drawing.Size(91, 21);
             this.label11.TabIndex = 25;
             this.label11.Text = "Transpoter:";
             // 
@@ -941,22 +995,24 @@
             this.txtClerkName.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtClerkName.Enabled = false;
             this.txtClerkName.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtClerkName.Location = new System.Drawing.Point(206, 121);
+            this.txtClerkName.Location = new System.Drawing.Point(275, 149);
+            this.txtClerkName.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtClerkName.Name = "txtClerkName";
             this.san_form1.Setrequiered(this.txtClerkName, false);
             this.san_form1.Setserial(this.txtClerkName, 0);
-            this.txtClerkName.Size = new System.Drawing.Size(171, 23);
+            this.txtClerkName.Size = new System.Drawing.Size(227, 27);
             this.txtClerkName.TabIndex = 13;
             // 
             // label9
             // 
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(36, 125);
+            this.label9.Location = new System.Drawing.Point(48, 154);
+            this.label9.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label9.Name = "label9";
             this.san_form1.Setrequiered(this.label9, false);
             this.san_form1.Setserial(this.label9, 0);
-            this.label9.Size = new System.Drawing.Size(80, 15);
+            this.label9.Size = new System.Drawing.Size(103, 21);
             this.label9.TabIndex = 20;
             this.label9.Text = "Center Clerk:";
             // 
@@ -966,22 +1022,24 @@
             this.txtCenterName.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtCenterName.Enabled = false;
             this.txtCenterName.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCenterName.Location = new System.Drawing.Point(206, 95);
+            this.txtCenterName.Location = new System.Drawing.Point(275, 117);
+            this.txtCenterName.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtCenterName.Name = "txtCenterName";
             this.san_form1.Setrequiered(this.txtCenterName, false);
             this.san_form1.Setserial(this.txtCenterName, 0);
-            this.txtCenterName.Size = new System.Drawing.Size(171, 23);
+            this.txtCenterName.Size = new System.Drawing.Size(227, 27);
             this.txtCenterName.TabIndex = 10;
             // 
             // label7
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(36, 99);
+            this.label7.Location = new System.Drawing.Point(48, 122);
+            this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label7.Name = "label7";
             this.san_form1.Setrequiered(this.label7, false);
             this.san_form1.Setserial(this.label7, 0);
-            this.label7.Size = new System.Drawing.Size(80, 15);
+            this.label7.Size = new System.Drawing.Size(103, 21);
             this.label7.TabIndex = 14;
             this.label7.Text = "Center Code:";
             // 
@@ -989,11 +1047,12 @@
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(502, 49);
+            this.label6.Location = new System.Drawing.Point(669, 60);
+            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label6.Name = "label6";
             this.san_form1.Setrequiered(this.label6, false);
             this.san_form1.Setserial(this.label6, 0);
-            this.label6.Size = new System.Drawing.Size(69, 15);
+            this.label6.Size = new System.Drawing.Size(91, 21);
             this.label6.TabIndex = 4;
             this.label6.Text = "Chalan No.:";
             // 
@@ -1003,22 +1062,24 @@
             this.txtTruckNo.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtTruckNo.Enabled = false;
             this.txtTruckNo.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtTruckNo.Location = new System.Drawing.Point(353, 43);
+            this.txtTruckNo.Location = new System.Drawing.Point(471, 53);
+            this.txtTruckNo.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtTruckNo.Name = "txtTruckNo";
             this.san_form1.Setrequiered(this.txtTruckNo, false);
             this.san_form1.Setserial(this.txtTruckNo, 0);
-            this.txtTruckNo.Size = new System.Drawing.Size(144, 23);
+            this.txtTruckNo.Size = new System.Drawing.Size(191, 27);
             this.txtTruckNo.TabIndex = 4;
             // 
             // label5
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(290, 47);
+            this.label5.Location = new System.Drawing.Point(387, 58);
+            this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label5.Name = "label5";
             this.san_form1.Setrequiered(this.label5, false);
             this.san_form1.Setserial(this.label5, 0);
-            this.label5.Size = new System.Drawing.Size(61, 15);
+            this.label5.Size = new System.Drawing.Size(81, 21);
             this.label5.TabIndex = 10;
             this.label5.Text = "Truck No.:";
             // 
@@ -1026,11 +1087,12 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(530, 22);
+            this.label4.Location = new System.Drawing.Point(707, 27);
+            this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
             this.san_form1.Setrequiered(this.label4, false);
             this.san_form1.Setserial(this.label4, 0);
-            this.label4.Size = new System.Drawing.Size(37, 15);
+            this.label4.Size = new System.Drawing.Size(49, 21);
             this.label4.TabIndex = 7;
             this.label4.Text = "Date:";
             // 
@@ -1038,11 +1100,12 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(54, 49);
+            this.label3.Location = new System.Drawing.Point(72, 60);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
             this.san_form1.Setrequiered(this.label3, false);
             this.san_form1.Setserial(this.label3, 0);
-            this.label3.Size = new System.Drawing.Size(62, 15);
+            this.label3.Size = new System.Drawing.Size(81, 21);
             this.label3.TabIndex = 6;
             this.label3.Text = "Token No:";
             // 
@@ -1052,22 +1115,24 @@
             this.txtShiftCode.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtShiftCode.Enabled = false;
             this.txtShiftCode.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtShiftCode.Location = new System.Drawing.Point(133, 18);
+            this.txtShiftCode.Location = new System.Drawing.Point(177, 22);
+            this.txtShiftCode.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtShiftCode.Name = "txtShiftCode";
             this.san_form1.Setrequiered(this.txtShiftCode, false);
             this.san_form1.Setserial(this.txtShiftCode, 0);
-            this.txtShiftCode.Size = new System.Drawing.Size(61, 23);
+            this.txtShiftCode.Size = new System.Drawing.Size(81, 27);
             this.txtShiftCode.TabIndex = 0;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(50, 22);
+            this.label2.Location = new System.Drawing.Point(67, 27);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
             this.san_form1.Setrequiered(this.label2, false);
             this.san_form1.Setserial(this.label2, 0);
-            this.label2.Size = new System.Drawing.Size(66, 15);
+            this.label2.Size = new System.Drawing.Size(87, 21);
             this.label2.TabIndex = 4;
             this.label2.Text = "Shift Code:";
             // 
@@ -1075,11 +1140,12 @@
             // 
             this.panel5.Controls.Add(this.label19);
             this.panel5.Font = new System.Drawing.Font("Calibri", 15F, System.Drawing.FontStyle.Bold);
-            this.panel5.Location = new System.Drawing.Point(21, 344);
+            this.panel5.Location = new System.Drawing.Point(28, 423);
+            this.panel5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel5.Name = "panel5";
             this.san_form1.Setrequiered(this.panel5, false);
             this.san_form1.Setserial(this.panel5, 0);
-            this.panel5.Size = new System.Drawing.Size(560, 32);
+            this.panel5.Size = new System.Drawing.Size(747, 39);
             this.panel5.TabIndex = 52;
             this.panel5.Visible = false;
             // 
@@ -1088,22 +1154,24 @@
             this.label19.AutoSize = true;
             this.label19.Font = new System.Drawing.Font("Calibri", 15F, System.Drawing.FontStyle.Bold);
             this.label19.ForeColor = System.Drawing.Color.Red;
-            this.label19.Location = new System.Drawing.Point(8, 4);
+            this.label19.Location = new System.Drawing.Point(11, 5);
+            this.label19.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label19.Name = "label19";
             this.san_form1.Setrequiered(this.label19, false);
             this.san_form1.Setserial(this.label19, 0);
-            this.label19.Size = new System.Drawing.Size(515, 24);
+            this.label19.Size = new System.Drawing.Size(639, 31);
             this.label19.TabIndex = 23;
             this.label19.Text = "Please Ensure that Plate Form is Empty For Next Weighment";
             // 
             // panl1
             // 
             this.panl1.Controls.Add(this.groupBox1);
-            this.panl1.Location = new System.Drawing.Point(15, 19);
+            this.panl1.Location = new System.Drawing.Point(20, 23);
+            this.panl1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panl1.Name = "panl1";
             this.san_form1.Setrequiered(this.panl1, false);
             this.san_form1.Setserial(this.panl1, 0);
-            this.panl1.Size = new System.Drawing.Size(721, 336);
+            this.panl1.Size = new System.Drawing.Size(961, 414);
             this.panl1.TabIndex = 0;
             this.panl1.Paint += new System.Windows.Forms.PaintEventHandler(this.panl1_Paint);
             // 
@@ -1249,7 +1317,7 @@
             numberfields4.num_control = this.txtTranCode;
             numberfields4.num_type = sql_san.san_form.numbertype.number;
             numberfields5.num_control = this.txtChalanNo;
-            numberfields5.num_type = sql_san.san_form.numbertype.mobile;
+            numberfields5.num_type = sql_san.san_form.numbertype.number;
             numberfields6.num_control = this.txtGatePassNo;
             numberfields6.num_type = sql_san.san_form.numbertype.number;
             numberfields7.num_control = this.txtMweight;
@@ -1282,11 +1350,12 @@
             this.panel2.Controls.Add(this.axVLCPlugin21);
             this.panel2.Controls.Add(this.panl1);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel2.Location = new System.Drawing.Point(0, 28);
+            this.panel2.Location = new System.Drawing.Point(0, 34);
+            this.panel2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel2.Name = "panel2";
             this.san_form1.Setrequiered(this.panel2, false);
             this.san_form1.Setserial(this.panel2, 0);
-            this.panel2.Size = new System.Drawing.Size(863, 549);
+            this.panel2.Size = new System.Drawing.Size(1151, 676);
             this.panel2.TabIndex = 13;
             // 
             // lblError
@@ -1294,11 +1363,12 @@
             this.lblError.AutoSize = true;
             this.lblError.Font = new System.Drawing.Font("Calibri", 13F, System.Drawing.FontStyle.Bold);
             this.lblError.ForeColor = System.Drawing.Color.Red;
-            this.lblError.Location = new System.Drawing.Point(22, 4);
+            this.lblError.Location = new System.Drawing.Point(29, 5);
+            this.lblError.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblError.Name = "lblError";
             this.san_form1.Setrequiered(this.lblError, false);
             this.san_form1.Setserial(this.lblError, 0);
-            this.lblError.Size = new System.Drawing.Size(0, 22);
+            this.lblError.Size = new System.Drawing.Size(0, 27);
             this.lblError.TabIndex = 58;
             // 
             // groupBox4
@@ -1315,22 +1385,25 @@
             this.groupBox4.Controls.Add(this.lblnosofcart_Heading);
             this.groupBox4.Controls.Add(this.lblnosoftruck_Heading);
             this.groupBox4.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
-            this.groupBox4.Location = new System.Drawing.Point(613, 292);
+            this.groupBox4.Location = new System.Drawing.Point(817, 359);
+            this.groupBox4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.groupBox4.Name = "groupBox4";
+            this.groupBox4.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.san_form1.Setrequiered(this.groupBox4, false);
             this.san_form1.Setserial(this.groupBox4, 0);
-            this.groupBox4.Size = new System.Drawing.Size(175, 158);
+            this.groupBox4.Size = new System.Drawing.Size(233, 194);
             this.groupBox4.TabIndex = 64;
             this.groupBox4.TabStop = false;
             this.groupBox4.Text = "AT DONGA";
             // 
             // btnRefresh
             // 
-            this.btnRefresh.Location = new System.Drawing.Point(31, 122);
+            this.btnRefresh.Location = new System.Drawing.Point(41, 150);
+            this.btnRefresh.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnRefresh.Name = "btnRefresh";
             this.san_form1.Setrequiered(this.btnRefresh, false);
             this.san_form1.Setserial(this.btnRefresh, 0);
-            this.btnRefresh.Size = new System.Drawing.Size(75, 23);
+            this.btnRefresh.Size = new System.Drawing.Size(100, 28);
             this.btnRefresh.TabIndex = 54;
             this.btnRefresh.TabStop = false;
             this.btnRefresh.Text = "Refresh";
@@ -1340,105 +1413,115 @@
             // lblnosoftactorcart
             // 
             this.lblnosoftactorcart.AutoSize = true;
-            this.lblnosoftactorcart.Location = new System.Drawing.Point(73, 80);
+            this.lblnosoftactorcart.Location = new System.Drawing.Point(97, 98);
+            this.lblnosoftactorcart.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblnosoftactorcart.Name = "lblnosoftactorcart";
             this.san_form1.Setrequiered(this.lblnosoftactorcart, false);
             this.san_form1.Setserial(this.lblnosoftactorcart, 0);
-            this.lblnosoftactorcart.Size = new System.Drawing.Size(0, 15);
+            this.lblnosoftactorcart.Size = new System.Drawing.Size(0, 21);
             this.lblnosoftactorcart.TabIndex = 53;
             // 
             // lblnosoftrolley
             // 
             this.lblnosoftrolley.AutoSize = true;
-            this.lblnosoftrolley.Location = new System.Drawing.Point(73, 41);
+            this.lblnosoftrolley.Location = new System.Drawing.Point(97, 50);
+            this.lblnosoftrolley.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblnosoftrolley.Name = "lblnosoftrolley";
             this.san_form1.Setrequiered(this.lblnosoftrolley, false);
             this.san_form1.Setserial(this.lblnosoftrolley, 0);
-            this.lblnosoftrolley.Size = new System.Drawing.Size(0, 15);
+            this.lblnosoftrolley.Size = new System.Drawing.Size(0, 21);
             this.lblnosoftrolley.TabIndex = 53;
             // 
             // lblnosoftactorcart_Heading
             // 
             this.lblnosoftactorcart_Heading.AutoSize = true;
-            this.lblnosoftactorcart_Heading.Location = new System.Drawing.Point(21, 80);
+            this.lblnosoftactorcart_Heading.Location = new System.Drawing.Point(28, 98);
+            this.lblnosoftactorcart_Heading.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblnosoftactorcart_Heading.Name = "lblnosoftactorcart_Heading";
             this.san_form1.Setrequiered(this.lblnosoftactorcart_Heading, false);
             this.san_form1.Setserial(this.lblnosoftactorcart_Heading, 0);
-            this.lblnosoftactorcart_Heading.Size = new System.Drawing.Size(48, 15);
+            this.lblnosoftactorcart_Heading.Size = new System.Drawing.Size(64, 21);
             this.lblnosoftactorcart_Heading.TabIndex = 53;
             this.lblnosoftactorcart_Heading.Text = "TCART :";
             // 
             // lblnosoftrolley_Heading
             // 
             this.lblnosoftrolley_Heading.AutoSize = true;
-            this.lblnosoftrolley_Heading.Location = new System.Drawing.Point(8, 41);
+            this.lblnosoftrolley_Heading.Location = new System.Drawing.Point(11, 50);
+            this.lblnosoftrolley_Heading.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblnosoftrolley_Heading.Name = "lblnosoftrolley_Heading";
             this.san_form1.Setrequiered(this.lblnosoftrolley_Heading, false);
             this.san_form1.Setserial(this.lblnosoftrolley_Heading, 0);
-            this.lblnosoftrolley_Heading.Size = new System.Drawing.Size(61, 15);
+            this.lblnosoftrolley_Heading.Size = new System.Drawing.Size(80, 21);
             this.lblnosoftrolley_Heading.TabIndex = 53;
             this.lblnosoftrolley_Heading.Text = "TROLLEY :";
             // 
             // lblnosoftrala
             // 
             this.lblnosoftrala.AutoSize = true;
-            this.lblnosoftrala.Location = new System.Drawing.Point(73, 101);
+            this.lblnosoftrala.Location = new System.Drawing.Point(97, 124);
+            this.lblnosoftrala.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblnosoftrala.Name = "lblnosoftrala";
             this.san_form1.Setrequiered(this.lblnosoftrala, false);
             this.san_form1.Setserial(this.lblnosoftrala, 0);
-            this.lblnosoftrala.Size = new System.Drawing.Size(0, 15);
+            this.lblnosoftrala.Size = new System.Drawing.Size(0, 21);
             this.lblnosoftrala.TabIndex = 53;
             // 
             // lblnosoftruck
             // 
             this.lblnosoftruck.AutoSize = true;
-            this.lblnosoftruck.Location = new System.Drawing.Point(73, 61);
+            this.lblnosoftruck.Location = new System.Drawing.Point(97, 75);
+            this.lblnosoftruck.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblnosoftruck.Name = "lblnosoftruck";
             this.san_form1.Setrequiered(this.lblnosoftruck, false);
             this.san_form1.Setserial(this.lblnosoftruck, 0);
-            this.lblnosoftruck.Size = new System.Drawing.Size(0, 15);
+            this.lblnosoftruck.Size = new System.Drawing.Size(0, 21);
             this.lblnosoftruck.TabIndex = 53;
             // 
             // lblnosofcart
             // 
             this.lblnosofcart.AutoSize = true;
-            this.lblnosofcart.Location = new System.Drawing.Point(73, 20);
+            this.lblnosofcart.Location = new System.Drawing.Point(97, 25);
+            this.lblnosofcart.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblnosofcart.Name = "lblnosofcart";
             this.san_form1.Setrequiered(this.lblnosofcart, false);
             this.san_form1.Setserial(this.lblnosofcart, 0);
-            this.lblnosofcart.Size = new System.Drawing.Size(0, 15);
+            this.lblnosofcart.Size = new System.Drawing.Size(0, 21);
             this.lblnosofcart.TabIndex = 53;
             // 
             // lblnosoftrala_Heading
             // 
             this.lblnosoftrala_Heading.AutoSize = true;
-            this.lblnosoftrala_Heading.Location = new System.Drawing.Point(20, 101);
+            this.lblnosoftrala_Heading.Location = new System.Drawing.Point(27, 124);
+            this.lblnosoftrala_Heading.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblnosoftrala_Heading.Name = "lblnosoftrala_Heading";
             this.san_form1.Setrequiered(this.lblnosoftrala_Heading, false);
             this.san_form1.Setserial(this.lblnosoftrala_Heading, 0);
-            this.lblnosoftrala_Heading.Size = new System.Drawing.Size(49, 15);
+            this.lblnosoftrala_Heading.Size = new System.Drawing.Size(64, 21);
             this.lblnosoftrala_Heading.TabIndex = 53;
             this.lblnosoftrala_Heading.Text = "TRALA :";
             // 
             // lblnosofcart_Heading
             // 
             this.lblnosofcart_Heading.AutoSize = true;
-            this.lblnosofcart_Heading.Location = new System.Drawing.Point(27, 20);
+            this.lblnosofcart_Heading.Location = new System.Drawing.Point(36, 25);
+            this.lblnosofcart_Heading.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblnosofcart_Heading.Name = "lblnosofcart_Heading";
             this.san_form1.Setrequiered(this.lblnosofcart_Heading, false);
             this.san_form1.Setserial(this.lblnosofcart_Heading, 0);
-            this.lblnosofcart_Heading.Size = new System.Drawing.Size(42, 15);
+            this.lblnosofcart_Heading.Size = new System.Drawing.Size(56, 21);
             this.lblnosofcart_Heading.TabIndex = 53;
             this.lblnosofcart_Heading.Text = "CART :";
             // 
             // lblnosoftruck_Heading
             // 
             this.lblnosoftruck_Heading.AutoSize = true;
-            this.lblnosoftruck_Heading.Location = new System.Drawing.Point(14, 61);
+            this.lblnosoftruck_Heading.Location = new System.Drawing.Point(19, 75);
+            this.lblnosoftruck_Heading.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblnosoftruck_Heading.Name = "lblnosoftruck_Heading";
             this.san_form1.Setrequiered(this.lblnosoftruck_Heading, false);
             this.san_form1.Setserial(this.lblnosoftruck_Heading, 0);
-            this.lblnosoftruck_Heading.Size = new System.Drawing.Size(55, 15);
+            this.lblnosoftruck_Heading.Size = new System.Drawing.Size(74, 21);
             this.lblnosoftruck_Heading.TabIndex = 53;
             this.lblnosoftruck_Heading.Text = "TRUCKS :";
             // 
@@ -1463,11 +1546,13 @@
             this.groupBox5.Controls.Add(this.label32);
             this.groupBox5.Controls.Add(this.label33);
             this.groupBox5.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold);
-            this.groupBox5.Location = new System.Drawing.Point(12, 372);
+            this.groupBox5.Location = new System.Drawing.Point(16, 458);
+            this.groupBox5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.groupBox5.Name = "groupBox5";
+            this.groupBox5.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.san_form1.Setrequiered(this.groupBox5, false);
             this.san_form1.Setserial(this.groupBox5, 0);
-            this.groupBox5.Size = new System.Drawing.Size(580, 88);
+            this.groupBox5.Size = new System.Drawing.Size(773, 108);
             this.groupBox5.TabIndex = 60;
             this.groupBox5.TabStop = false;
             this.groupBox5.Text = "LAST WEIGHMENT DETAILS ";
@@ -1475,189 +1560,207 @@
             // lblLastTruck
             // 
             this.lblLastTruck.AutoSize = true;
-            this.lblLastTruck.Location = new System.Drawing.Point(483, 63);
+            this.lblLastTruck.Location = new System.Drawing.Point(644, 78);
+            this.lblLastTruck.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblLastTruck.Name = "lblLastTruck";
             this.san_form1.Setrequiered(this.lblLastTruck, false);
             this.san_form1.Setserial(this.lblLastTruck, 0);
-            this.lblLastTruck.Size = new System.Drawing.Size(0, 15);
+            this.lblLastTruck.Size = new System.Drawing.Size(0, 21);
             this.lblLastTruck.TabIndex = 58;
             // 
             // label37
             // 
             this.label37.AutoSize = true;
-            this.label37.Location = new System.Drawing.Point(427, 63);
+            this.label37.Location = new System.Drawing.Point(569, 78);
+            this.label37.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label37.Name = "label37";
             this.san_form1.Setrequiered(this.label37, false);
             this.san_form1.Setserial(this.label37, 0);
-            this.label37.Size = new System.Drawing.Size(49, 15);
+            this.label37.Size = new System.Drawing.Size(66, 21);
             this.label37.TabIndex = 59;
             this.label37.Text = "TRUCK :";
             // 
             // lblLastGrossWeight
             // 
             this.lblLastGrossWeight.AutoSize = true;
-            this.lblLastGrossWeight.Location = new System.Drawing.Point(483, 41);
+            this.lblLastGrossWeight.Location = new System.Drawing.Point(644, 50);
+            this.lblLastGrossWeight.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblLastGrossWeight.Name = "lblLastGrossWeight";
             this.san_form1.Setrequiered(this.lblLastGrossWeight, false);
             this.san_form1.Setserial(this.lblLastGrossWeight, 0);
-            this.lblLastGrossWeight.Size = new System.Drawing.Size(0, 15);
+            this.lblLastGrossWeight.Size = new System.Drawing.Size(0, 21);
             this.lblLastGrossWeight.TabIndex = 56;
             // 
             // lblLastTokenNo
             // 
             this.lblLastTokenNo.AutoSize = true;
-            this.lblLastTokenNo.Location = new System.Drawing.Point(483, 20);
+            this.lblLastTokenNo.Location = new System.Drawing.Point(644, 25);
+            this.lblLastTokenNo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblLastTokenNo.Name = "lblLastTokenNo";
             this.san_form1.Setrequiered(this.lblLastTokenNo, false);
             this.san_form1.Setserial(this.lblLastTokenNo, 0);
-            this.lblLastTokenNo.Size = new System.Drawing.Size(0, 15);
+            this.lblLastTokenNo.Size = new System.Drawing.Size(0, 21);
             this.lblLastTokenNo.TabIndex = 56;
             // 
             // label36
             // 
             this.label36.AutoSize = true;
-            this.label36.Location = new System.Drawing.Point(419, 41);
+            this.label36.Location = new System.Drawing.Point(559, 50);
+            this.label36.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label36.Name = "label36";
             this.san_form1.Setrequiered(this.label36, false);
             this.san_form1.Setserial(this.label36, 0);
-            this.label36.Size = new System.Drawing.Size(57, 15);
+            this.label36.Size = new System.Drawing.Size(77, 21);
             this.label36.TabIndex = 57;
             this.label36.Text = "WEIGHT :";
             // 
             // label30
             // 
             this.label30.AutoSize = true;
-            this.label30.Location = new System.Drawing.Point(416, 20);
+            this.label30.Location = new System.Drawing.Point(555, 25);
+            this.label30.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label30.Name = "label30";
             this.san_form1.Setrequiered(this.label30, false);
             this.san_form1.Setserial(this.label30, 0);
-            this.label30.Size = new System.Drawing.Size(60, 15);
+            this.label30.Size = new System.Drawing.Size(80, 21);
             this.label30.TabIndex = 57;
             this.label30.Text = "TOK. NO :";
             // 
             // lblLastTransName
             // 
             this.lblLastTransName.AutoSize = true;
-            this.lblLastTransName.Location = new System.Drawing.Point(253, 63);
+            this.lblLastTransName.Location = new System.Drawing.Point(337, 78);
+            this.lblLastTransName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblLastTransName.Name = "lblLastTransName";
             this.san_form1.Setrequiered(this.lblLastTransName, false);
             this.san_form1.Setserial(this.lblLastTransName, 0);
-            this.lblLastTransName.Size = new System.Drawing.Size(0, 15);
+            this.lblLastTransName.Size = new System.Drawing.Size(0, 21);
             this.lblLastTransName.TabIndex = 54;
             // 
             // lblLastCentreName
             // 
             this.lblLastCentreName.AutoSize = true;
-            this.lblLastCentreName.Location = new System.Drawing.Point(253, 41);
+            this.lblLastCentreName.Location = new System.Drawing.Point(337, 50);
+            this.lblLastCentreName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblLastCentreName.Name = "lblLastCentreName";
             this.san_form1.Setrequiered(this.lblLastCentreName, false);
             this.san_form1.Setserial(this.lblLastCentreName, 0);
-            this.lblLastCentreName.Size = new System.Drawing.Size(0, 15);
+            this.lblLastCentreName.Size = new System.Drawing.Size(0, 21);
             this.lblLastCentreName.TabIndex = 54;
             // 
             // lblLastChallanNo
             // 
             this.lblLastChallanNo.AutoSize = true;
-            this.lblLastChallanNo.Location = new System.Drawing.Point(253, 20);
+            this.lblLastChallanNo.Location = new System.Drawing.Point(337, 25);
+            this.lblLastChallanNo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblLastChallanNo.Name = "lblLastChallanNo";
             this.san_form1.Setrequiered(this.lblLastChallanNo, false);
             this.san_form1.Setserial(this.lblLastChallanNo, 0);
-            this.lblLastChallanNo.Size = new System.Drawing.Size(0, 15);
+            this.lblLastChallanNo.Size = new System.Drawing.Size(0, 21);
             this.lblLastChallanNo.TabIndex = 54;
             // 
             // lblLastGrowName
             // 
             this.lblLastGrowName.AutoSize = true;
-            this.lblLastGrowName.Location = new System.Drawing.Point(182, 63);
+            this.lblLastGrowName.Location = new System.Drawing.Point(243, 78);
+            this.lblLastGrowName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblLastGrowName.Name = "lblLastGrowName";
             this.san_form1.Setrequiered(this.lblLastGrowName, false);
             this.san_form1.Setserial(this.lblLastGrowName, 0);
-            this.lblLastGrowName.Size = new System.Drawing.Size(70, 15);
+            this.lblLastGrowName.Size = new System.Drawing.Size(92, 21);
             this.lblLastGrowName.TabIndex = 55;
             this.lblLastGrowName.Text = "TPT NAME :";
             // 
             // label34
             // 
             this.label34.AutoSize = true;
-            this.label34.Location = new System.Drawing.Point(197, 41);
+            this.label34.Location = new System.Drawing.Point(263, 50);
+            this.label34.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label34.Name = "label34";
             this.san_form1.Setrequiered(this.label34, false);
             this.san_form1.Setserial(this.label34, 0);
-            this.label34.Size = new System.Drawing.Size(55, 15);
+            this.label34.Size = new System.Drawing.Size(73, 21);
             this.label34.TabIndex = 55;
             this.label34.Text = "CENTRE :";
             // 
             // label31
             // 
             this.label31.AutoSize = true;
-            this.label31.Location = new System.Drawing.Point(187, 20);
+            this.label31.Location = new System.Drawing.Point(249, 25);
+            this.label31.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label31.Name = "label31";
             this.san_form1.Setrequiered(this.label31, false);
             this.san_form1.Setserial(this.label31, 0);
-            this.label31.Size = new System.Drawing.Size(65, 15);
+            this.label31.Size = new System.Drawing.Size(84, 21);
             this.label31.TabIndex = 55;
             this.label31.Text = "CHLN NO :";
             // 
             // lblLastTranscode
             // 
             this.lblLastTranscode.AutoSize = true;
-            this.lblLastTranscode.Location = new System.Drawing.Point(81, 63);
+            this.lblLastTranscode.Location = new System.Drawing.Point(108, 78);
+            this.lblLastTranscode.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblLastTranscode.Name = "lblLastTranscode";
             this.san_form1.Setrequiered(this.lblLastTranscode, false);
             this.san_form1.Setserial(this.lblLastTranscode, 0);
-            this.lblLastTranscode.Size = new System.Drawing.Size(0, 15);
+            this.lblLastTranscode.Size = new System.Drawing.Size(0, 21);
             this.lblLastTranscode.TabIndex = 53;
             // 
             // lblLastCentreCode
             // 
             this.lblLastCentreCode.AutoSize = true;
-            this.lblLastCentreCode.Location = new System.Drawing.Point(81, 41);
+            this.lblLastCentreCode.Location = new System.Drawing.Point(108, 50);
+            this.lblLastCentreCode.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblLastCentreCode.Name = "lblLastCentreCode";
             this.san_form1.Setrequiered(this.lblLastCentreCode, false);
             this.san_form1.Setserial(this.lblLastCentreCode, 0);
-            this.lblLastCentreCode.Size = new System.Drawing.Size(0, 15);
+            this.lblLastCentreCode.Size = new System.Drawing.Size(0, 21);
             this.lblLastCentreCode.TabIndex = 53;
             // 
             // lblLastGrossslip
             // 
             this.lblLastGrossslip.AutoSize = true;
-            this.lblLastGrossslip.Location = new System.Drawing.Point(81, 20);
+            this.lblLastGrossslip.Location = new System.Drawing.Point(108, 25);
+            this.lblLastGrossslip.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblLastGrossslip.Name = "lblLastGrossslip";
             this.san_form1.Setrequiered(this.lblLastGrossslip, false);
             this.san_form1.Setserial(this.lblLastGrossslip, 0);
-            this.lblLastGrossslip.Size = new System.Drawing.Size(0, 15);
+            this.lblLastGrossslip.Size = new System.Drawing.Size(0, 21);
             this.lblLastGrossslip.TabIndex = 53;
             // 
             // label38
             // 
             this.label38.AutoSize = true;
-            this.label38.Location = new System.Drawing.Point(27, 63);
+            this.label38.Location = new System.Drawing.Point(36, 78);
+            this.label38.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label38.Name = "label38";
             this.san_form1.Setrequiered(this.label38, false);
             this.san_form1.Setserial(this.label38, 0);
-            this.label38.Size = new System.Drawing.Size(51, 15);
+            this.label38.Size = new System.Drawing.Size(68, 21);
             this.label38.TabIndex = 53;
             this.label38.Text = "TPT CD :";
             // 
             // label32
             // 
             this.label32.AutoSize = true;
-            this.label32.Location = new System.Drawing.Point(25, 41);
+            this.label32.Location = new System.Drawing.Point(33, 50);
+            this.label32.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label32.Name = "label32";
             this.san_form1.Setrequiered(this.label32, false);
             this.san_form1.Setserial(this.label32, 0);
-            this.label32.Size = new System.Drawing.Size(54, 15);
+            this.label32.Size = new System.Drawing.Size(71, 21);
             this.label32.TabIndex = 53;
             this.label32.Text = "CNT CD :";
             // 
             // label33
             // 
             this.label33.AutoSize = true;
-            this.label33.Location = new System.Drawing.Point(10, 20);
+            this.label33.Location = new System.Drawing.Point(13, 25);
+            this.label33.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label33.Name = "label33";
             this.san_form1.Setrequiered(this.label33, false);
             this.san_form1.Setserial(this.label33, 0);
-            this.label33.Size = new System.Drawing.Size(69, 15);
+            this.label33.Size = new System.Drawing.Size(91, 21);
             this.label33.TabIndex = 53;
             this.label33.Text = "GPASS NO :";
             // 
@@ -1665,11 +1768,12 @@
             // 
             this.PBTB.ImageLocation = "";
             this.PBTB.InitialImage = null;
-            this.PBTB.Location = new System.Drawing.Point(1075, 195);
+            this.PBTB.Location = new System.Drawing.Point(1433, 240);
+            this.PBTB.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PBTB.Name = "PBTB";
             this.san_form1.Setrequiered(this.PBTB, false);
             this.san_form1.Setserial(this.PBTB, 0);
-            this.PBTB.Size = new System.Drawing.Size(167, 106);
+            this.PBTB.Size = new System.Drawing.Size(223, 130);
             this.PBTB.TabIndex = 14;
             this.PBTB.TabStop = false;
             // 
@@ -1677,11 +1781,12 @@
             // 
             this.PBTF.ImageLocation = "";
             this.PBTF.InitialImage = null;
-            this.PBTF.Location = new System.Drawing.Point(898, 194);
+            this.PBTF.Location = new System.Drawing.Point(1197, 239);
+            this.PBTF.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.PBTF.Name = "PBTF";
             this.san_form1.Setrequiered(this.PBTF, false);
             this.san_form1.Setserial(this.PBTF, 0);
-            this.PBTF.Size = new System.Drawing.Size(167, 107);
+            this.PBTF.Size = new System.Drawing.Size(223, 132);
             this.PBTF.TabIndex = 14;
             this.PBTF.TabStop = false;
             // 
@@ -1689,22 +1794,24 @@
             // 
             this.axVLCPlugin22.Enabled = true;
             this.axVLCPlugin22.Location = new System.Drawing.Point(1075, 39);
+            this.axVLCPlugin22.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.axVLCPlugin22.Name = "axVLCPlugin22";
             this.axVLCPlugin22.OcxState = ((System.Windows.Forms.AxHost.State)(resources.GetObject("axVLCPlugin22.OcxState")));
             this.san_form1.Setrequiered(this.axVLCPlugin22, false);
             this.san_form1.Setserial(this.axVLCPlugin22, 0);
-            this.axVLCPlugin22.Size = new System.Drawing.Size(167, 150);
+            this.axVLCPlugin22.Size = new System.Drawing.Size(209, 188);
             this.axVLCPlugin22.TabIndex = 56;
             // 
             // axVLCPlugin21
             // 
             this.axVLCPlugin21.Enabled = true;
             this.axVLCPlugin21.Location = new System.Drawing.Point(898, 39);
+            this.axVLCPlugin21.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.axVLCPlugin21.Name = "axVLCPlugin21";
             this.axVLCPlugin21.OcxState = ((System.Windows.Forms.AxHost.State)(resources.GetObject("axVLCPlugin21.OcxState")));
             this.san_form1.Setrequiered(this.axVLCPlugin21, false);
             this.san_form1.Setserial(this.axVLCPlugin21, 0);
-            this.axVLCPlugin21.Size = new System.Drawing.Size(167, 150);
+            this.axVLCPlugin21.Size = new System.Drawing.Size(209, 188);
             this.axVLCPlugin21.TabIndex = 55;
             // 
             // LblPort
@@ -1713,11 +1820,12 @@
             this.LblPort.BackColor = System.Drawing.Color.Black;
             this.LblPort.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold);
             this.LblPort.ForeColor = System.Drawing.Color.White;
-            this.LblPort.Location = new System.Drawing.Point(470, 0);
+            this.LblPort.Location = new System.Drawing.Point(627, 0);
+            this.LblPort.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LblPort.Name = "LblPort";
             this.san_form1.Setrequiered(this.LblPort, false);
             this.san_form1.Setserial(this.LblPort, 0);
-            this.LblPort.Size = new System.Drawing.Size(58, 19);
+            this.LblPort.Size = new System.Drawing.Size(71, 24);
             this.LblPort.TabIndex = 14;
             this.LblPort.Text = "label39";
             // 
@@ -1748,12 +1856,13 @@
             // 
             // MGrossWeighment
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
-            this.ClientSize = new System.Drawing.Size(863, 577);
+            this.ClientSize = new System.Drawing.Size(1151, 710);
             this.Controls.Add(this.LblPort);
             this.Controls.Add(this.panel2);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "MGrossWeighment";
             this.san_form1.Setrequiered(this, false);
             this.san_form1.Setserial(this, 0);

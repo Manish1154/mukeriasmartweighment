@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <report>
+    <page Lines="30" Purchyies="3">
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="textvalue" PointX="5" PointY="35">
+        <Value>INDIAN SUCROSE LIMITED : MUKERIAN</Value>
+        <Row>1</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="textvalue" PointX="29" PointY="51">
+        <Value>TEMPORARY TOKEN : SEASON 2026-27</Value>
+        <Row>2</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="textvalue" PointX="5" PointY="67">
+        <Value>----------------------------------------</Value>
+        <Row>3</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="textvalue" PointX="5" PointY="83">
+        <Value>TEMP. TOKEN NO. :</Value>
+        <Row>4</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="119" PointY="83">
+        <Value>PTK_NO</Value>
+        <Row>4</Row>
+        <Column>21</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="textvalue" PointX="5" PointY="99">
+        <Value>TOKEN DATE/TIME :</Value>
+        <Row>5</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="107" PointY="99">
+        <Value>PTK_DATE</Value>
+        <Row>5</Row>
+        <Column>19</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="textvalue" PointX="167" PointY="99">
+        <Value> - </Value>
+        <Row>5</Row>
+        <Column>29</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="185" PointY="99">
+        <Value>PTK_PRINT_TIME</Value>
+        <Row>5</Row>
+        <Column>32</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="textvalue" PointX="5" PointY="115">
+        <Value>TOKEN SHIFT/COUNTER :</Value>
+        <Row>6</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="143" PointY="115">
+        <Value>PTK_SHIFT</Value>
+        <Row>6</Row>
+        <Column>25</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="textvalue" PointX="155" PointY="115">
+        <Value> / </Value>
+        <Row>6</Row>
+        <Column>27</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="179" PointY="115">
+        <Value>PTK_BRIDG</Value>
+        <Row>6</Row>
+        <Column>31</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="textvalue" PointX="5" PointY="131">
+        <Value>INDENT NO. :</Value>
+        <Row>7</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="95" PointY="131">
+        <Value>PTK_INDNO</Value>
+        <Row>7</Row>
+        <Column>17</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="textvalue" PointX="5" PointY="147">
+        <Value>VILLAGE :</Value>
+        <Row>8</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="95" PointY="147">
+        <Value>PTK_VILL</Value>
+        <Row>8</Row>
+        <Column>17</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="167" PointY="147">
+        <Value>V_NAME</Value>
+        <Row>8</Row>
+        <Column>24</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="textvalue" PointX="5" PointY="163">
+        <Value>GROWER :</Value>
+        <Row>9</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="95" PointY="163">
+        <Value>PTK_GROWER</Value>
+        <Row>9</Row>
+        <Column>17</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="167" PointY="163">
+        <Value>G_NAME</Value>
+        <Row>9</Row>
+        <Column>24</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="textvalue" PointX="5" PointY="179">
+        <Value>FATHER NAME :</Value>
+        <Row>10</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="95" PointY="179">
+        <Value>G_FATHER</Value>
+        <Row>10</Row>
+        <Column>17</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="textvalue" PointX="5" PointY="195">
+        <Value>VARIETY :</Value>
+        <Row>11</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="95" PointY="195">
+        <Value>PTK_VAR</Value>
+        <Row>11</Row>
+        <Column>17</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="137" PointY="195">
+        <Value>VR_NAME</Value>
+        <Row>11</Row>
+        <Column>24</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="textvalue" PointX="5" PointY="211">
+        <Value>MODE :</Value>
+        <Row>12</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="95" PointY="211">
+        <Value>MD_NAME</Value>
+        <Row>12</Row>
+        <Column>17</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="textvalue" PointX="5" PointY="227">
+        <Value>METAL TOKEN NO. :</Value>
+        <Row>13</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="119" PointY="227">
+        <Value>PTK_MANUAL_TK_NO</Value>
+        <Row>13</Row>
+        <Column>21</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="textvalue" PointX="5" PointY="243">
+        <Value>YARD LINE NO. :</Value>
+        <Row>14</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="119" PointY="243">
+        <Value>PTK_YARD_LINE</Value>
+        <Row>14</Row>
+        <Column>21</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="5" PointY="259">
+        <Value>PTK_REPRINT</Value>
+        <Row>15</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="textvalue" PointX="5" PointY="275">
+        <Value>----------------------------------------</Value>
+        <Row>16</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="textvalue" PointX="5" PointY="291">
+        <Value>OPERATOR :</Value>
+        <Row>17</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="95" PointY="291">
+        <Value>PTK_OPR_NAME</Value>
+        <Row>17</Row>
+        <Column>17</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="textvalue" PointX="5" PointY="355">
+        <Value>SIGNATURE</Value>
+        <Row>21</Row>
+        <Column>1</Column>
+      </ViewElement>
+    </page>
+  </report>
+</root>

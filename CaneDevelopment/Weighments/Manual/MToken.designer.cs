@@ -188,7 +188,7 @@
             this.txtChallanNo.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtChallanNo.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtChallanNo.Location = new System.Drawing.Point(108, 35);
-            this.txtChallanNo.MaxLength = 10;
+            this.txtChallanNo.MaxLength = 13;
             this.txtChallanNo.Name = "txtChallanNo";
             this.san_form1.Setrequiered(this.txtChallanNo, false);
             this.san_form1.Setserial(this.txtChallanNo, 0);

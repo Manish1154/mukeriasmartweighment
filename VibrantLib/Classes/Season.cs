@@ -228,14 +228,25 @@ namespace VibrantLib.Classes
             return oracle.OracleDb.get_Table("Select * from Season", Constr.constr);
         }
 
-        public bool UpDateShiftStartTimeORShiftHour(DateTime S_CheDateTime, DateTime S_SEASONSTARTDATE, String S_SEASON, String Joona_percent,string PStndValUpdate)
+        public bool UpDateShiftStartTimeORShiftHour(DateTime S_CheDateTime, DateTime S_SEASONSTARTDATE, String S_SEASON, String Joona_percent, string PStndValUpdate, decimal purchyFee)
         {
-            bool s = false;
-            if (oracle.OracleDb.ExecuteNonQuery("Update Season set S_CheDateTime='" + S_CheDateTime.ToString("yyyy/MM/dd HH:mm") + "',S_SEASONSTARTDATE='" + S_SEASONSTARTDATE.ToString("yyyy/MM/dd") + "',S_SEASON='" + S_SEASON + "',Joona_percent='" + Joona_percent + "',PStndValUpdate='"+PStndValUpdate+"' ", Constr.constr) > 0)
+            using (SqlConnection connection = new SqlConnection(Constr.constr))
+            using (SqlCommand command = new SqlCommand(@"Update Season set S_CheDateTime=@ShiftStart,
+                S_SEASONSTARTDATE=@SeasonStart, S_SEASON=@Season, Joona_percent=@Joona,
+                PStndValUpdate=@StandardValueUpdate, PurchyFee=@PurchyFee", connection))
             {
-                s = true;
+                command.Parameters.AddWithValue("@ShiftStart", S_CheDateTime.ToString("yyyy/MM/dd HH:mm"));
+                command.Parameters.AddWithValue("@SeasonStart", S_SEASONSTARTDATE.ToString("yyyy/MM/dd"));
+                command.Parameters.AddWithValue("@Season", S_SEASON);
+                command.Parameters.AddWithValue("@Joona", Joona_percent);
+                command.Parameters.AddWithValue("@StandardValueUpdate", PStndValUpdate);
+                SqlParameter fee = command.Parameters.Add("@PurchyFee", SqlDbType.Decimal);
+                fee.Precision = 5;
+                fee.Scale = 2;
+                fee.Value = purchyFee;
+                connection.Open();
+                return command.ExecuteNonQuery() > 0;
             }
-            return s;
         }
 
         public bool SetTokenInfo(string SetTokenNo, string SetTokenValidDay, string SetCartTokenNo, string SetCartCode, string TokValidityOnOff)

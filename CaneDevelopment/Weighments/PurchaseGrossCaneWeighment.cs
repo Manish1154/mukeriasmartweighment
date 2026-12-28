@@ -18,6 +18,12 @@ using System.Collections.Generic;
 using AlarmCSharpDemo;
 using CaneDevelopment.Weighments;
 using System.Linq;
+using System.Globalization;
+using System.Data.SqlClient;
+using System.Net.Http;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
+using AIEvidence = CaneDevelopment.Weighments.VibAPI.AIEvidence;
 
 namespace CaneDevelopment.Weighment
 {
@@ -52,6 +58,9 @@ namespace CaneDevelopment.Weighment
         string btn = "0";
         public string s = "";
         int CountSWt = 0; string PWt = "0";
+        string rawGrossWeight = "";
+        decimal? grossDeductionPercent;
+        DateTime preTokenDateTime;
         string FImagName = " ", BImagName = " ";
         string Grow = "";
         string MaxWt = "0.00"; string MinWt = "0.00", Max_To_Max = "0.00";
@@ -86,78 +95,61 @@ namespace CaneDevelopment.Weighment
 
         #region Camera Code
         AlarmDemo anpr = new AlarmDemo();
-        List<string> Clist = new List<string>();
-        private Int32 m_lRealHandle1 = -1;
-        private Int32 m_lRealHandle2 = -1;
-        private uint iLastErr = 0;
-        private void RealPlayWnd_DoubleClick(object sender, EventArgs e)
+        private VlcCamera.Connection frontCamera;
+        private VlcCamera.Connection backCamera;
+
+        private void axVLCPlugin21_StreamStopped()
         {
-            PictureBox p = (PictureBox)sender;
-            //  MessageBox.Show(p.Tag.ToString());
-            CameraPopup pop = new CameraPopup(p.Tag.ToString());
-            pop.ShowDialog();
+            if (CameraMode == 0)
+                return;
+            if (CameraMode == 1 || CameraMode == 3)
+            {
+                axVLCPlugin21.Visible = false;
+                Panl1.Visible = false;
+                lblError.ForeColor = Color.Red;
+                lblError.Text = "CAMERA NOT WORKING";
+            }
         }
 
-        void PlayCamera1(string AnprUser)
+        private void axVLCPlugin21_StreamStarted()
         {
+            axVLCPlugin21.Visible = true;
+        }
 
-            CHCNetSDK.NET_DVR_PREVIEWINFO lpPreviewInfo = new CHCNetSDK.NET_DVR_PREVIEWINFO();
-            lpPreviewInfo.hPlayWnd = RealPlayWnd1.Handle;//Ô¤ÀÀ´°¿Ú
-            lpPreviewInfo.lChannel = 1;//Ô¤teÀÀµÄÉè±¸Í¨µÀ
-            lpPreviewInfo.dwStreamType = 0;//ÂëÁ÷ÀàÐÍ£º0-Ö÷ÂëÁ÷£¬1-×ÓÂëÁ÷£¬2-ÂëÁ÷3£¬3-ÂëÁ÷4£¬ÒÔ´ËÀàÍÆ
-            lpPreviewInfo.dwLinkMode = 0;//Á¬½Ó·½Ê½£º0- TCP·½Ê½£¬1- UDP·½Ê½£¬2- ¶à²¥·½Ê½£¬3- RTP·½Ê½£¬4-RTP/RTSP£¬5-RSTP/HTTP 
-            lpPreviewInfo.bBlocked = true; //0- ·Ç×èÈûÈ¡Á÷£¬1- ×èÈûÈ¡Á÷
-            lpPreviewInfo.dwDisplayBufNum = 1; //²¥·Å¿â²¥·Å»º³åÇø×î´ó»º³åÖ¡Êý
-            lpPreviewInfo.byProtoType = 0;
-            lpPreviewInfo.byPreviewMode = 0;
-            //if (RealData1 == null)
-            //{
-            //    RealData1 = new CHCNetSDK.REALDATACALLBACK(RealDataCallBack);//Ô¤ÀÀÊµÊ±Á÷»Øµ÷º¯Êý
-            //}
-            IntPtr pUser = new IntPtr();//ÓÃ»§Êý¾Ý           
-            m_lRealHandle1 = CHCNetSDK.NET_DVR_RealPlay_V40(Convert.ToInt32(AnprUser), ref lpPreviewInfo, null, pUser);
-            if (m_lRealHandle1 < 0)
-            {
-                iLastErr = CHCNetSDK.NET_DVR_GetLastError();
-                string str = "NET_DVR_RealPlay_V40 failed, error code= " + iLastErr; //Ô¤ÀÀÊ§°Ü£¬Êä³ö´íÎóºÅ
-                MessageBox.Show(str);
+        private void axVLCPlugin22_StreamStopped()
+        {
+            if (CameraMode == 0)
                 return;
-            }
-            else
+            if (CameraMode == 2 || CameraMode == 3)
             {
-                //Ô¤ÀÀ³É¹¦
-                // btnPreview.Text = "Stop Live View";
+                axVLCPlugin22.Visible = false;
+                Panl1.Visible = false;
+                lblError.ForeColor = Color.Red;
+                lblError.Text = "CAMERA NOT WORKING";
             }
         }
-        void PlayCamera2(string AnprUser)
+
+        private void axVLCPlugin22_StreamStarted()
         {
-            CHCNetSDK.NET_DVR_PREVIEWINFO lpPreviewInfo = new CHCNetSDK.NET_DVR_PREVIEWINFO();
-            lpPreviewInfo.hPlayWnd = RealPlayWnd2.Handle;//Ô¤ÀÀ´°¿Ú
-            lpPreviewInfo.lChannel = 1;//Ô¤teÀÀµÄÉè±¸Í¨µÀ
-            lpPreviewInfo.dwStreamType = 0;//ÂëÁ÷ÀàÐÍ£º0-Ö÷ÂëÁ÷£¬1-×ÓÂëÁ÷£¬2-ÂëÁ÷3£¬3-ÂëÁ÷4£¬ÒÔ´ËÀàÍÆ
-            lpPreviewInfo.dwLinkMode = 0;//Á¬½Ó·½Ê½£º0- TCP·½Ê½£¬1- UDP·½Ê½£¬2- ¶à²¥·½Ê½£¬3- RTP·½Ê½£¬4-RTP/RTSP£¬5-RSTP/HTTP 
-            lpPreviewInfo.bBlocked = true; //0- ·Ç×èÈûÈ¡Á÷£¬1- ×èÈûÈ¡Á÷
-            lpPreviewInfo.dwDisplayBufNum = 1; //²¥·Å¿â²¥·Å»º³åÇø×î´ó»º³åÖ¡Êý
-            lpPreviewInfo.byProtoType = 0;
-            lpPreviewInfo.byPreviewMode = 0;
-            //if (RealData1 == null)
-            //{
-            //    RealData1 = new CHCNetSDK.REALDATACALLBACK(RealDataCallBack);//Ô¤ÀÀÊµÊ±Á÷»Øµ÷º¯Êý
-            //}
-            IntPtr pUser = new IntPtr();//ÓÃ»§Êý¾Ý           
-            m_lRealHandle2 = CHCNetSDK.NET_DVR_RealPlay_V40(Convert.ToInt32(AnprUser), ref lpPreviewInfo, null, pUser);
-            if (m_lRealHandle2 < 0)
-            {
-                iLastErr = CHCNetSDK.NET_DVR_GetLastError();
-                string str = "NET_DVR_RealPlay_V40 failed, error code= " + iLastErr; //Ô¤ÀÀÊ§°Ü£¬Êä³ö´íÎóºÅ
-                MessageBox.Show(str);
-                return;
-            }
-            else
-            {
-                //Ô¤ÀÀ³É¹¦
-                // btnPreview.Text = "Stop Live View";
-            }
+            axVLCPlugin22.Visible = true;
+        }
+
+        private void cameraStatusTimer_Tick(object sender, EventArgs e)
+        {
+            if (frontCamera != null)
+                frontCamera.Update();
+            if (backCamera != null)
+                backCamera.Update();
+        }
+
+        private void ResizeVLC()
+        {
+            axVLCPlugin21.Size = new Size(285, 260);
+            axVLCPlugin22.Size = new Size(285, 260);
+            axVLCPlugin21.Location = new Point(700, 35);
+            axVLCPlugin22.Location = new Point(995, 36);
+            PBTF.Location = new Point(812, 300);
+            PBTB.Location = new Point(996, 300);
         }
         #endregion
 
@@ -226,38 +218,21 @@ namespace CaneDevelopment.Weighment
                     this.BeginInvoke(new MethodInvoker(Close));
                     return;
                 }
-                RealPlayWnd1.Visible = false;
-                RealPlayWnd2.Visible = false;
+                axVLCPlugin21.Visible = false;
+                axVLCPlugin22.Visible = false;
                 string CMode = GWControl.KANTA_CAMERA_MODE.ToString();
                 int.TryParse(CMode, out CameraMode);
-                string AnprUser = "";
                 if (CameraMode == 1 || CameraMode == 3)
                 {
-                    string userid = GWControl.KANTA_CameraI_User.ToString();
-                    string password = GWControl.KANTA_CameraI_Pass.ToString();
-                    string ip = GWControl.KANTA_CameraI_IP.ToString();
-                    string K_PORT = "8000";
-                    RealPlayWnd1.Visible = true;
-                    // GB1.Text = K_KANTA_NAME.ToUpper();
-                    AnprUser = anpr.btnLogin_Click(ip, K_PORT, userid, password);
-                    if (AnprUser.Trim().Length > 0) PlayCamera1(AnprUser);
-                    RealPlayWnd1.Tag = ip + "~" + K_PORT + "~" + userid + "~" + password;
-                    RealPlayWnd1.DoubleClick += new EventHandler(RealPlayWnd_DoubleClick);
-                    if (AnprUser.Trim().Length > 0) Clist.Add(AnprUser);
+                    frontCamera = new VlcCamera.Connection(axVLCPlugin21, lblFrontCameraStatus, "FRONT",
+                        GWControl.VLCFRONT, GWControl.KANTA_CameraI_User, GWControl.KANTA_CameraI_Pass, GWControl.KANTA_CameraI_IP);
+                    frontCamera.Update();
                 }
                 if (CameraMode == 2 || CameraMode == 3)
                 {
-                    string userid = GWControl.KANTA_CameraII_User.ToString();
-                    string password = GWControl.KANTA_CameraII_Pass.ToString();
-                    string ip = GWControl.KANTA_CameraII_IP.ToString();
-                    string K_PORT = "8000";
-                    RealPlayWnd2.Visible = true;
-                    // GB1.Text = K_KANTA_NAME.ToUpper();
-                    AnprUser = anpr.btnLogin_Click(ip, K_PORT, userid, password);
-                    if (AnprUser.Trim().Length > 0) PlayCamera2(AnprUser);
-                    RealPlayWnd2.Tag = ip + "~" + K_PORT + "~" + userid + "~" + password;
-                    RealPlayWnd2.DoubleClick += new EventHandler(RealPlayWnd_DoubleClick);
-                    if (AnprUser.Trim().Length > 0) Clist.Add(AnprUser);
+                    backCamera = new VlcCamera.Connection(axVLCPlugin22, lblBackCameraStatus, "BACK",
+                        GWControl.VLCBACK, GWControl.KANTA_CameraII_User, GWControl.KANTA_CameraII_Pass, GWControl.KANTA_CameraII_IP);
+                    backCamera.Update();
                 }
             }
             else
@@ -355,8 +330,27 @@ namespace CaneDevelopment.Weighment
 
             if (CameraMode > 0)
             {
+                if (GWControl.FACTORY_CODE == 51)
+                {
+                    ResizeVLC();
+                }
                 Thread.Sleep(200);
-
+                cameraStatusTimer.Start();
+                cameraStatusTimer_Tick(this, EventArgs.Empty);
+                if (frontCamera != null)
+                {
+                    if (!frontCamera.IsPlaying)
+                        axVLCPlugin21_StreamStopped();
+                    else
+                        axVLCPlugin21_StreamStarted();
+                }
+                if (backCamera != null)
+                {
+                    if (!backCamera.IsPlaying)
+                        axVLCPlugin22_StreamStopped();
+                    else
+                        axVLCPlugin22_StreamStarted();
+                }
             }
             txtCutwt.Visible = false;
         }
@@ -573,7 +567,19 @@ namespace CaneDevelopment.Weighment
                                 IsAuditLog = false;
                             }
                         }
-                        txtGrossWt.Text = TempS;
+                        rawGrossWeight = TempS;
+                        if (preTokenDateTime >= DateTime.ParseExact("2026-12-09 08:01:00",
+                                                                            "yyyy-MM-dd HH:mm:ss",
+                                                                                             CultureInfo.InvariantCulture))
+                        {
+                            txtGrossWt.Text = grossDeductionPercent.HasValue
+                                ? CalculateGrossWeight(TempS, grossDeductionPercent.Value)
+                                : TempS;
+                        }
+                        else
+                        {
+                            txtGrossWt.Text = TempS;
+                        }
                         lblGrossWT.ForeColor = Color.Green;
                         //min weight
                         if (Convert.ToInt32(TempS) < GWControl.SMART_MIN_WEIGHT)
@@ -733,6 +739,26 @@ namespace CaneDevelopment.Weighment
                         }
                         if (CountSWt > 31 && CardNo != null && CardNo != "")
                         {
+                            
+                            rawGrossWeight = TempS;
+                            if (preTokenDateTime >= DateTime.ParseExact("2026-12-09 08:01:00",
+                                                                             "yyyy-MM-dd HH:mm:ss",
+                                                                                              CultureInfo.InvariantCulture))
+                            {
+                                txtGrossWt.Text = grossDeductionPercent.HasValue
+                                    ? CalculateGrossWeight(TempS, grossDeductionPercent.Value)
+                                    : TempS;
+                            }
+                            else
+                            {
+                                txtGrossWt.Text = TempS;
+                            }
+                            if (Convert.ToDecimal(txtGrossWt.Text) <= 0)
+                            {
+                                lblError.ForeColor = Color.Red;
+                                lblError.Text = "GROSS WEIGHT AFTER DEDUCTION MUST BE GREATER THAN ZERO";
+                                return;
+                            }
                             ///sound lavel => if weight will change then it will 0 and go inside the if 
                             ///otherwise bypass this if block
                             ///
@@ -848,6 +874,16 @@ namespace CaneDevelopment.Weighment
 
                                 if (IsProceedPress)
                                 {
+
+                                    if (GWControl.KANTA_AI_IMPLEMENT == 1 && GWControl.PURCHSE_GROSS_AI_IMPLEMENT == 1
+                                        && GWControl.CheckAbnormalStatus("1", txtTokenNo.Text.Trim(), "61"))
+                                    {
+                                        lblError.ForeColor = Color.Red;
+                                        lblError.Text = "ALREADY TAG WITH REASON(61) \"AI GROSS DOUBT-PURCHASE\"";
+                                        timer1.Interval = 2000;
+                                        soundlavel = 0;
+                                        return;
+                                    }
 
                                     bool checkConsicutive = true;
                                     if (Convert.ToDecimal(MaxWt) == (Convert.ToDecimal(txtGrossWt.Text) / 100))
@@ -1094,13 +1130,13 @@ namespace CaneDevelopment.Weighment
                                         //timer1.Interval = 1000;
                                         //soundlavel = 0;
                                         //return;
-                                        s = txtGrossWt.Text;
+                                        s = rawGrossWeight;
                                     }
                                     double currentwt = Convert.ToDouble(TempS);
-                                    if (Convert.ToDouble(txtGrossWt.Text) != currentwt)
+                                    if (Convert.ToDouble(rawGrossWeight) != currentwt)
                                     {
                                         lblError.ForeColor = Color.Red;
-                                        lblError.Text = "Weight Not Match(" + txtGrossWt.Text + " Current " + currentwt + ")";
+                                        lblError.Text = "Weight Not Match(" + rawGrossWeight + " Current " + currentwt + ")";
                                         timer1.Interval = 1000;
                                         soundlavel = 0;
                                         return;
@@ -1116,9 +1152,9 @@ namespace CaneDevelopment.Weighment
                                     //timer1.Interval = 1000;
                                     //soundlavel = 0;
                                     //return;
-                                    s = txtGrossWt.Text;
+                                    s = rawGrossWeight;
                                 }
-                                double b = Convert.ToDouble(txtGrossWt.Text) - Convert.ToDouble(s);
+                                double b = Convert.ToDouble(rawGrossWeight) - Convert.ToDouble(s);
                                 b = Math.Abs(b);
                                 if (!GreenBtnPrassed && b <= 5)
                                 {
@@ -1181,7 +1217,8 @@ namespace CaneDevelopment.Weighment
         }
         private void btnProceed_Click(object sender, EventArgs e)
         {
-        RetryInsert:
+            Retry = 0;
+            RetryInsert:
             try
             {
                 // lblError.Text = "Proceed Click";
@@ -1718,68 +1755,142 @@ namespace CaneDevelopment.Weighment
 
                         #endregion
 
-                        #region Image Save
-                        FImagName = " "; BImagName = " ";
-                        string WriteStr = txtIndent.Text + "/" + twt.ToString("0");
-                        if (Retry == 0)
+                        #region AIWORK
+                        if (GWControl.KANTA_AI_IMPLEMENT == 1 && GWControl.PURCHSE_GROSS_AI_IMPLEMENT == 1)
                         {
-                            if (CameraMode == 1 || CameraMode == 3)
+                            string tokenNo = txtTokenNo.Text.Trim();
+                            if (GWControl.CheckAbnormalStatus("1", tokenNo, "61"))
                             {
-
-                                FImagName = txtIndent.Text + "-" + dtpDate.Value.ToString("yyyyMMdd_HHmmss") + "GF.bmp";
-                                string msgerror = "";
-                                anpr.SaveToPicturesHikvision(m_lRealHandle1, FImagName, out msgerror, WriteStr);
-                                if (msgerror.Length == 0)
+                                StopAIWeighment("ALREADY TAG WITH REASON(61) \"AI GROSS DOUBT-PURCHASE\"", null);
+                                return;
+                            }
+                            if (CameraMode < 1 || CameraMode > 3)
+                            {
+                                StopAIWeighment("AI requires a configured front or back camera.", "contact to IT to repair camera.wav");
+                                return;
+                            }
+                            if (!GWControl.CheckAbnormalAllow("1", tokenNo, "61"))
+                            {
+                                string imageTime = DateTime.Now.ToString("yyyyMMdd_HHmmss_fff");
+                                string frontName = "";
+                                string backName = "";
+                                string message;
+                                if (CameraMode == 1 || CameraMode == 3)
                                 {
-                                    msgerror = "";
-                                    if (!cmd.CopyImageToServer(FImagName, out msgerror))
+                                    frontName = "AI_" + GWControl.KANTA_COUNTERNO + "_" + imageTime + "_F.bmp";
+                                    if (!VlcCamera.Capture(axVLCPlugin21, frontName, "front", out message))
                                     {
-                                        Retry = 0;
-                                        lblError.ForeColor = Color.Red;
-                                        lblError.Text = msgerror + " IMAGE NOT COPY";
+                                        StopAIWeighment(message + " AI IMAGE FRONT NOT SAVED", "contact to IT to repair camera.wav");
                                         return;
                                     }
-                                    if (msgerror.Trim().Length > 0)
-                                    {
-                                        lblError.ForeColor = Color.Red;
-                                        lblError.Text = msgerror + " IMAGE NOT COPY";
-                                    }
+                                    if (!string.IsNullOrWhiteSpace(message))
+                                        MessageBox.Show(message + " IMAGE NOT COPIED TO SERVER");
                                 }
-                                else
+                                if (CameraMode == 2 || CameraMode == 3)
                                 {
-                                    lblError.ForeColor = Color.Red;
-                                    lblError.Text = msgerror + " IMAGE NOT SAVED";
+                                    backName = "AI_" + GWControl.KANTA_COUNTERNO + "_" + imageTime + "_B.bmp";
+                                    if (!VlcCamera.Capture(axVLCPlugin22, backName, "back", out message))
+                                    {
+                                        StopAIWeighment(message + " AI IMAGE BACK NOT SAVED", "contact to IT to repair camera.wav");
+                                        return;
+                                    }
+                                    if (!string.IsNullOrWhiteSpace(message))
+                                        MessageBox.Show(message + " IMAGE NOT COPIED TO SERVER");
                                 }
 
+                                string frontPath = frontName.Length == 0 ? "" : Path.Combine(GWControl.IMAGE_FOLDER_PATH, frontName);
+                                string backPath = backName.Length == 0 ? "" : Path.Combine(GWControl.IMAGE_FOLDER_PATH, backName);
+                                lblError.ForeColor = Color.Red;
+                                lblError.Text = "AI WORK PROGRESS";
+                                lblError.Refresh();
+                                if ((frontName.Length > 0 && !AIEvidence.WaitForImageReady(frontPath))
+                                    || (backName.Length > 0 && !AIEvidence.WaitForImageReady(backPath)))
+                                {
+                                    StopAIWeighment("AI IMAGE NOT READY", "contact to IT to repair camera.wav");
+                                    return;
+                                }
+
+                                AIResult result;
+                                try
+                                {
+                                    VibAPI api = VibAPI.ForCounter(GWControl.KANTA_COUNTERNO);
+                                    result = Task.Run(() => api.CallAI("GROSS", frontPath, backPath, "", "")).GetAwaiter().GetResult();
+                                }
+                                catch (Exception ex) when (ex is HttpRequestException || ex is TaskCanceledException
+                                    || ex is IOException || ex is UnauthorizedAccessException || ex is InvalidOperationException
+                                    || ex is ArgumentException || ex is FormatException || ex is NotSupportedException
+                                    || ex is JsonException || ex is SqlException)
+                                {
+                                    result = new AIResult { ISSafe = false, Remark = "Exception: " + ex.Message };
+                                }
+                                if (!result.ISSafe)
+                                {
+                                    string remark = string.IsNullOrWhiteSpace(result.Remark) ? "Remark NOT FOUND" : result.Remark;
+                                    if (remark.Length > 50)
+                                        remark = remark.Substring(0, 50);
+                                    remark = remark.Replace("'", "");
+                                    int inserted = GWControl.InsertAbnormal("1", tokenNo, "0", txtModeOfSupp.Text.Trim(),
+                                        "0", txtCounterNo.Text, "2", "61", "0", "0", remark);
+                                    if (inserted == 1)
+                                    {
+                                        try
+                                        {
+                                            string response = result.JsonResult;
+                                            if (response != null && response.Length > 3000)
+                                                response = response.Substring(0, 3000);
+                                            AIEvidence.SaveAbnormalDetails(tokenNo, "61", frontName, backName, response);
+                                            if ((!string.IsNullOrWhiteSpace(result.ANNOTATED_FRONT_IMAGE) && !AIEvidence.WaitForImageReady(result.ANNOTATED_FRONT_IMAGE))
+                                                || (!string.IsNullOrWhiteSpace(result.ANNOTATED_BACK_IMAGE) && !AIEvidence.WaitForImageReady(result.ANNOTATED_BACK_IMAGE)))
+                                                throw new IOException("AI annotated image is not ready.");
+                                            frontName = AIEvidence.SaveAnnotatedImage(result.ANNOTATED_FRONT_IMAGE, frontName, imageTime, "F");
+                                            backName = AIEvidence.SaveAnnotatedImage(result.ANNOTATED_BACK_IMAGE, backName, imageTime, "B");
+                                            AIEvidence.SaveBackup(frontName);
+                                            AIEvidence.SaveBackup(backName);
+                                            AIEvidence.SaveAbnormalDetails(tokenNo, "61", frontName, backName, response);
+                                        }
+                                        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException
+                                            || ex is SqlException || ex is InvalidOperationException || ex is ArgumentException)
+                                        {
+                                            StopAIWeighment("AI abnormal recorded, but evidence could not be saved: " + ex.Message, null);
+                                            return;
+                                        }
+                                    }
+                                    StopAIWeighment(inserted == 0
+                                        ? "AI rejected the transaction, but the abnormal record could not be saved."
+                                        : "TRANSACTION IS NOT SAFE BY AI", null);
+                                    return;
+                                }
+                            }
+                        }
+                        #endregion
+
+                        #region Image Save
+                        if (Retry == 0)
+                        {
+                            FImagName = " "; BImagName = " ";
+                            string imageTime = DateTime.Now.ToString("yyyyMMdd_HHmmss_fff");
+                            string imageError;
+                            if (CameraMode == 1 || CameraMode == 3)
+                            {
+                                FImagName = "WB_" + GWControl.KANTA_COUNTERNO + "_" + txtIndent.Text + "-" + imageTime + "GF.bmp";
+                                if (!VlcCamera.Capture(axVLCPlugin21, FImagName, "front", out imageError))
+                                {
+                                    CameraCaptureFailed("Front image not saved or copied to server: " + imageError);
+                                    return;
+                                }
+                                if (!string.IsNullOrWhiteSpace(imageError))
+                                    MessageBox.Show(imageError + " IMAGE NOT COPIED TO SERVER");
                             }
                             if (CameraMode == 2 || CameraMode == 3)
                             {
-
-                                BImagName = txtIndent.Text + "-" + dtpDate.Value.ToString("yyyyMMdd_HHmmss") + "GB.bmp";
-                                string msgerror = "";
-                                anpr.SaveToPicturesHikvision(m_lRealHandle2, BImagName, out msgerror, WriteStr);
-                                if (msgerror.Length == 0)
+                                BImagName = "WB_" + GWControl.KANTA_COUNTERNO + "_" + txtIndent.Text + "-" + imageTime + "GB.bmp";
+                                if (!VlcCamera.Capture(axVLCPlugin22, BImagName, "back", out imageError))
                                 {
-                                    msgerror = "";
-                                    if (!cmd.CopyImageToServer(BImagName, out msgerror))
-                                    {
-                                        Retry = 0;
-                                        lblError.ForeColor = Color.Red;
-                                        lblError.Text = msgerror + " IMAGE NOT COPPIED TO SERVER";
-                                        return;
-                                    }
-                                    if (msgerror.Trim().Length > 0)
-                                    {
-                                        lblError.ForeColor = Color.Red;
-                                        lblError.Text = msgerror + " IMAGE NOT COPPIED TO SERVER";
-                                    }
+                                    CameraCaptureFailed("Back image not saved or copied to server: " + imageError);
+                                    return;
                                 }
-                                else
-                                {
-                                    lblError.ForeColor = Color.Red;
-                                    lblError.Text = msgerror + " IMAGE NOT SAVED";
-                                }
-
+                                if (!string.IsNullOrWhiteSpace(imageError))
+                                    MessageBox.Show(imageError + " IMAGE NOT COPIED TO SERVER");
                             }
                         }
                         #endregion
@@ -1839,7 +1950,26 @@ namespace CaneDevelopment.Weighment
                             return;
                         }
 
-                        string Result = Gross.InsertGross(txtIndent.Text, txtShift.Text, txtCounterNo.Text, dtpDate.Value, GRTIME, txtTokenNo.Text, txtVillCode.Text, txtGrowerCode.Text, GWeight.ToString(), FImagName, BImagName, IsSeqAllow.ToString(), ModeGroup, Constr.currentuser, _CardNo, "0", "0", " ", "0", 0, "0", "0", "0", " ");
+                        decimal actualGrossWeightKg;
+                        decimal netGrossWeightKg;
+                        if (!decimal.TryParse(rawGrossWeight, NumberStyles.Number, CultureInfo.InvariantCulture, out actualGrossWeightKg)
+                            || !decimal.TryParse(txtGrossWt.Text, NumberStyles.Number, CultureInfo.InvariantCulture, out netGrossWeightKg))
+                        {
+                            lblError.ForeColor = Color.Red;
+                            lblError.Text = "INVALID ACTUAL OR NET GROSS WEIGHT";
+                            return;
+                        }
+
+                        decimal deductionKg = actualGrossWeightKg - netGrossWeightKg;
+                        if (deductionKg < 0)
+                        {
+                            lblError.ForeColor = Color.Red;
+                            lblError.Text = "NET GROSS WEIGHT CANNOT EXCEED ACTUAL GROSS WEIGHT";
+                            return;
+                        }
+
+                        decimal actualGrossWeightQuintals = actualGrossWeightKg / 100m;
+                        string Result = Gross.InsertGross(txtIndent.Text, txtShift.Text, txtCounterNo.Text, dtpDate.Value, GRTIME, txtTokenNo.Text, txtVillCode.Text, txtGrowerCode.Text, GWeight.ToString(), FImagName, BImagName, IsSeqAllow.ToString(), ModeGroup, Constr.currentuser, _CardNo, "0", "0", " ", "0", 0, "0", "0", "0", " ", actualGrossWeightQuintals, grossDeductionPercent.Value, deductionKg);
                         if (Result.Length > 0)
                         {
                             int temp;
@@ -1954,6 +2084,11 @@ namespace CaneDevelopment.Weighment
                         }
                     }
                 }
+                else if (grossDeductionPercent.HasValue && rawGrossWeight.Length > 0)
+                {
+                    lblError.ForeColor = Color.Red;
+                    lblError.Text = "GROSS WEIGHT AFTER DEDUCTION MUST BE GREATER THAN ZERO";
+                }
             }
             catch (Exception ex)
             {
@@ -1980,38 +2115,79 @@ namespace CaneDevelopment.Weighment
         }
 
 
+        private string AIAlertMessage(string message, string fileName)
+        {
+            if (string.IsNullOrEmpty(fileName))
+                return message;
+            string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "WAV", fileName);
+            if (File.Exists(path))
+                speaker.Speak(path);
+            else
+                message += " (Audio missing: WAV\\" + fileName + ")";
+            return message;
+        }
+
+        private void StopAIWeighment(string message, string soundFile)
+        {
+            IsProceedPress = false;
+            _PButtonClick = 0;
+            DongaUpdate();
+            CameraCaptureFailed(AIAlertMessage(message, soundFile));
+        }
+
+        private void CameraCaptureFailed(string message)
+        {
+            lblError.ForeColor = Color.Red;
+            lblError.Text = message + " Gross weighing stopped.";
+            if (timer2.Enabled)
+                timer2.Stop();
+            GreenBtnPrassed = false;
+            card = true;
+            soundlavel = 0;
+            Retry = 0;
+            timer1.Interval = 1000 * 2;
+            timer1willstart = 1;
+            MessageBox.Show(lblError.Text);
+            timer1.Start();
+        }
+
         public void insertAbnormalImage(string AW_type, string aw_doc_no, string AwWb, string aw_reason)
         {
             string AW_IMG1 = "";
             string AW_IMG2 = "";
+            string imageTime = DateTime.Now.ToString("yyyyMMdd_HHmmss_fff");
             if (CameraMode == 1 || CameraMode == 3)
             {
-                AW_IMG1 = txtIndent.Text + "-" + dtpDate.Value.ToString("yyyyMMdd_HHmmss") + "_" + aw_reason + "_AWF.bmp";
+                AW_IMG1 = txtIndent.Text + "-" + imageTime + "_" + aw_reason + "_AWF.bmp";
                 string msgerror = "";
-                anpr.SaveToPicturesHikvision(m_lRealHandle1, AW_IMG1, out msgerror, "");
-                if (msgerror.Length == 0)
+                if (VlcCamera.Capture(axVLCPlugin21, AW_IMG1, "front", out msgerror))
                 {
                     GWControl.UpdateAbnormalImage(AW_type, aw_doc_no, AwWb, aw_reason, "AW_IMG1", AW_IMG1);
+                    if (!string.IsNullOrWhiteSpace(msgerror))
+                        MessageBox.Show(msgerror + " IMAGE NOT COPIED TO SERVER");
                 }
                 else
                 {
                     lblError.ForeColor = Color.Red;
-                    lblError.Text = msgerror + " IMAGE NOT SAVED";
+                    lblError.Text = "Front abnormal image not saved or copied to server: " + msgerror;
+                    MessageBox.Show(lblError.Text);
                 }
             }
             if (CameraMode == 2 || CameraMode == 3)
             {
-                AW_IMG2 = txtIndent.Text + "-" + dtpDate.Value.ToString("yyyyMMdd_HHmmss") + "_" + aw_reason + "_AWB.bmp";
+                AW_IMG2 = txtIndent.Text + "-" + imageTime + "_" + aw_reason + "_AWB.bmp";
                 string msgerror = "";
-                anpr.SaveToPicturesHikvision(m_lRealHandle2, AW_IMG2, out msgerror, "");
-                if (msgerror.Length == 0)
+                if (VlcCamera.Capture(axVLCPlugin22, AW_IMG2, "back", out msgerror))
                 {
                     GWControl.UpdateAbnormalImage(AW_type, aw_doc_no, AwWb, aw_reason, "AW_IMG2", AW_IMG2);
+                    if (!string.IsNullOrWhiteSpace(msgerror))
+                        MessageBox.Show(msgerror + " IMAGE NOT COPIED TO SERVER");
                 }
                 else
                 {
                     lblError.ForeColor = Color.Red;
-                    lblError.Text = msgerror + " IMAGE NOT SAVED";
+                    lblError.Text = "Back abnormal image not saved or copied to server: " + msgerror;
+                    MessageBox.Show(lblError.Text);
                 }
 
             }
@@ -2019,6 +2195,7 @@ namespace CaneDevelopment.Weighment
 
         private void txtTokenNo_TextChanged(object sender, EventArgs e)
         {
+            grossDeductionPercent = null;
             if (txtTokenNo.Text == "")
             {
                 AllReset();
@@ -2034,7 +2211,7 @@ namespace CaneDevelopment.Weighment
                 AllReset();
                 return;
             }
-            DataTable dt = token.GetTokenDetail1(txtTokenNo.Text.Trim());
+            DataTable dt = token.GetTokenDetailForPurchaseGross(txtTokenNo.Text.Trim());
             if (dt.Rows.Count <= 0)
             {
                 lblError.Text = "THIS TOKEN DATA NOT FOUND IN TOKEN";
@@ -2044,7 +2221,21 @@ namespace CaneDevelopment.Weighment
                 AllReset();
                 return;
             }
+            object deductionValue = dt.Rows[0]["MD_GR_DEDUCT_PER"];
+            decimal deductionPercent = 0;
+            if (deductionValue != DBNull.Value
+                && (!decimal.TryParse(deductionValue.ToString(), out deductionPercent)
+                    || deductionPercent < 0 || deductionPercent > 100))
+            {
+                lblError.ForeColor = Color.Red;
+                lblError.Text = "INVALID MODE GROSS DEDUCTION PERCENT (0 TO 100 REQUIRED)";
+                txtTokenNo.Text = "";
+                CardNo = "";
+                AllReset();
+                return;
+            }
             tokDatetime = Convert.ToDateTime(dt.Rows[0]["TK_DATE_TIME"].ToString());
+            preTokenDateTime = Convert.ToDateTime(dt.Rows[0]["TK_PTK_DATE_TIME"].ToString());
             ModeGroup = dt.Rows[0]["MD_GROUP"].ToString();
             txtCounterNo.Text = GWControl.KANTA_COUNTERNO.ToString();
             MaxWt = dt.Rows[0]["md_maxqty"].ToString();
@@ -2089,7 +2280,8 @@ namespace CaneDevelopment.Weighment
             txtBindingFlag.Text = dt.Rows[0]["T_TOKEN_JOONA"].ToString();
             txtVarietyCheckerCode.Text = dt.Rows[0]["TK_VAR_C_CODE"].ToString();
             txtVarietyCheckerName.Text = dt.Rows[0]["CL_NAME"].ToString();
-            txtManualTokenNo.Text = dt.Rows[0]["TK_KACHA_NO"].ToString();
+            txtManualTokenNo.Text = dt.Rows[0]["TK_MANUAL_TK_NO"].ToString();
+            txtYardLineNo.Text = dt.Rows[0]["TK_YARD_LINE"].ToString();
             txtTrolleyMake.Text = dt.Rows[0]["TK_TR_MAKE"].ToString();
             txtFactoryVehcleNo.Text = dt.Rows[0]["TK_FACT_VEH_NO"].ToString();
             TokImageF = dt.Rows[0]["TK_FIMG"].ToString();
@@ -2114,7 +2306,9 @@ namespace CaneDevelopment.Weighment
             DateTime CDate = VibrantLib.Classes.Constr.getDateTime();
             dtpDate.Value = CDate;
             txtShift.Text = GWControl.GetShift(CDate).ToString();
-
+            grossDeductionPercent = deductionPercent;
+            if (rawGrossWeight.Length > 0)
+                txtGrossWt.Text = CalculateGrossWeight(rawGrossWeight, deductionPercent);
         }
 
         private void TraficLightControl()
@@ -2201,6 +2395,11 @@ namespace CaneDevelopment.Weighment
             errorProvider1.Clear();
             bool isvalidate = true;
 
+            if (!grossDeductionPercent.HasValue || rawGrossWeight.Length == 0)
+            {
+                errorProvider1.SetError(txtGrossWt, "Mode deduction and scale weight are required");
+                isvalidate = false;
+            }
             if (txtShift.Text == "")
             {
                 errorProvider1.SetError(txtShift, "Cannot Be Blank");
@@ -2361,9 +2560,9 @@ namespace CaneDevelopment.Weighment
                 btn = da.ToString();
                 if (s == "")
                 {
-                    s = txtGrossWt.Text;
+                    s = rawGrossWeight;
                 }
-                double b = Convert.ToDouble(txtGrossWt.Text) - Convert.ToDouble(s);
+                double b = Convert.ToDouble(rawGrossWeight) - Convert.ToDouble(s);
                 b = Math.Abs(b);
                 Application.DoEvents();
                 if (b <= 5)
@@ -2393,7 +2592,7 @@ namespace CaneDevelopment.Weighment
                         timer1willstart = 1;
                         timer1.Start();
                     }
-                    b = Convert.ToDouble(txtGrossWt.Text) - Convert.ToDouble(s);
+                    b = Convert.ToDouble(rawGrossWeight) - Convert.ToDouble(s);
                     b = Math.Abs(b);
                     if (b <= 5)
                     {
@@ -2587,9 +2786,9 @@ namespace CaneDevelopment.Weighment
                 Application.DoEvents();
                 if (s == "")
                 {
-                    s = txtGrossWt.Text;
+                    s = rawGrossWeight;
                 }
-                double b = Convert.ToDouble(txtGrossWt.Text) - Convert.ToDouble(s);
+                double b = Convert.ToDouble(rawGrossWeight) - Convert.ToDouble(s);
                 b = Math.Abs(b);
                 Application.DoEvents();
                 if (b <= 5)
@@ -2650,6 +2849,8 @@ namespace CaneDevelopment.Weighment
         }
         public void AllReset()
         {
+            grossDeductionPercent = null;
+            rawGrossWeight = "";
             txtIndent.Text = "";
             txtVillCode.Text = "";
             txtVillName.Text = "";
@@ -2668,6 +2869,7 @@ namespace CaneDevelopment.Weighment
             txtVarietyCode.Text = "";
             txtVarietyName.Text = "";
             txtManualTokenNo.Text = "";
+            txtYardLineNo.Text = "";
             txtTrolleyMake.Text = "";
             txtFactoryVehcleNo.Text = "";
             txtCutwt.Text = "0";
@@ -2687,8 +2889,18 @@ namespace CaneDevelopment.Weighment
             txtSubmode.Text = "";
             _SubDelMode = "0";
         }
+
+        private static string CalculateGrossWeight(string rawWeight, decimal deductionPercent)
+        {
+            if (deductionPercent == 0)
+                return rawWeight;
+
+            decimal weight = decimal.Parse(rawWeight);
+            return decimal.Round(weight * (100m - deductionPercent) / 100m, 0, MidpointRounding.AwayFromZero).ToString("0");
+        }
         private void PurchaseGrossCaneWeighment_FormClosed(object sender, FormClosedEventArgs e)
         {
+            cameraStatusTimer.Stop();
             port.Close();
             //Port1.Close();
             if (GWControl.KANTA_TRAFFICLIGHT_PORT.Trim() != "")
@@ -2700,22 +2912,24 @@ namespace CaneDevelopment.Weighment
                     TraficLightPort.Close();
                 }
             }
-            System.Threading.Tasks.Task.Run(() =>
+            try
             {
-                try
-                {
-                    foreach (string cuser in Clist)
-                    {
-                        bool tuser = CHCNetSDK.NET_DVR_StopRealPlay(Convert.ToInt32(cuser));
-                        tuser = CHCNetSDK.NET_DVR_Logout(Convert.ToInt32(cuser));
-                    }
-                    CHCNetSDK.NET_DVR_Cleanup();
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine("Error disconnecting: " + ex.Message);
-                }
-            });
+                if (frontCamera != null && frontCamera.HasPlaylistItem)
+                    axVLCPlugin21.playlist.stop();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Unable to stop front VLC camera: " + ex.Message);
+            }
+            try
+            {
+                if (backCamera != null && backCamera.HasPlaylistItem)
+                    axVLCPlugin22.playlist.stop();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Unable to stop back VLC camera: " + ex.Message);
+            }
         }
         private void btnExit_Click(object sender, EventArgs e)
         {

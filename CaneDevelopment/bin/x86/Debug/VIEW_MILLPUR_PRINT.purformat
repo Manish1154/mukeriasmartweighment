@@ -1,556 +1,456 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <report>
-    <page Lines="26" Purchyies="3">
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="57" PointY="300">
-        <Value />
-        <Row>11</Row>
-        <Column>7</Column>
+    <page Lines="36" Purchyies="2">
+      <ViewElement xsi:type="ValueElement" Name="MillSeason" ViewType="columnvalue" PointX="145" PointY="180">
+        <Value>s_season</Value>
+        <Row>4</Row>
+        <Column>12</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="57" PointY="320">
-        <Value />
-        <Row>12</Row>
-        <Column>7</Column>
+      <ViewElement xsi:type="ValueElement" Name="MillSlipNo" ViewType="columnvalue" PointX="249" PointY="180">
+        <Value>m_number</Value>
+        <Row>4</Row>
+        <Column>25</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="200" PointY="240">
+      <ViewElement xsi:type="ValueElement" Name="MillIndentNo" ViewType="columnvalue" PointX="65" PointY="200">
+        <Value>m_ind_no</Value>
+        <Row>5</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillSlipDate" ViewType="columnvalue" PointX="249" PointY="200">
+        <Value>m_date</Value>
+        <Row>5</Row>
+        <Column>25</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillGrowerCode" ViewType="columnvalue" PointX="57" PointY="220">
+        <Value>m_grow</Value>
+        <Row>6</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillGrowerName" ViewType="columnvalue" PointX="185" PointY="220">
+        <Value>g_name</Value>
+        <Row>6</Row>
+        <Column>17</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillFatherName" ViewType="columnvalue" PointX="81" PointY="240">
+        <Value>g_father</Value>
+        <Row>7</Row>
+        <Column>4</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillDivisionCircle" ViewType="columnvalue" PointX="241" PointY="240">
         <Value />
         <Row>7</Row>
-        <Column>26</Column>
+        <Column>24</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="200" PointY="260">
-        <Value />
+      <ViewElement xsi:type="ValueElement" Name="MillVillageCode" ViewType="columnvalue" PointX="57" PointY="260">
+        <Value>m_vill</Value>
         <Row>8</Row>
-        <Column>26</Column>
+        <Column>1</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="200" PointY="420">
-        <Value />
-        <Row>18</Row>
+      <ViewElement xsi:type="ValueElement" Name="MillVillageName" ViewType="columnvalue" PointX="97" PointY="260">
+        <Value>v_name</Value>
+        <Row>8</Row>
+        <Column>6</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillVariety" ViewType="columnvalue" PointX="265" PointY="260">
+        <Value>vr_name</Value>
+        <Row>8</Row>
+        <Column>27</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillBankAccount" ViewType="columnvalue" PointX="73" PointY="300">
+        <Value>g_bankac</Value>
+        <Row>10</Row>
+        <Column>3</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillBankName" ViewType="columnvalue" PointX="73" PointY="320">
+        <Value>bnk_name</Value>
+        <Row>11</Row>
+        <Column>3</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillBankAddress" ViewType="textvalue" PointX="73" PointY="340">
+        <Value>NEFT NODAL BRANCH PG</Value>
+        <Row>12</Row>
+        <Column>3</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillGrossWeight" ViewType="columnvalue" PointX="273" PointY="340" RightAlignWidth="7">
+        <Value>m_gross</Value>
+        <Row>12</Row>
         <Column>28</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="57" PointY="160">
-        <Value>M_NUMBER</Value>
-        <Row>2</Row>
-        <Column>7</Column>
+      <ViewElement xsi:type="ValueElement" Name="MillTokenNo" ViewType="columnvalue" PointX="65" PointY="380">
+        <Value>m_tok_no</Value>
+        <Row>14</Row>
+        <Column>2</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="200" PointY="140">
-        <Value>M_TOK_TM</Value>
-        <Row>2</Row>
-        <Column>26</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="200" PointY="160">
-        <Value />
-        <Row>3</Row>
-        <Column>26</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="57" PointY="180">
-        <Value />
-        <Row>4</Row>
-        <Column>7</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="57" PointY="200">
-        <Value />
-        <Row>5</Row>
-        <Column>7</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="200" PointY="200">
-        <Value />
-        <Row>5</Row>
-        <Column>26</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="200" PointY="220">
-        <Value />
-        <Row>6</Row>
-        <Column>26</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="57" PointY="240">
-        <Value />
-        <Row>7</Row>
-        <Column>7</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="57" PointY="260">
-        <Value />
-        <Row>8</Row>
-        <Column>7</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="57" PointY="280">
-        <Value />
-        <Row>10</Row>
-        <Column>7</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="120" PointY="280">
-        <Value />
-        <Row>10</Row>
-        <Column>14</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="57" PointY="340">
-        <Value />
+      <ViewElement xsi:type="ValueElement" Name="MillTareWeight" ViewType="columnvalue" PointX="273" PointY="360" RightAlignWidth="7">
+        <Value>m_tare</Value>
         <Row>13</Row>
-        <Column>7</Column>
+        <Column>28</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="57" PointY="400">
+      <ViewElement xsi:type="ValueElement" Name="MillTokenDateTime" ViewType="columnvalue" PointX="65" PointY="400">
+        <Value>m_t_date_time</Value>
+        <Row>15</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillBalanceWeight" ViewType="columnvalue" PointX="273" PointY="380" RightAlignWidth="7">
+        <Value>total</Value>
+        <Row>14</Row>
+        <Column>28</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillVehicleNo" ViewType="columnvalue" PointX="65" PointY="420">
+        <Value>m_trolley</Value>
+        <Row>16</Row>
+        <Column>2</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillBindingDeduction" ViewType="columnvalue" PointX="273" PointY="400" RightAlignWidth="7">
+        <Value>m_joona</Value>
+        <Row>15</Row>
+        <Column>28</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillNetWeight" ViewType="columnvalue" PointX="273" PointY="420" RightAlignWidth="7">
+        <Value>net</Value>
+        <Row>16</Row>
+        <Column>28</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillRoundedWeight" ViewType="columnvalue" PointX="313" PointY="440">
         <Value />
         <Row>17</Row>
-        <Column>7</Column>
+        <Column>33</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="57" PointY="420">
-        <Value />
-        <Row>18</Row>
-        <Column>7</Column>
+      <ViewElement xsi:type="ValueElement" Name="MillRate1" ViewType="columnvalue" PointX="73" PointY="500" RightAlignWidth="10">
+        <Value>m_rate</Value>
+        <Row>20</Row>
+        <Column>1</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="57" PointY="460">
+      <ViewElement xsi:type="ValueElement" Name="MillRate2" ViewType="columnvalue" PointX="153" PointY="500">
         <Value />
         <Row>20</Row>
-        <Column>7</Column>
+        <Column>13</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="400" PointY="400">
-        <Value />
-        <Row>17</Row>
-        <Column>53</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="400" PointY="420">
-        <Value />
-        <Row>18</Row>
-        <Column>53</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="400" PointY="460">
+      <ViewElement xsi:type="ValueElement" Name="MillRate3" ViewType="columnvalue" PointX="257" PointY="500">
         <Value />
         <Row>20</Row>
-        <Column>53</Column>
+        <Column>26</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="600" PointY="420">
-        <Value />
-        <Row>18</Row>
-        <Column>76</Column>
+      <ViewElement xsi:type="ValueElement" Name="MillRateTotal" ViewType="columnvalue" PointX="249" PointY="500" RightAlignWidth="10">
+        <Value>m_rate</Value>
+        <Row>20</Row>
+        <Column>25</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="400" PointY="180">
+      <ViewElement xsi:type="ValueElement" Name="MillPayment1" ViewType="columnvalue" PointX="73" PointY="540" RightAlignWidth="10">
+        <Value>m_amount_m</Value>
+        <Row>22</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillPayment2" ViewType="columnvalue" PointX="153" PointY="540">
         <Value />
+        <Row>22</Row>
+        <Column>13</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillPayment3" ViewType="columnvalue" PointX="209" PointY="540">
+        <Value />
+        <Row>22</Row>
+        <Column>20</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillPaymentTotal" ViewType="columnvalue" PointX="249" PointY="540" RightAlignWidth="10">
+        <Value>m_amount_m</Value>
+        <Row>22</Row>
+        <Column>25</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillLoan1" ViewType="columnvalue" PointX="73" PointY="580" RightAlignWidth="10">
+        <Value>m_loan_ded</Value>
+        <Row>24</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillLoan2" ViewType="columnvalue" PointX="153" PointY="580">
+        <Value />
+        <Row>24</Row>
+        <Column>13</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillLoan3" ViewType="columnvalue" PointX="225" PointY="580">
+        <Value />
+        <Row>24</Row>
+        <Column>22</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillLoanTotal" ViewType="columnvalue" PointX="249" PointY="580" RightAlignWidth="10">
+        <Value>m_loan_ded</Value>
+        <Row>24</Row>
+        <Column>25</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillPayable1" ViewType="columnvalue" PointX="73" PointY="620" RightAlignWidth="10">
+        <Value>m_payble</Value>
+        <Row>26</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillPayable2" ViewType="columnvalue" PointX="153" PointY="620">
+        <Value />
+        <Row>26</Row>
+        <Column>13</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillPayable3" ViewType="columnvalue" PointX="225" PointY="620">
+        <Value />
+        <Row>26</Row>
+        <Column>22</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillPayableTotal" ViewType="columnvalue" PointX="249" PointY="620" RightAlignWidth="10">
+        <Value>m_payble</Value>
+        <Row>26</Row>
+        <Column>25</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillMessage1" ViewType="columnvalue" PointX="65" PointY="660">
+        <Value>line1Str</Value>
+        <Row>28</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillMessage2" ViewType="columnvalue" PointX="65" PointY="680">
+        <Value>line2Str</Value>
+        <Row>29</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillMessage3" ViewType="columnvalue" PointX="65" PointY="700">
+        <Value>line3Str</Value>
+        <Row>30</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillMessage4" ViewType="columnvalue" PointX="65" PointY="720">
+        <Value>line4Str</Value>
+        <Row>31</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="MillReprint" ViewType="columnvalue" PointX="65" PointY="760">
+        <Value>m_reprinton</Value>
+        <Row>34</Row>
+        <Column>1</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierSeason" ViewType="columnvalue" PointX="513" PointY="180">
+        <Value>s_season</Value>
         <Row>4</Row>
-        <Column>52</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="400" PointY="200">
-        <Value />
-        <Row>5</Row>
-        <Column>54</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="600" PointY="160">
-        <Value />
-        <Row>3</Row>
-        <Column>73</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="400" PointY="160">
-        <Value />
-        <Row>3</Row>
-        <Column>54</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="600" PointY="200">
-        <Value />
-        <Row>5</Row>
-        <Column>73</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="600" PointY="220">
-        <Value />
-        <Row>6</Row>
-        <Column>73</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="400" PointY="240">
-        <Value />
-        <Row>7</Row>
-        <Column>54</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="600" PointY="240">
-        <Value />
-        <Row>7</Row>
-        <Column>73</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="400" PointY="260">
-        <Value />
-        <Row>8</Row>
-        <Column>54</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="400" PointY="280">
-        <Value />
-        <Row>10</Row>
-        <Column>54</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="475" PointY="280">
-        <Value />
-        <Row>10</Row>
         <Column>58</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="400" PointY="300">
-        <Value />
-        <Row>11</Row>
-        <Column>54</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="400" PointY="320">
-        <Value />
-        <Row>12</Row>
-        <Column>54</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="400" PointY="340">
-        <Value />
-        <Row>13</Row>
-        <Column>54</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="600" PointY="260">
-        <Value />
-        <Row>8</Row>
-        <Column>73</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="600" PointY="140">
-        <Value />
-        <Row>2</Row>
-        <Column>73</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="57" PointY="140">
-        <Value>S_SEASON</Value>
-        <Row>1</Row>
-        <Column>7</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="400" PointY="140">
-        <Value />
-        <Row>2</Row>
-        <Column>54</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="139" PointY="120">
-        <Value />
-        <Row>1</Row>
-        <Column>10</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="510" PointY="120">
-        <Value />
-        <Row>1</Row>
-        <Column>57</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="57" PointY="360">
-        <Value />
-        <Row>14</Row>
-        <Column>7</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="400" PointY="360">
-        <Value />
-        <Row>14</Row>
-        <Column>54</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="57" PointY="380">
-        <Value />
-        <Row>15</Row>
-        <Column>7</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="400" PointY="380">
-        <Value />
-        <Row>15</Row>
-        <Column>54</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="57" PointY="440">
-        <Value />
-        <Row>19</Row>
-        <Column>7</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="400" PointY="440">
-        <Value />
-        <Row>19</Row>
-        <Column>53</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="57" PointY="480">
-        <Value />
-        <Row>21</Row>
-        <Column>7</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="400" PointY="480">
-        <Value />
-        <Row>21</Row>
-        <Column>53</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="57" PointY="540">
-        <Value />
-        <Row>30</Row>
-        <Column>1</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="400" PointY="540">
-        <Value />
-        <Row>30</Row>
-        <Column>47</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="200" PointY="400">
-        <Value />
-        <Row>17</Row>
-        <Column>28</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="600" PointY="400">
-        <Value />
-        <Row>17</Row>
-        <Column>76</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="57" PointY="520">
-        <Value />
-        <Row>28</Row>
-        <Column>1</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="400" PointY="520">
-        <Value />
-        <Row>28</Row>
-        <Column>45</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="57" PointY="500">
-        <Value />
-        <Row>23</Row>
-        <Column>7</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="400" PointY="500">
-        <Value />
-        <Row>23</Row>
-        <Column>54</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="58" PointY="220">
-        <Value />
-        <Row>6</Row>
-        <Column>7</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="401" PointY="220">
-        <Value />
-        <Row>6</Row>
-        <Column>54</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="201" PointY="180">
-        <Value />
-        <Row>4</Row>
-        <Column>26</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="602" PointY="180">
-        <Value />
+      <ViewElement xsi:type="ValueElement" Name="CashierSlipNo" ViewType="columnvalue" PointX="625" PointY="180">
+        <Value>m_number</Value>
         <Row>4</Row>
         <Column>72</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="271" PointY="180">
-        <Value />
-        <Row>4</Row>
-        <Column>34</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="676" PointY="180">
-        <Value />
-        <Row>4</Row>
-        <Column>81</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="113" PointY="280">
-        <Value />
-        <Row>10</Row>
-        <Column>12</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="467" PointY="280">
-        <Value />
-        <Row>10</Row>
-        <Column>57</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="196" PointY="280">
-        <Value />
-        <Row>10</Row>
-        <Column>20</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="567" PointY="280">
-        <Value />
-        <Row>10</Row>
-        <Column>65</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="230" PointY="400">
-        <Value />
-        <Row>17</Row>
-        <Column>36</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="630" PointY="400">
-        <Value />
-        <Row>17</Row>
-        <Column>84</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="210" PointY="400">
-        <Value />
-        <Row>0</Row>
-        <Column>0</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="600" PointY="400">
-        <Value />
-        <Row>0</Row>
-        <Column>0</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="210" PointY="420">
-        <Value />
-        <Row>0</Row>
-        <Column>0</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="600" PointY="420">
-        <Value />
-        <Row>0</Row>
-        <Column>0</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="198" PointY="400">
-        <Value />
-        <Row>17</Row>
-        <Column>28</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="196" PointY="420">
-        <Value />
-        <Row>18</Row>
-        <Column>26</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="600" PointY="420">
-        <Value />
-        <Row>18</Row>
-        <Column>73</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="602" PointY="400">
-        <Value />
-        <Row>17</Row>
-        <Column>75</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="230" PointY="400">
-        <Value />
-        <Row>17</Row>
-        <Column>36</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="630" PointY="400">
-        <Value />
-        <Row>17</Row>
-        <Column>83</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="243" PointY="120">
-        <Value />
-        <Row>1</Row>
-        <Column>20</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="625" PointY="120">
-        <Value />
-        <Row>1</Row>
-        <Column>67</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="62" PointY="183">
-        <Value>so_locn</Value>
-        <Row>3</Row>
-        <Column>7</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="57" PointY="204">
+      <ViewElement xsi:type="ValueElement" Name="CashierIndentNo" ViewType="columnvalue" PointX="417" PointY="200">
         <Value>m_ind_no</Value>
-        <Row>4</Row>
-        <Column>7</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="62" PointY="225">
-        <Value>m_gros_no</Value>
         <Row>5</Row>
-        <Column>7</Column>
+        <Column>46</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="67" PointY="248">
+      <ViewElement xsi:type="ValueElement" Name="CashierSlipDate" ViewType="columnvalue" PointX="609" PointY="200">
+        <Value>m_date</Value>
+        <Row>5</Row>
+        <Column>70</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierGrowerCode" ViewType="columnvalue" PointX="425" PointY="220">
         <Value>m_grow</Value>
         <Row>6</Row>
-        <Column>7</Column>
+        <Column>47</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="64" PointY="272">
-        <Value>g_uni_code</Value>
+      <ViewElement xsi:type="ValueElement" Name="CashierGrowerName" ViewType="columnvalue" PointX="545" PointY="220">
+        <Value>g_name</Value>
+        <Row>6</Row>
+        <Column>62</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierFatherName" ViewType="columnvalue" PointX="441" PointY="240">
+        <Value>g_father</Value>
         <Row>7</Row>
-        <Column>7</Column>
+        <Column>49</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="65" PointY="300">
+      <ViewElement xsi:type="ValueElement" Name="CashierDivisionCircle" ViewType="columnvalue" PointX="585" PointY="240">
+        <Value />
+        <Row>7</Row>
+        <Column>67</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierVillageCode" ViewType="columnvalue" PointX="417" PointY="260">
         <Value>m_vill</Value>
         <Row>8</Row>
-        <Column>7</Column>
+        <Column>46</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="105" PointY="306">
+      <ViewElement xsi:type="ValueElement" Name="CashierVillageName" ViewType="columnvalue" PointX="457" PointY="260">
         <Value>v_name</Value>
         <Row>8</Row>
-        <Column>15</Column>
+        <Column>51</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="69" PointY="329">
-        <Value>g_name</Value>
-        <Row>12</Row>
-        <Column>11</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="72" PointY="352">
-        <Value>g_father</Value>
-        <Row>13</Row>
-        <Column>11</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="203" PointY="161">
-        <Value>md_name</Value>
-        <Row>3</Row>
-        <Column>26</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="202" PointY="186">
-        <Value>m_date</Value>
-        <Row>4</Row>
-        <Column>26</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="205" PointY="206">
-        <Value>m_ind_dt</Value>
-        <Row>5</Row>
-        <Column>26</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="208" PointY="225">
-        <Value>m_gros_dt</Value>
-        <Row>6</Row>
-        <Column>26</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="210" PointY="248">
-        <Value>categname</Value>
-        <Row>7</Row>
-        <Column>26</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="271" PointY="255">
-        <Value>/</Value>
-        <Row>7</Row>
-        <Column>30</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="283" PointY="252">
+      <ViewElement xsi:type="ValueElement" Name="CashierVariety" ViewType="columnvalue" PointX="617" PointY="260">
         <Value>vr_name</Value>
-        <Row>7</Row>
-        <Column>32</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="215" PointY="276">
-        <Value>c_name</Value>
         <Row>8</Row>
-        <Column>28</Column>
+        <Column>71</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="75" PointY="387">
+      <ViewElement xsi:type="ValueElement" Name="CashierBankAccount" ViewType="columnvalue" PointX="441" PointY="300">
+        <Value>g_bankac</Value>
+        <Row>10</Row>
+        <Column>49</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierBankName" ViewType="columnvalue" PointX="441" PointY="320">
+        <Value>bnk_name</Value>
+        <Row>11</Row>
+        <Column>49</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierBankAddress" ViewType="textvalue" PointX="441" PointY="340">
+        <Value>NEFT NODAL BRANCH PG</Value>
+        <Row>12</Row>
+        <Column>49</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierGrossWeight" ViewType="columnvalue" PointX="633" PointY="340" RightAlignWidth="7">
         <Value>m_gross</Value>
-        <Row>16</Row>
-        <Column>18</Column>
+        <Row>12</Row>
+        <Column>73</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="76" PointY="411">
+      <ViewElement xsi:type="ValueElement" Name="CashierTokenNo" ViewType="columnvalue" PointX="433" PointY="380">
+        <Value>m_tok_no</Value>
+        <Row>14</Row>
+        <Column>48</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierTareWeight" ViewType="columnvalue" PointX="633" PointY="360" RightAlignWidth="7">
         <Value>m_tare</Value>
-        <Row>17</Row>
-        <Column>18</Column>
+        <Row>13</Row>
+        <Column>73</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="79" PointY="433">
-        <Value />
-        <Row>17</Row>
-        <Column>18</Column>
+      <ViewElement xsi:type="ValueElement" Name="CashierTokenDateTime" ViewType="columnvalue" PointX="433" PointY="400">
+        <Value>m_t_date_time</Value>
+        <Row>15</Row>
+        <Column>48</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="txtvalue" PointX="82" PointY="459">
-        <Value />
-        <Row>19</Row>
-        <Column>18</Column>
-      </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="80" PointY="437">
+      <ViewElement xsi:type="ValueElement" Name="CashierBalanceWeight" ViewType="columnvalue" PointX="633" PointY="380" RightAlignWidth="7">
         <Value>total</Value>
-        <Row>18</Row>
-        <Column>18</Column>
+        <Row>14</Row>
+        <Column>73</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="81" PointY="460">
+      <ViewElement xsi:type="ValueElement" Name="CashierVehicleNo" ViewType="columnvalue" PointX="433" PointY="420">
+        <Value>m_trolley</Value>
+        <Row>16</Row>
+        <Column>48</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierBindingDeduction" ViewType="columnvalue" PointX="633" PointY="400" RightAlignWidth="7">
         <Value>m_joona</Value>
-        <Row>20</Row>
-        <Column>18</Column>
+        <Row>15</Row>
+        <Column>73</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="81" PointY="486">
+      <ViewElement xsi:type="ValueElement" Name="CashierNetWeight" ViewType="columnvalue" PointX="633" PointY="420" RightAlignWidth="7">
         <Value>net</Value>
+        <Row>16</Row>
+        <Column>73</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierRoundedWeight" ViewType="columnvalue" PointX="681" PointY="440">
+        <Value />
+        <Row>17</Row>
+        <Column>79</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierRate1" ViewType="columnvalue" PointX="441" PointY="500" RightAlignWidth="10">
+        <Value>m_rate</Value>
+        <Row>20</Row>
+        <Column>46</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierRate2" ViewType="columnvalue" PointX="529" PointY="500">
+        <Value />
+        <Row>20</Row>
+        <Column>60</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierRate3" ViewType="columnvalue" PointX="617" PointY="500">
+        <Value />
+        <Row>20</Row>
+        <Column>71</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierRateTotal" ViewType="columnvalue" PointX="609" PointY="500" RightAlignWidth="10">
+        <Value>m_rate</Value>
+        <Row>20</Row>
+        <Column>70</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierPayment1" ViewType="columnvalue" PointX="441" PointY="540" RightAlignWidth="10">
+        <Value>m_amount_m</Value>
         <Row>22</Row>
-        <Column>18</Column>
+        <Column>46</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="83" PointY="511">
-        <Value>m_amount</Value>
+      <ViewElement xsi:type="ValueElement" Name="CashierPayment2" ViewType="columnvalue" PointX="529" PointY="540">
+        <Value />
+        <Row>22</Row>
+        <Column>60</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierPayment3" ViewType="columnvalue" PointX="569" PointY="540">
+        <Value />
+        <Row>22</Row>
+        <Column>65</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierPaymentTotal" ViewType="columnvalue" PointX="609" PointY="540" RightAlignWidth="10">
+        <Value>m_amount_m</Value>
+        <Row>22</Row>
+        <Column>70</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierLoan1" ViewType="columnvalue" PointX="441" PointY="580" RightAlignWidth="10">
+        <Value>m_loan_ded</Value>
         <Row>24</Row>
-        <Column>18</Column>
+        <Column>46</Column>
       </ViewElement>
-      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="85" PointY="539">
-        <Value>star</Value>
-        <Row>25</Row>
-        <Column>18</Column>
+      <ViewElement xsi:type="ValueElement" Name="CashierLoan2" ViewType="columnvalue" PointX="521" PointY="580">
+        <Value />
+        <Row>24</Row>
+        <Column>59</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierLoan3" ViewType="columnvalue" PointX="593" PointY="580">
+        <Value />
+        <Row>24</Row>
+        <Column>68</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierLoanTotal" ViewType="columnvalue" PointX="609" PointY="580" RightAlignWidth="10">
+        <Value>m_loan_ded</Value>
+        <Row>24</Row>
+        <Column>70</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierPayable1" ViewType="columnvalue" PointX="441" PointY="620" RightAlignWidth="10">
+        <Value>m_payble</Value>
+        <Row>26</Row>
+        <Column>46</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierPayable2" ViewType="columnvalue" PointX="521" PointY="620">
+        <Value />
+        <Row>26</Row>
+        <Column>59</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierPayable3" ViewType="columnvalue" PointX="593" PointY="620">
+        <Value />
+        <Row>26</Row>
+        <Column>68</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierPayableTotal" ViewType="columnvalue" PointX="609" PointY="620" RightAlignWidth="10">
+        <Value>m_payble</Value>
+        <Row>26</Row>
+        <Column>70</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierMessage1" ViewType="columnvalue" PointX="433" PointY="660">
+        <Value>line1Str</Value>
+        <Row>28</Row>
+        <Column>45</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierMessage2" ViewType="columnvalue" PointX="433" PointY="680">
+        <Value>line2Str</Value>
+        <Row>29</Row>
+        <Column>45</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierMessage3" ViewType="columnvalue" PointX="433" PointY="700">
+        <Value>line3Str</Value>
+        <Row>30</Row>
+        <Column>45</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierMessage4" ViewType="columnvalue" PointX="433" PointY="720">
+        <Value>line4Str</Value>
+        <Row>31</Row>
+        <Column>45</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="CashierReprint" ViewType="columnvalue" PointX="433" PointY="760">
+        <Value>m_reprinton</Value>
+        <Row>34</Row>
+        <Column>48</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="69" PointY="433">
+        <Value>m_tare_opr_name</Value>
+        <Row>32</Row>
+        <Column>3</Column>
+      </ViewElement>
+      <ViewElement xsi:type="ValueElement" Name="" ViewType="columnvalue" PointX="433" PointY="433">
+        <Value>m_tare_opr_name</Value>
+        <Row>32</Row>
+        <Column>47</Column>
       </ViewElement>
     </page>
   </report>
