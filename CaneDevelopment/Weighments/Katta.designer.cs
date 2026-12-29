@@ -37,6 +37,7 @@
             this.txtVarietySlip = new System.Windows.Forms.TextBox();
             this.txtAIUrl = new System.Windows.Forms.TextBox();
             this.lblAIUrl = new System.Windows.Forms.Label();
+            this.groupBoxAI = new System.Windows.Forms.GroupBox();
             this.p_main = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
             this.btnDelete = new System.Windows.Forms.Button();
@@ -105,6 +106,7 @@
             this.userActions1 = new CaneDevelopment.UserManagement.UserActions(this.components);
             this.p_main.SuspendLayout();
             this.panel2.SuspendLayout();
+            this.groupBoxAI.SuspendLayout();
             this.groupBox6.SuspendLayout();
             this.groupBox4.SuspendLayout();
             this.groupBox3.SuspendLayout();
@@ -139,7 +141,7 @@
             // 
             // txtVarietySlip
             // 
-            this.txtVarietySlip.Location = new System.Drawing.Point(1073, 354);
+            this.txtVarietySlip.Location = new System.Drawing.Point(1073, 430);
             this.txtVarietySlip.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtVarietySlip.MaxLength = 10;
             this.txtVarietySlip.Name = "txtVarietySlip";
@@ -164,8 +166,7 @@
             // 
             this.panel2.BackColor = System.Drawing.SystemColors.Control;
             this.panel2.Controls.Add(this.btnDelete);
-            this.panel2.Controls.Add(this.txtAIUrl);
-            this.panel2.Controls.Add(this.lblAIUrl);
+            this.panel2.Controls.Add(this.groupBoxAI);
             this.panel2.Controls.Add(this.txtVarietySlip);
             this.panel2.Controls.Add(this.label20);
             this.panel2.Controls.Add(this.groupBox6);
@@ -191,33 +192,45 @@
             this.panel2.Size = new System.Drawing.Size(1264, 759);
             this.panel2.TabIndex = 0;
             //
+            // groupBoxAI
+            //
+            this.groupBoxAI.Controls.Add(this.txtAIUrl);
+            this.groupBoxAI.Controls.Add(this.lblAIUrl);
+            this.groupBoxAI.Location = new System.Drawing.Point(476, 348);
+            this.groupBoxAI.Name = "groupBoxAI";
+            this.groupBoxAI.Size = new System.Drawing.Size(674, 65);
+            this.groupBoxAI.TabIndex = 8;
+            this.groupBoxAI.TabStop = false;
+            this.groupBoxAI.Text = "AI Details";
+            //
             // lblAIUrl
             //
             this.lblAIUrl.AutoSize = true;
-            this.lblAIUrl.Location = new System.Drawing.Point(135, 408);
+            this.lblAIUrl.Location = new System.Drawing.Point(16, 29);
             this.lblAIUrl.Name = "lblAIUrl";
-            this.lblAIUrl.Text = "AI API URL";
+            this.lblAIUrl.Text = "AI URL :";
             //
             // txtAIUrl
             //
-            this.txtAIUrl.Location = new System.Drawing.Point(225, 405);
+            this.txtAIUrl.Location = new System.Drawing.Point(96, 26);
             this.txtAIUrl.MaxLength = 200;
             this.txtAIUrl.Name = "txtAIUrl";
-            this.txtAIUrl.Size = new System.Drawing.Size(320, 27);
+            this.txtAIUrl.Size = new System.Drawing.Size(560, 27);
+            this.txtAIUrl.TabIndex = 0;
             //
             // btnDelete
             // 
             this.btnDelete.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDelete.Image = global::CaneDevelopment.Properties.Resources.remove;
             this.btnDelete.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnDelete.Location = new System.Drawing.Point(781, 346);
+            this.btnDelete.Location = new System.Drawing.Point(781, 422);
             this.btnDelete.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Padding = new System.Windows.Forms.Padding(13, 0, 1, 0);
             this.san_form1.Setrequiered(this.btnDelete, false);
             this.san_form1.Setserial(this.btnDelete, 0);
             this.btnDelete.Size = new System.Drawing.Size(120, 50);
-            this.btnDelete.TabIndex = 41;
+            this.btnDelete.TabIndex = 11;
             this.btnDelete.Text = "&Exit";
             this.btnDelete.UseVisualStyleBackColor = true;
             this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
@@ -225,7 +238,7 @@
             // label20
             // 
             this.label20.AutoSize = true;
-            this.label20.Location = new System.Drawing.Point(943, 358);
+            this.label20.Location = new System.Drawing.Point(943, 434);
             this.label20.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label20.Name = "label20";
             this.san_form1.Setrequiered(this.label20, false);
@@ -496,7 +509,7 @@
             // cbLastVarietySlip
             // 
             this.cbLastVarietySlip.AutoSize = true;
-            this.cbLastVarietySlip.Location = new System.Drawing.Point(1219, 359);
+            this.cbLastVarietySlip.Location = new System.Drawing.Point(1219, 435);
             this.cbLastVarietySlip.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cbLastVarietySlip.Name = "cbLastVarietySlip";
             this.san_form1.Setrequiered(this.cbLastVarietySlip, false);
@@ -997,14 +1010,14 @@
             this.button3.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button3.Image = global::CaneDevelopment.Properties.Resources.new_small;
             this.button3.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button3.Location = new System.Drawing.Point(521, 346);
+            this.button3.Location = new System.Drawing.Point(521, 422);
             this.button3.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.button3.Name = "button3";
             this.button3.Padding = new System.Windows.Forms.Padding(13, 0, 13, 0);
             this.san_form1.Setrequiered(this.button3, false);
             this.san_form1.Setserial(this.button3, 0);
             this.button3.Size = new System.Drawing.Size(120, 50);
-            this.button3.TabIndex = 8;
+            this.button3.TabIndex = 9;
             this.button3.Text = "NEW";
             this.button3.UseVisualStyleBackColor = true;
             this.button3.Click += new System.EventHandler(this.button3_Click);
@@ -1039,14 +1052,14 @@
             this.gv_dispaly.AllowUserToResizeRows = false;
             this.gv_dispaly.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gv_dispaly.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
-            this.gv_dispaly.Location = new System.Drawing.Point(135, 443);
+            this.gv_dispaly.Location = new System.Drawing.Point(135, 481);
             this.gv_dispaly.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.gv_dispaly.Name = "gv_dispaly";
             this.san_form1.Setrequiered(this.gv_dispaly, false);
             this.gv_dispaly.RowHeadersVisible = false;
             this.gv_dispaly.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.san_form1.Setserial(this.gv_dispaly, 0);
-            this.gv_dispaly.Size = new System.Drawing.Size(1016, 295);
+            this.gv_dispaly.Size = new System.Drawing.Size(1016, 257);
             this.gv_dispaly.TabIndex = 4;
             this.gv_dispaly.TabStop = false;
             this.gv_dispaly.UserDeletingRow += new System.Windows.Forms.DataGridViewRowCancelEventHandler(this.gv_dispaly_UserDeletingRow);
@@ -1057,14 +1070,14 @@
             this.btnSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSave.Image = global::CaneDevelopment.Properties.Resources.check;
             this.btnSave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnSave.Location = new System.Drawing.Point(652, 346);
+            this.btnSave.Location = new System.Drawing.Point(652, 422);
             this.btnSave.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.btnSave.Name = "btnSave";
             this.btnSave.Padding = new System.Windows.Forms.Padding(17, 0, 17, 0);
             this.san_form1.Setrequiered(this.btnSave, false);
             this.san_form1.Setserial(this.btnSave, 0);
             this.btnSave.Size = new System.Drawing.Size(120, 50);
-            this.btnSave.TabIndex = 9;
+            this.btnSave.TabIndex = 10;
             this.btnSave.Text = "&Save";
             this.btnSave.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnSave.UseVisualStyleBackColor = true;
@@ -1125,6 +1138,8 @@
             this.p_main.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            this.groupBoxAI.ResumeLayout(false);
+            this.groupBoxAI.PerformLayout();
             this.groupBox6.ResumeLayout(false);
             this.groupBox6.PerformLayout();
             this.groupBox4.ResumeLayout(false);
@@ -1149,6 +1164,7 @@
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.TextBox txtAIUrl;
         private System.Windows.Forms.Label lblAIUrl;
+        private System.Windows.Forms.GroupBox groupBoxAI;
         private System.Windows.Forms.DataGridView gv_dispaly;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.GroupBox groupBox2;
